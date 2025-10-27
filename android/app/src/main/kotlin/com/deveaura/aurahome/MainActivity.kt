@@ -1,4 +1,4 @@
-package com.example.aurahome
+package com.deveaura.aurahome
 
 import io.flutter.embedding.android.FlutterActivity
 

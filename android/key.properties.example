@@ -1,0 +1,4 @@
+storeFile=aurahome.jks
+storePassword=[PASSWORD_HERE]
+keyAlias=aurahome-key
+keyPassword=[PASSWORD_HERE]

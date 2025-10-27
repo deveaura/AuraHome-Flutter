@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1080415810491",
+    "project_id": "aurahome-75ab9",
+    "storage_bucket": "aurahome-75ab9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1080415810491:android:46ecc350bc5b0f69f40a9e",
+        "android_client_info": {
+          "package_name": "com.deveaura.aurahome"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBc7ApONjlkwFB6kPcNkWyySMJlSwKU-sI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

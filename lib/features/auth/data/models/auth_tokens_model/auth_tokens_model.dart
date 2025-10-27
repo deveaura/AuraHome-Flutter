@@ -1,0 +1,33 @@
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+import '../../../domain/entities/auth_tokens.dart';
+
+part 'auth_tokens_model.freezed.dart';
+part 'auth_tokens_model.g.dart';
+
+@freezed
+abstract class AuthTokensModel with _$AuthTokensModel {
+  const factory AuthTokensModel({
+    required String accessToken,
+    required DateTime expiresIn,
+    required String? refreshToken,
+    required DateTime? refreshExpiresIn,
+  }) = _AuthTokensModel;
+
+  const AuthTokensModel._();
+
+  factory AuthTokensModel.fromJson(Map<String, dynamic> json) =>
+      _$AuthTokensModelFromJson(json);
+
+  String toJsonString() => json.encode(toJson());
+
+  AuthTokens toEntity() => AuthTokens(
+    accessToken: accessToken,
+    expiresIn: expiresIn,
+    refreshToken: refreshToken,
+    refreshExpiresIn: refreshExpiresIn,
+  );
+}

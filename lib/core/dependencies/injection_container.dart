@@ -1,0 +1,63 @@
+import 'package:get_it/get_it.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:sentry_dio/sentry_dio.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../constants/app_preferences.dart';
+import '../network/auth_interceptor.dart';
+import '../services/api_service.dart';
+import '../utilities/user_agent_provider.dart';
+import '../../features/auth/auth.dart';
+import '../../shared/presentation/cubit/theme/theme_cubit.dart';
+
+part 'auth_dependencies.dart';
+part 'core_dependencies.dart';
+
+/// global getIt
+final getIt = GetIt.instance;
+
+/// Helper registration functions to centralize idempotent guards.
+void _registerSingletonIfAbsent<T extends Object>(T instance) {
+  if (!getIt.isRegistered<T>()) {
+    getIt.registerSingleton<T>(instance);
+  }
+}
+
+/// Helper registration functions to centralize idempotent guards.
+Future<void> _registerSingletonAsyncIfAbsent<T extends Object>(
+  Future<T> instanceFuture,
+) async {
+  if (!getIt.isRegistered<T>()) {
+    final instance = await instanceFuture;
+    getIt.registerSingleton<T>(instance);
+  }
+}
+
+/// Helper registration functions to centralize idempotent guards.
+void _registerLazySingletonIfAbsent<T extends Object>(
+  T Function() factoryFunc,
+) {
+  if (!getIt.isRegistered<T>()) {
+    getIt.registerLazySingleton<T>(factoryFunc);
+  }
+}
+
+/// Helper registration functions to centralize idempotent guards.
+void _registerFactoryIfAbsent<T extends Object>(T Function() factoryFunc) {
+  if (!getIt.isRegistered<T>()) {
+    getIt.registerFactory<T>(factoryFunc);
+  }
+}
+
+/// Resets and re-initializes the injection container.
+Future<void> resetInjectionContainer() async {
+  await getIt.reset(dispose: true);
+  await init();
+}
+
+/// Initializes the injection container with all dependencies.
+Future<void> init() async {
+  // Core Dependencies
+  await initCoreDependencies();
+}
