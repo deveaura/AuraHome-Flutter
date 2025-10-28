@@ -43,6 +43,6 @@ class _SplashPageState extends State<SplashPage> {
   }
 
   Widget _buildLogo() {
-    return Image.asset(RasterAsset.appLogo, height: 75.h);
+    return Image.asset(RasterAsset.appLogoLight, height: 75.h);
   }
 }

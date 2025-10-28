@@ -58,7 +58,7 @@ class LoginPage extends StatelessWidget {
   }
 
   Widget _buildLoginIllustration(BuildContext context) {
-    return Image.asset(RasterAsset.appLogo, fit: BoxFit.cover);
+    return Image.asset(RasterAsset.appLogoLight, fit: BoxFit.cover);
   }
 
   Stack _buildLogo() {
@@ -68,7 +68,7 @@ class LoginPage extends StatelessWidget {
           child: ImageFiltered(
             imageFilter: ui.ImageFilter.blur(sigmaX: 27.w, sigmaY: 27.h),
             child: Image.asset(
-              RasterAsset.appLogo,
+              RasterAsset.appLogoLight,
               width: 160.w,
               height: 130.h,
             ),
@@ -78,7 +78,7 @@ class LoginPage extends StatelessWidget {
           child: Padding(
             padding: EdgeInsets.only(bottom: 6.h),
             child: Image.asset(
-              RasterAsset.appLogo,
+              RasterAsset.appLogoLight,
               width: 160.w,
               height: 130.h,
             ),

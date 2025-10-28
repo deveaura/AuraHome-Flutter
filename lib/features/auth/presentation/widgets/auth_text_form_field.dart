@@ -3,8 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../../../core/constants/app_assets.dart';
 import '../../../../core/theme/app_styles.dart';
 
 class AuthTextFormField extends StatefulWidget {
@@ -154,14 +154,10 @@ class _AuthTextFormFieldState extends State<AuthTextFormField> {
                   visualDensity: VisualDensity.compact,
                   shape: CircleBorder(),
                 ),
-                icon: SvgPicture.asset(
-                  (_obscureText) ? VectorAsset.eyeCrossed : VectorAsset.eye,
-                  height: 25.sp,
-                  width: 25.sp,
-                  colorFilter: ColorFilter.mode(
-                    Theme.of(context).colorScheme.onPrimaryContainer,
-                    BlendMode.srcIn,
-                  ),
+                icon: Icon(
+                  (_obscureText) ? LucideIcons.eyeOff : LucideIcons.eye,
+                  size: 25.sp,
+                  color: Theme.of(context).colorScheme.onPrimaryContainer,
                 ),
               ),
             )

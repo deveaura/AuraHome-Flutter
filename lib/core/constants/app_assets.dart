@@ -2,15 +2,18 @@ const _baseImagesPath = "assets/images";
 const _baseSVGsPath = "assets/svg";
 
 class VectorAsset {
-  static const appLogo = "$_baseSVGsPath/app_logo.svg";
-  static const eye = "$_baseSVGsPath/eye.svg";
-  static const eyeCrossed = "$_baseSVGsPath/eye_closed.svg";
-  static const sadFace = "$_baseSVGsPath/sade_spached.svg";
-  static const person = "$_baseSVGsPath/person.svg";
+  static const appLogoDark = "$_baseSVGsPath/app_logo_dark.svg";
+  static const appLogoLight = "$_baseSVGsPath/app_logo_light.svg";
+  static const fullAppLogoDark = "$_baseSVGsPath/full_app_logo_dark.svg";
+  static const fullAppLogoLight = "$_baseSVGsPath/full_app_logo_light.svg";
+  static const sadFace = "$_baseSVGsPath/sade_face.svg";
 }
 
 class RasterAsset {
-  static const appLogo = "$_baseImagesPath/app_logo.png";
+  static const appLogoDark = "$_baseImagesPath/app_logo_dark.png";
+  static const appLogoLight = "$_baseImagesPath/app_logo_light.png";
+  static const fullAppLogoDark = "$_baseImagesPath/full_app_logo_dark.png";
+  static const fullAppLogoLight = "$_baseImagesPath/full_app_logo_light.png";
 }
 
 class AnimatedAssets {}
