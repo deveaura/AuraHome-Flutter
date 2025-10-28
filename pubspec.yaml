@@ -100,9 +100,9 @@ flutter:
     - assets/translations/
 
   fonts:
-    - family: Inter
+    - family: NotoSans
       fonts:
-        - asset: assets/fonts/Inter-VariableFont_opsz,wght.ttf
+        - asset: assets/fonts/NotoSans-VariableFont_wdth,wght.ttf
 
     - family: NotoSansArabic
       fonts:

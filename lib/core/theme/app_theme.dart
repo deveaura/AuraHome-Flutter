@@ -1,28 +1,32 @@
 import 'package:flutter/material.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
+import '../constants/app_locals.dart';
 import 'app_colors.dart';
 
 class AppTheme {
-  static const String zain = "Zain";
-  static const String balooBhaijaan2 = "BalooBhaijaan2";
+  static const String notoSans = "NotoSans";
+  static const String notoSansArabic = "NotoSansArabic";
 
   static const String fontAssetPath =
-      "assets/fonts/baloo_bhaijaan_2/BalooBhaijaan2-VariableFont_wght.ttf";
+      "assets/fonts/NotoSans-VariableFont_wdth,wght.ttf";
 
   static ThemeData _theme(Locale? locale) {
-    return ThemeData(fontFamily: zain, useMaterial3: true);
+    return ThemeData(
+      fontFamily: (locale == AppLocals.arabicLocal) ? notoSansArabic : notoSans,
+      useMaterial3: true,
+    );
   }
 
   static ThemeData lightTheme(Locale? locale) => _theme(locale).copyWith(
     brightness: Brightness.light,
     colorScheme: lightColorScheme,
-    scaffoldBackgroundColor: AppColors.whiteColor,
+    scaffoldBackgroundColor: AppColors.cloudWhiteColor,
     extensions: [
       SkeletonizerConfigData(
         effect: PulseEffect(
-          from: AppColors.altoColor,
-          to: AppColors.galleryColor,
+          from: Colors.grey.shade300,
+          to: Colors.grey.shade100,
         ),
       ),
     ],
@@ -30,42 +34,41 @@ class AppTheme {
 
   static final ColorScheme lightColorScheme =
       ColorScheme.fromSeed(
-        seedColor: AppColors.whiteColor,
+        seedColor: AppColors.deepNavyColor,
         brightness: Brightness.light,
       ).copyWith(
-        surface: AppColors.whiteColor,
-        surfaceContainerHighest: AppColors.galleryColor,
-        surfaceContainer: AppColors.altoColor,
-        onSurface: AppColors.blackColor,
-        onSurfaceVariant: AppColors.shuttleGrayColor,
-        onInverseSurface: AppColors.slateGrayColor,
-        primary: AppColors.claretColor,
+        primary: AppColors.deepNavyColor,
         onPrimary: AppColors.whiteColor,
-        secondary: AppColors.buccaneerColor,
-        onSecondary: AppColors.whiteColor,
-        tertiary: AppColors.taraweraColor,
-        onTertiary: AppColors.whiteColor,
-        outline: AppColors.athensGrayColor,
-        shadow: AppColors.blackColor,
+        secondary: AppColors.secureCyanColor,
+        onSecondary: AppColors.blackColor,
+        surface: AppColors.cloudWhiteColor,
+        onSurface: AppColors.blackColor,
       );
 
   static ThemeData darkTheme(Locale? locale) => _theme(locale).copyWith(
     brightness: Brightness.dark,
     colorScheme: darkColorScheme,
-    scaffoldBackgroundColor: AppColors.blackColor,
+    scaffoldBackgroundColor: AppColors.midnightColor,
     extensions: [
       SkeletonizerConfigData(
         effect: PulseEffect(
-          from: AppColors.shuttleGrayColor,
-          to: AppColors.slateGrayColor,
+          from: Colors.grey.shade800,
+          to: Colors.grey.shade600,
         ),
       ),
     ],
   );
 
-  // TODO: configure the dark mode color scheme as needed
-  static final ColorScheme darkColorScheme = ColorScheme.fromSeed(
-    seedColor: AppColors.blackColor,
-    brightness: Brightness.dark,
-  ).copyWith();
+  static final ColorScheme darkColorScheme =
+      ColorScheme.fromSeed(
+        seedColor: AppColors.deepNavyColor,
+        brightness: Brightness.dark,
+      ).copyWith(
+        primary: AppColors.deepNavyColor,
+        onPrimary: AppColors.whiteColor,
+        secondary: AppColors.secureCyanColor,
+        onSecondary: AppColors.blackColor,
+        surface: AppColors.midnightColor,
+        onSurface: AppColors.whiteColor,
+      );
 }

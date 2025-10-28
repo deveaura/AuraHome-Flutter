@@ -1,13 +1,12 @@
 import 'package:dio/dio.dart';
 
-import '../config/flavor/flavor_config.dart';
 import '../dependencies/injection_container.dart';
 
 class ApiService {
   static Dio initDio() {
     final dio = Dio(
       BaseOptions(
-        baseUrl: FlavorConfig.instance.baseApiUrl,
+        baseUrl: const String.fromEnvironment('BASE_API_URL'),
         validateStatus: (status) {
           if (status == null) {
             return false;

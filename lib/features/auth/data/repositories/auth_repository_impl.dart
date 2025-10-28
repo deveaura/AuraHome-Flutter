@@ -4,38 +4,15 @@ import 'package:fpdart/fpdart.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/utilities/logger.dart';
 import '../../domain/entities/auth_tokens.dart';
-import '../../domain/entities/registration_data.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../datasources/auth_local_datasource.dart';
 import '../datasources/auth_remote_datasource.dart';
-import '../models/register_request_model/register_request_model.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
   final AuthRemoteDataSource remote;
   final AuthLocalDataSource local;
 
   AuthRepositoryImpl({required this.remote, required this.local});
-
-  @override
-  TaskEither<Failure, AuthTokens> register(RegistrationData data) {
-    return TaskEither.tryCatch(
-      () async {
-        final registerRequest = RegisterRequestModel.fromEntity(data);
-        final authTokensModel = await remote.register(request: registerRequest);
-
-        // persist tokens
-        await local.cacheTokens(authTokens: authTokensModel);
-
-        return authTokensModel.toEntity();
-      },
-      (error, stackTrace) {
-        if (error is! DioException) {
-          logger.severe("Register error", error, stackTrace);
-        }
-        return Failure.handleError(error);
-      },
-    );
-  }
 
   @override
   TaskEither<Failure, AuthTokens> login({

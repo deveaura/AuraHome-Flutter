@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:toastification/toastification.dart';
 
 import '../../../core/constants/app_strings.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_styles.dart';
 
-enum AppToastType { info, success, error }
+enum AppToastType { success, error, info, warning }
 
 class AppToast extends ToastificationItem {
   AppToast({required super.builder, required super.alignment});
@@ -15,24 +16,45 @@ class AppToast extends ToastificationItem {
     String? title,
     required String description,
   }) {
+    // Map AppToastType to ToastificationType
+    final toastificationType = (type == AppToastType.success)
+        ? ToastificationType.success
+        : (type == AppToastType.error)
+        ? ToastificationType.error
+        : (type == AppToastType.info)
+        ? ToastificationType.info
+        : ToastificationType.warning;
+
+    final fillColor = (type == AppToastType.success)
+        ? AppColors.safeGreenColor
+        : (type == AppToastType.error)
+        ? AppColors.signalRedColor
+        : (type == AppToastType.info)
+        ? AppColors.trustTealColor
+        : AppColors.alertAmberColor;
+
+    final foregroundColor = AppColors.whiteColor;
+
+    final titleText = (title != null)
+        ? title
+        : (type == AppToastType.success)
+        ? AppStrings.success
+        : (type == AppToastType.error)
+        ? AppStrings.errorOccurred
+        : (type == AppToastType.info)
+        ? AppStrings.note
+        : AppStrings.warning;
+
     return toastification.show(
       context: context,
       style: ToastificationStyle.fillColored,
-      type: switch (type) {
-        AppToastType.success => ToastificationType.success,
-        AppToastType.info => ToastificationType.info,
-        AppToastType.error => ToastificationType.error,
-      },
+      primaryColor: fillColor,
+      foregroundColor: foregroundColor,
+      type: toastificationType,
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
       title: Text(
-        (title != null)
-            ? title
-            : (type == AppToastType.success)
-            ? AppStrings.success
-            : (type == AppToastType.error)
-            ? AppStrings.errorOccurred
-            : AppStrings.note,
-        style: AppStyles.f16w400.copyWith(color: Colors.white),
+        titleText,
+        style: AppStyles.f16w400.copyWith(color: foregroundColor),
       ),
       description: Text(
         description,
@@ -44,6 +66,7 @@ class AppToast extends ToastificationItem {
       closeButton: const ToastCloseButton(showType: CloseButtonShowType.always),
       showProgressBar: true,
       pauseOnHover: true,
+      showIcon: true,
     );
   }
 }

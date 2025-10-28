@@ -10,21 +10,23 @@ import 'package:sentry_logging/sentry_logging.dart';
 import 'app.dart';
 import 'core/constants/app_locals.dart';
 import 'core/utilities/logger.dart';
-import 'core/config/flavor/flavor_config.dart';
 import 'core/dependencies/injection_container.dart' as dependency_injection;
+import 'firebase_options.dart';
 
-Future<void> runMainApp({required FirebaseOptions firebaseOptions}) async {
+void main() async {
   SentryWidgetsFlutterBinding.ensureInitialized();
   MediaKit.ensureInitialized();
   initLogger();
-  await Firebase.initializeApp(options: firebaseOptions);
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await EasyLocalization.ensureInitialized();
   EasyLocalization.logger.enableLevels = [];
   await SentryFlutter.init(
     (options) {
-      options.dsn = kReleaseMode ? FlavorConfig.instance.sentryDsn : "";
+      options.dsn = kReleaseMode
+          ? const String.fromEnvironment('SENTRY_DSN', defaultValue: "")
+          : "";
       options.addIntegration(LoggingIntegration());
-      options.environment = FlavorConfig.instance.flavorName;
+      options.environment = kReleaseMode ? 'production' : 'development';
       options.debug = kDebugMode;
       // Example environment-aware sampling:
       final bool isProd = kReleaseMode;
@@ -48,12 +50,12 @@ Future<void> runMainApp({required FirebaseOptions firebaseOptions}) async {
         SentryWidget(
           child: EasyLocalization(
             supportedLocales: const [
-              AppLocals.arabicLocal,
               AppLocals.englishLocal,
+              AppLocals.arabicLocal,
             ],
             path: 'assets/translations',
-            startLocale: AppLocals.arabicLocal,
-            fallbackLocale: AppLocals.englishLocal,
+            startLocale: AppLocals.englishLocal,
+            fallbackLocale: AppLocals.arabicLocal,
             child: const App(),
           ),
         ),

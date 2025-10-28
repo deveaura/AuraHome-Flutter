@@ -34,7 +34,7 @@ class AppRouter {
         pageBuilder: TransitionFactory.fadingPageBuilder(
           child: BlocProvider(
             create: (context) {
-              return AuthCubit(loginUser: getIt(), registerUser: getIt());
+              return AuthCubit(loginUser: getIt());
             },
             child: LoginPage(),
           ),

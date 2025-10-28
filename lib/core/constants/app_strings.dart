@@ -40,6 +40,7 @@ class AppStrings {
   static const success = "Success!";
   static const errorOccurred = "An error occurred!";
   static const note = "Note!";
+  static const warning = "Warning!";
   static const tryAgain = "Try again";
   static const contactTechnicalSupport = "Please contact technical support";
   static const retry = "Retry";

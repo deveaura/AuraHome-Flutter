@@ -5,18 +5,37 @@ import 'dart:ui';
 /// The color names are based on https://chir.ag/projects/name-that-color/ tool
 /// color naming system.
 class AppColors {
+  // Core Brand Colors
+
+  /// Primary brand color, headers, secure UI element
+  static const deepNavyColor = Color(0xFF0A344D);
+
+  /// Secondary brand color, interactive elements, status indicators, accents
+  static const secureCyanColor = Color(0xFF00D4D4);
+
+  /// Backgrounds, cards, light surfaces
+  static const cloudWhiteColor = Color(0xFFF7F9FB);
+
+  /// Body text, dark UI elements, high contrast
+  static const midnightColor = Color(0xFF0D1B2A);
+
+  /// Pure white for high-contrast text/icons
   static const whiteColor = Color(0xFFFFFFFF);
-  static const athensGrayColor = Color(0xFFE5E7EB);
-  static const galleryColor = Color(0xFFF0F0F0);
-  static const altoColor = Color(0xFFD9D9D9);
-  static const grayChateauColor = Color(0xFF9CA3AF);
-  static const slateGrayColor = Color(0xFF64748B);
-  static const shuttleGrayColor = Color(0xFF59606E);
+
+  /// Pure black for high-contrast text/icons
   static const blackColor = Color(0xFF000000);
 
-  static const claretColor = Color(0xFF8A1437);
-  static const buccaneerColor = Color(0xFF5A2D3A);
-  static const taraweraColor = Color(0xFF0D4261);
-  static const pickledBluewoodColor = Color(0xFF334155);
-  static const greenColor = Color(0xFF16A34A);
+  // Accent & Status Colors
+
+  /// Info states, verification, trusted connections
+  static const trustTealColor = Color(0xFF1B6B93);
+
+  /// Warnings, attention states, notifications
+  static const alertAmberColor = Color(0xFFFFB84D);
+
+  /// Success states, confirmations
+  static const safeGreenColor = Color(0xFF52B788);
+
+  /// Alerts, critical notifications, errors
+  static const signalRedColor = Color(0xFFEF476F);
 }

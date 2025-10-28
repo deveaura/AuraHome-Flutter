@@ -3,11 +3,8 @@ import 'package:dio/dio.dart';
 import '../../../../core/constants/api_urls.dart';
 import '../../../../core/services/api_service.dart';
 import '../models/auth_tokens_model/auth_tokens_model.dart';
-import '../models/register_request_model/register_request_model.dart';
 
 abstract class AuthRemoteDataSource {
-  Future<AuthTokensModel> register({required RegisterRequestModel request});
-
   Future<AuthTokensModel> login({
     required String mobileNumber,
     required String password,
@@ -20,19 +17,6 @@ abstract class AuthRemoteDataSource {
 
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   AuthRemoteDataSourceImpl();
-
-  @override
-  Future<AuthTokensModel> register({
-    required RegisterRequestModel request,
-  }) async {
-    final url = ApiUrls.register;
-    final response = await ApiService.post(
-      url: url,
-      data: request.toFormData(),
-    );
-    // Expect 201 with user JSON
-    return AuthTokensModel.fromJson(response.data['data']);
-  }
 
   @override
   Future<AuthTokensModel> login({

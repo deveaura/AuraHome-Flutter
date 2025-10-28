@@ -6,6 +6,5 @@ export 'domain/usecases/login_user.dart';
 export 'domain/usecases/get_tokens.dart';
 export 'domain/usecases/logout_user.dart';
 export 'domain/usecases/refresh_tokens.dart';
-export 'domain/usecases/register_user.dart';
 export 'presentation/cubit/auth_cubit.dart';
 export 'presentation/pages/login_page.dart';

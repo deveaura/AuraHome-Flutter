@@ -20,5 +20,4 @@ Future<void> _initAuthDependencies() async {
   _registerFactoryIfAbsent<LoginUser>(() => LoginUser(getIt()));
   _registerFactoryIfAbsent<LogoutUser>(() => LogoutUser(getIt()));
   _registerFactoryIfAbsent<RefreshTokens>(() => RefreshTokens(getIt()));
-  _registerFactoryIfAbsent<RegisterUser>(() => RegisterUser(getIt()));
 }
