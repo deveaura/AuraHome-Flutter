@@ -26,10 +26,8 @@ class AuthElevatedButton extends StatelessWidget {
         disabledBackgroundColor: buttonColor,
         overlayColor: Theme.of(context).colorScheme.onPrimary,
         surfaceTintColor: Theme.of(context).colorScheme.onPrimary,
-        padding: EdgeInsets.all(14.sp),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(100.r),
-        ),
+        padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
       ),
       child: Center(
         child: Stack(

@@ -5,7 +5,7 @@ import '../entities/auth_tokens.dart';
 
 abstract class AuthRepository {
   TaskEither<Failure, AuthTokens> login({
-    required String mobileNumber,
+    required String email,
     required String password,
   });
 

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../core/theme/app_styles.dart';
@@ -14,9 +13,7 @@ class AuthTextFormField extends StatefulWidget {
   final Color? fillColor;
   final TextEditingController? controller;
   final FocusNode? focusNode;
-  final String? prefixIcon;
   final Widget? suffixIcon;
-  final Color? prefixIconColor;
   final TextInputType? keyboardType;
   final TextDirection? textDirection;
   final InputDecoration? inputDecoration;
@@ -38,8 +35,6 @@ class AuthTextFormField extends StatefulWidget {
     this.obscureText = false,
     this.readOnly = false,
     this.fillColor,
-    this.prefixIcon,
-    this.prefixIconColor,
     this.textDirection,
     this.inputDecoration,
     this.suffixIcon,
@@ -69,14 +64,11 @@ class _AuthTextFormFieldState extends State<AuthTextFormField> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: EdgeInsetsDirectional.only(start: 14.w),
+            padding: EdgeInsets.only(bottom: 8.h),
             child: Text(
               widget.label,
-              style: AppStyles.f13w400.copyWith(
-                height: 1.6,
-                color: Theme.of(
-                  context,
-                ).colorScheme.onSurface.withValues(alpha: 0.7),
+              style: AppStyles.f14w500.copyWith(
+                color: Theme.of(context).colorScheme.onSurface,
               ),
             ),
           ),
@@ -95,9 +87,10 @@ class _AuthTextFormFieldState extends State<AuthTextFormField> {
             onSubmitted: widget.onSubmitted,
             onChanged: widget.onChanged,
             magnifierConfiguration: TextMagnifierConfiguration.disabled,
-            style: AppStyles.f18w400.copyWith(
-              color: Theme.of(context).colorScheme.onSurface,
-              height: 1.6,
+            style: AppStyles.f14w400.copyWith(
+              color: Theme.of(
+                context,
+              ).colorScheme.onSurface.withValues(alpha: 0.9),
             ),
             textDirection: widget.textDirection,
             decoration: widget.inputDecoration ?? _authInputDecoration(context),
@@ -112,39 +105,20 @@ class _AuthTextFormFieldState extends State<AuthTextFormField> {
       filled: true,
       fillColor:
           widget.fillColor ??
-          Theme.of(context).colorScheme.surface.withValues(alpha: 0.63),
+          Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.03),
       hint: Text(
         widget.hint,
         textAlign: TextAlign.left,
-        style: AppStyles.f18w400.copyWith(
-          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
-          height: 1.6,
+        style: AppStyles.f14w400.copyWith(
+          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
         ),
       ),
       errorStyle: AppStyles.errorStyle,
       errorMaxLines: 3,
-      contentPadding: EdgeInsets.symmetric(
-        vertical: 12.sp,
-      ).copyWith(left: 17.sp, right: 10.sp),
-      prefixIconConstraints: BoxConstraints.loose(Size(50.sp, 25.sp)),
-      prefixIcon: (widget.prefixIcon == null)
-          ? null
-          : Padding(
-              padding: EdgeInsetsDirectional.only(start: 24.sp, end: 5.sp),
-              child: SvgPicture.asset(
-                widget.prefixIcon!,
-                height: 20.sp,
-                width: 20.sp,
-                colorFilter: ColorFilter.mode(
-                  widget.prefixIconColor ??
-                      Theme.of(context).colorScheme.primary,
-                  BlendMode.srcIn,
-                ),
-              ),
-            ),
+      contentPadding: EdgeInsets.symmetric(vertical: 4.sp, horizontal: 12.sp),
       suffixIcon: (widget.obscureText)
           ? Padding(
-              padding: EdgeInsetsDirectional.only(end: 12.sp),
+              padding: EdgeInsetsDirectional.only(end: 6.sp),
               child: IconButton(
                 onPressed: () => setState(() {
                   _obscureText = !_obscureText;
@@ -156,8 +130,10 @@ class _AuthTextFormFieldState extends State<AuthTextFormField> {
                 ),
                 icon: Icon(
                   (_obscureText) ? LucideIcons.eyeOff : LucideIcons.eye,
-                  size: 25.sp,
-                  color: Theme.of(context).colorScheme.onPrimaryContainer,
+                  size: 20.sp,
+                  color: Theme.of(
+                    context,
+                  ).colorScheme.onSurface.withValues(alpha: 0.9),
                 ),
               ),
             )
@@ -168,18 +144,20 @@ class _AuthTextFormFieldState extends State<AuthTextFormField> {
       enabledBorder: _authInputBorder(context),
       focusedBorder: _authInputBorder(
         context,
-        color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.5),
+        color: Theme.of(context).colorScheme.secondary.withValues(alpha: 0.5),
       ),
     );
   }
 
   InputBorder _authInputBorder(BuildContext context, {Color? color}) {
     return OutlineInputBorder(
-      borderRadius: BorderRadius.circular(100.r),
+      borderRadius: BorderRadius.circular(6.r),
       borderSide: BorderSide(
         strokeAlign: BorderSide.strokeAlignInside,
-        color: color ?? Theme.of(context).colorScheme.outline,
-        width: 1.sp,
+        color:
+            color ??
+            Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.1),
+        width: 1.r,
       ),
     );
   }

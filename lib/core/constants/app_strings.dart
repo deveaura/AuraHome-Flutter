@@ -3,34 +3,20 @@
 ///
 class AppStrings {
   // Auth strings
-  static const invalidAuthCredentials =
+  static const loginSlogan = "Secure. Private. Local.";
+  static const loginDisclaimer =
+      "Admin-created accounts only. Contact your home administrator for access.";
+  static const invalidLoginCredentials =
       "The username or password is incorrect.";
-  static const startLearningWith = "Start learning with";
-  static const mobileNumber = "Mobile number";
-  static const password = "Password";
-  static const enterAsGuest = "Enter as guest";
-  static const errorPhoneNumber =
-      "Phone number must start with a digit between 3 and 7 and be 8 digits long";
-  static const errorPasswordLength = "Password must be at least 8 characters";
-  static const alreadyHaveAnAccount = "Already have an account?";
-  static const loginNow = "Log in now";
-  static const fullName = "Full name";
   static const email = "Email";
   static const invalidEmailError = "Invalid email";
-  static const school = "University / School";
-  static const gender = "Gender";
-  static const male = "Male";
-  static const female = "Female";
-  static const howDidYouHearAboutUs = "How did you hear about us?";
-  static const whatsapp = "WhatsApp";
-  static const instagram = "Instagram";
-  static const tiktok = "TikTok";
-  static const recommendedByFriend = "Recommended by a friend";
-  static const byParents = "A parent";
-  static const other = "Other";
-  static const confirmPassword = "Confirm password";
-  static const errorPasswordMismatch = "Passwords do not match";
+  static const password = "Password";
+  static const forgotPassword = "Forgot password?";
   static const login = "Login";
+  static const dontHaveAccount = "Don't have an account?";
+  static const contactAdministrator = "Contact Administrator.";
+  static const errorPasswordLength = "Password must be at least 12 characters";
+  static const errorPasswordMismatch = "Passwords do not match";
   static const continueText = "Continue";
 
   // App Bar strings

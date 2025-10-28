@@ -16,16 +16,10 @@ class AuthCubit extends Cubit<AuthState> {
     : _loginUser = loginUser,
       super(AuthState.initial());
 
-  Future<void> login({
-    required String mobileNumber,
-    required String password,
-  }) async {
+  Future<void> login({required String email, required String password}) async {
     emit(AuthState.authLoading());
 
-    final result = await _loginUser(
-      mobileNumber: mobileNumber,
-      password: password,
-    ).run();
+    final result = await _loginUser(email: email, password: password).run();
 
     if (isClosed) return;
 
@@ -33,7 +27,7 @@ class AuthCubit extends Cubit<AuthState> {
       (failure) {
         final String message;
         if (failure is UnauthorizedError) {
-          message = AppStrings.invalidAuthCredentials;
+          message = AppStrings.invalidLoginCredentials;
         } else {
           message = failure.toString();
         }

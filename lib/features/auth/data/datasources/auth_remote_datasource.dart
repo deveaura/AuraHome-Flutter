@@ -6,7 +6,7 @@ import '../models/auth_tokens_model/auth_tokens_model.dart';
 
 abstract class AuthRemoteDataSource {
   Future<AuthTokensModel> login({
-    required String mobileNumber,
+    required String email,
     required String password,
   });
 
@@ -20,14 +20,11 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
   @override
   Future<AuthTokensModel> login({
-    required String mobileNumber,
+    required String email,
     required String password,
   }) async {
     final url = ApiUrls.login;
-    final body = FormData.fromMap({
-      'mobile_number': mobileNumber,
-      'password': password,
-    });
+    final body = FormData.fromMap({'email': email, 'password': password});
 
     final response = await ApiService.post(url: url, data: body);
     return AuthTokensModel.fromJson(response.data['data']);

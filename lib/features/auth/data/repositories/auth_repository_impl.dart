@@ -16,13 +16,13 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   TaskEither<Failure, AuthTokens> login({
-    required String mobileNumber,
+    required String email,
     required String password,
   }) {
     return TaskEither.tryCatch(
       () async {
         final authTokensModel = await remote.login(
-          mobileNumber: mobileNumber,
+          email: email,
           password: password,
         );
 

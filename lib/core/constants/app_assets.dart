@@ -6,6 +6,10 @@ class VectorAsset {
   static const appLogoLight = "$_baseSVGsPath/app_logo_light.svg";
   static const fullAppLogoDark = "$_baseSVGsPath/full_app_logo_dark.svg";
   static const fullAppLogoLight = "$_baseSVGsPath/full_app_logo_light.svg";
+  static const fullVerticalAppLogoDark =
+      "$_baseSVGsPath/full_vertical_app_logo_dark.svg";
+  static const fullVerticalAppLogoLight =
+      "$_baseSVGsPath/full_vertical_app_logo_light.svg";
   static const sadFace = "$_baseSVGsPath/sade_face.svg";
 }
 
