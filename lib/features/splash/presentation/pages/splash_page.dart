@@ -20,7 +20,7 @@ class _SplashPageState extends State<SplashPage> {
   void initState() {
     super.initState();
     Timer(const Duration(seconds: 3), () {
-      context.go(AppRoutes.login);
+      context.goNamed(AppRoutes.login);
     });
   }
 
@@ -34,8 +34,8 @@ class _SplashPageState extends State<SplashPage> {
           Center(
             child: _buildLogo()
                 .animate(delay: 1.seconds)
-                .fadeIn(duration: 700.ms)
-                .scaleXY(begin: 0.9, duration: 800.ms),
+                .fadeIn(duration: 500.ms)
+                .blurXY(begin: 30, end: 0, duration: 500.ms),
           ),
         ],
       ),
@@ -43,6 +43,6 @@ class _SplashPageState extends State<SplashPage> {
   }
 
   Widget _buildLogo() {
-    return Image.asset(RasterAsset.appLogoLight, height: 75.h);
+    return Image.asset(RasterAsset.fullAppLogoLight, height: 55.h);
   }
 }

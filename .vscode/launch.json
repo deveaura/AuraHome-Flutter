@@ -9,7 +9,7 @@
             "request": "launch",
             "type": "dart",
             "args": [
-                "--dart-define=BASE_API_URL=https://aurahome.deveaura.com/api",
+                "--dart-define=BASE_API_URL=https://dev.aurahome.deveaura.com/api",
             ]
         },
         {
@@ -18,7 +18,7 @@
             "type": "dart",
             "flutterMode": "profile",
             "args": [
-                "--dart-define=BASE_API_URL=https://aurahome.deveaura.com/api",
+                "--dart-define=BASE_API_URL=https://dev.aurahome.deveaura.com/api",
                 "--dart-define=SENTRY_DSN=https://eee49d4aa8b16721af28a882d9fdf377@o4510266417610752.ingest.de.sentry.io/4510266422132816",
             ]
         },
@@ -28,7 +28,7 @@
             "type": "dart",
             "flutterMode": "release",
             "args": [
-                "--dart-define=BASE_API_URL=https://aurahome.deveaura.com/api",
+                "--dart-define=BASE_API_URL=https://dev.aurahome.deveaura.com/api",
                 "--dart-define=SENTRY_DSN=https://eee49d4aa8b16721af28a882d9fdf377@o4510266417610752.ingest.de.sentry.io/4510266422132816",
             ]
         }

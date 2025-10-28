@@ -4,8 +4,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/auth/auth.dart';
 import '../../features/splash/splash.dart';
-import '../../shared/presentation/cubit/session/session_cubit.dart';
-import '../../shared/presentation/widgets/quit_on_double_back.dart';
 import '../dependencies/injection_container.dart';
 import '../constants/app_routes.dart';
 import '../utilities/transition_factory.dart';
@@ -40,26 +38,26 @@ class AppRouter {
           ),
         ),
       ),
-      ShellRoute(
-        builder: (context, state, child) => QuitOnDoubleBack(
-          child: MultiBlocProvider(
-            providers: [
-              BlocProvider(
-                create: (context) => SessionCubit(getTokens: getIt())..init(),
-              ),
-            ],
-            child: child,
-          ),
-        ),
-        routes: [
-          // GoRoute(
-          //   path: '/',
-          //   name: AppRoutes.home,
-          //   pageBuilder: TransitionFactory.slidingPageBuilder(child: HubPage()),
-          //   routes: [],
-          // ),
-        ],
-      ),
+      // ShellRoute(
+      //   builder: (context, state, child) => QuitOnDoubleBack(
+      //     child: MultiBlocProvider(
+      //       providers: [
+      //         BlocProvider(
+      //           create: (context) => SessionCubit(getTokens: getIt())..init(),
+      //         ),
+      //       ],
+      //       child: child,
+      //     ),
+      //   ),
+      //   routes: [
+      //     GoRoute(
+      //       path: '/',
+      //       name: AppRoutes.home,
+      //       pageBuilder: TransitionFactory.slidingPageBuilder(child: HubPage()),
+      //       routes: [],
+      //     ),
+      //   ],
+      // ),
     ],
     redirect: (context, state) {
       // final shouldRedirectToHome =
