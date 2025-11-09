@@ -1,7 +1,7 @@
 import 'package:fpdart/fpdart.dart';
 
 import '../../../../core/error/failure.dart';
-import '../entities/auth_tokens.dart';
+import '../entities/auth_tokens/auth_tokens.dart';
 import '../repositories/auth_repository.dart';
 
 class RefreshTokens {

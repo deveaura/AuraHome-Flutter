@@ -1,13 +1,27 @@
 import 'package:fpdart/fpdart.dart';
 
 import '../../../../core/error/failure.dart';
-import '../entities/auth_tokens.dart';
+import '../entities/auth_tokens/auth_tokens.dart';
+import '../entities/login_result/login_result.dart';
+import '../entities/user/user.dart';
+import '../entities/verify_email_result/verify_email_result.dart';
 
 abstract class AuthRepository {
-  TaskEither<Failure, AuthTokens> login({
-    required String email,
-    required String password,
-  });
+  TaskEither<Failure, LoginResult> login(String email, String password);
+
+  TaskEither<Failure, int> sendVerificationEmail(String email);
+
+  TaskEither<Failure, VerifyEmailResult> verifyEmail(int userId, String otp);
+
+  TaskEither<Failure, LoginSuccess> verifyOtp(
+    int userId,
+    String code,
+    OtpVerificationType verificationType,
+  );
+
+  TaskEither<Failure, AuthTokens> refreshToken();
+
+  TaskEither<Failure, void> logout();
 
   Future<String?> getAccessToken();
 
@@ -15,7 +29,5 @@ abstract class AuthRepository {
 
   Future<void> clearTokens();
 
-  TaskEither<Failure, AuthTokens> refreshToken();
-
-  TaskEither<Failure, void> logout();
+  Future<User?> getUser();
 }

@@ -28,6 +28,7 @@ void main() async {
       options.addIntegration(LoggingIntegration());
       options.environment = kReleaseMode ? 'production' : 'development';
       options.debug = kDebugMode;
+      options.enableLogs = true;
       // Example environment-aware sampling:
       final bool isProd = kReleaseMode;
       // Transactions: lower in prod to control volume

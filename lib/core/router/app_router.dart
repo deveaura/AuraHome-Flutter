@@ -3,7 +3,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/auth/auth.dart';
+import '../../features/auth/presentation/pages/otp/otp_verification_page.dart';
+import '../../features/home/home.dart';
 import '../../features/splash/splash.dart';
+import '../../shared/presentation/cubit/session/session_cubit.dart';
+import '../../shared/presentation/widgets/quit_on_double_back.dart';
 import '../dependencies/injection_container.dart';
 import '../constants/app_routes.dart';
 import '../utilities/transition_factory.dart';
@@ -29,35 +33,62 @@ class AppRouter {
       GoRoute(
         path: '/${AppRoutes.login}',
         name: AppRoutes.login,
-        pageBuilder: TransitionFactory.fadingPageBuilder(
-          child: BlocProvider(
-            create: (context) {
-              return AuthCubit(loginUser: getIt());
+        pageBuilder: TransitionFactory.fadingPageBuilder(child: LoginPage()),
+        routes: [
+          GoRoute(
+            path: AppRoutes.otpVerification,
+            name: AppRoutes.otpVerification,
+            pageBuilder: (context, state) {
+              final extra = state.extra as Map<String, dynamic>;
+              return TransitionFactory.slideTransitionPage(
+                state: state,
+                child: OtpVerificationPage(
+                  userId: extra['user_id'] as int,
+                  email: extra['email'] as String,
+                  verificationType: extra['type'] as OtpVerificationType,
+                ),
+              );
             },
-            child: LoginPage(),
+            redirect: (context, state) {
+              // Prevent direct access to OTP page without going through login
+              final extra = state.extra as Map<String, dynamic>?;
+              final fromLogin =
+                  extra != null &&
+                  extra.containsKey('type') &&
+                  extra.containsKey('user_id') &&
+                  extra.containsKey('email');
+
+              if (!fromLogin) {
+                return '/${AppRoutes.login}';
+              }
+              return null;
+            },
+          ),
+        ],
+      ),
+      ShellRoute(
+        builder: (context, state, child) => QuitOnDoubleBack(
+          child: MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (context) =>
+                    SessionCubit(getTokens: getIt(), getUser: getIt())..init(),
+              ),
+            ],
+            child: child,
           ),
         ),
+        routes: [
+          GoRoute(
+            path: '/',
+            name: AppRoutes.home,
+            pageBuilder: TransitionFactory.slidingPageBuilder(
+              child: HomePage(),
+            ),
+            routes: [],
+          ),
+        ],
       ),
-      // ShellRoute(
-      //   builder: (context, state, child) => QuitOnDoubleBack(
-      //     child: MultiBlocProvider(
-      //       providers: [
-      //         BlocProvider(
-      //           create: (context) => SessionCubit(getTokens: getIt())..init(),
-      //         ),
-      //       ],
-      //       child: child,
-      //     ),
-      //   ),
-      //   routes: [
-      //     GoRoute(
-      //       path: '/',
-      //       name: AppRoutes.home,
-      //       pageBuilder: TransitionFactory.slidingPageBuilder(child: HubPage()),
-      //       routes: [],
-      //     ),
-      //   ],
-      // ),
     ],
     redirect: (context, state) {
       // final shouldRedirectToHome =

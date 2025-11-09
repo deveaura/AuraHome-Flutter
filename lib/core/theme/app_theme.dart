@@ -22,6 +22,12 @@ class AppTheme {
     brightness: Brightness.light,
     colorScheme: lightColorScheme,
     scaffoldBackgroundColor: AppColors.cloudWhiteColor,
+    appBarTheme: const AppBarTheme(
+      backgroundColor: AppColors.cloudWhiteColor,
+      surfaceTintColor: AppColors.cloudWhiteColor,
+      foregroundColor: AppColors.blackColor,
+      elevation: 0,
+    ),
     extensions: [
       SkeletonizerConfigData(
         effect: PulseEffect(

@@ -34,3 +34,11 @@ Color parseHexColor(String hexColor) {
   }
   return Color(int.parse(hexColor, radix: 16));
 }
+
+/// Formats seconds into MM:SS format for countdown timers
+/// Example: 125 seconds -> "02:05"
+String formatSecondsToTimer(int seconds) {
+  final minutes = seconds ~/ 60;
+  final remainingSeconds = seconds % 60;
+  return '${minutes.toString().padLeft(2, '0')}:${remainingSeconds.toString().padLeft(2, '0')}';
+}

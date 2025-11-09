@@ -2,7 +2,7 @@
 /// Constant string variables that store the `string_key` for localization
 ///
 class AppStrings {
-  // Auth strings
+  // Login strings
   static const loginSlogan = "Secure. Private. Local.";
   static const loginDisclaimer =
       "Admin-created accounts only. Contact your home administrator for access.";
@@ -18,6 +18,25 @@ class AppStrings {
   static const errorPasswordLength = "Password must be at least 12 characters";
   static const errorPasswordMismatch = "Passwords do not match";
   static const continueText = "Continue";
+
+  // OTP strings
+  static const resend = "Resend";
+  static const verifyYourEmail = "Verify Your Email";
+  static const enterTheCodeSentToYourEmail =
+      "Enter the code sent to your email";
+  static const twoFactorAuth = "Two-Factor Authentication";
+  static const authenticatorCode = "Authenticator Code";
+  static const enterTheCodeFromYourAuthenticatorApp =
+      "Enter the code from your authenticator app";
+  static const didNotGetIt = "Didn't get it?";
+  static const verifyAndContinue = "Verify & Continue";
+  static const youMustEnter6Digits = "You must enter 6 digits";
+  static const backupCode = "Backup Code";
+  static const enterYourBackupCode = "Enter your backup code";
+  static const otpEmailSentSuccessfully = "OTP email sent successfully";
+  static const resendAvailableIn = "Resend available in";
+  static const emailVerifiedSuccessfullyPleaseLogin =
+      "Email verified successfully. Please log in.";
 
   // App Bar strings
   static const welcome = "welcome";

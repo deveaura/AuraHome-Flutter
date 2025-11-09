@@ -1,4 +1,4 @@
-part of '../pages/login_page.dart';
+part of '../../pages/login/login_page.dart';
 
 class _LoginForm extends StatefulWidget {
   final GlobalKey<FormBuilderState> formKey;

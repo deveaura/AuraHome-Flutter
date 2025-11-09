@@ -1,26 +1,42 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../../../../features/auth/domain/entities/user/user.dart';
 import '../../../../features/auth/domain/usecases/get_tokens.dart';
+import '../../../../features/auth/domain/usecases/get_user.dart';
 
 part 'session_state.dart';
 part 'session_cubit.freezed.dart';
 
 class SessionCubit extends Cubit<SessionState> {
   final GetTokens _getTokens;
+  final GetUser _getUser;
 
-  SessionCubit({required GetTokens getTokens})
+  SessionCubit({required GetTokens getTokens, required GetUser getUser})
     : _getTokens = getTokens,
+      _getUser = getUser,
       super(const SessionState.initial());
 
   // Called once on app start (ShellRoute)
   Future<void> init() async {
     final token = await _getTokens.accessToken();
-    if (token == null || token.isEmpty) {
-      if (isClosed) return;
 
+    if (isClosed) return;
+
+    if (token == null || token.isEmpty) {
       emit(SessionState.unauthenticated());
       return;
+    }
+
+    // Token exists, try to get user
+    final user = await _getUser();
+
+    if (isClosed) return;
+
+    if (user != null) {
+      emit(SessionState.authenticated(user: user));
+    } else {
+      emit(SessionState.unauthenticated());
     }
   }
 
@@ -31,10 +47,8 @@ class SessionCubit extends Cubit<SessionState> {
 
   void onAvatarUpdated(String? avatarUrl) {
     state.maybeWhen(
-      authenticated: (fullName, _) {
-        emit(
-          SessionState.authenticated(fullName: fullName, avatarUrl: avatarUrl),
-        );
+      authenticated: (user) {
+        emit(SessionState.authenticated(user: user));
       },
       orElse: () {},
     );

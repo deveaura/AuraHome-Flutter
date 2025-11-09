@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import '../../../domain/entities/auth_tokens.dart';
+import '../../../domain/entities/auth_tokens/auth_tokens.dart';
 
 part 'auth_tokens_model.freezed.dart';
 part 'auth_tokens_model.g.dart';
@@ -12,9 +12,9 @@ part 'auth_tokens_model.g.dart';
 abstract class AuthTokensModel with _$AuthTokensModel {
   const factory AuthTokensModel({
     required String accessToken,
-    required DateTime expiresIn,
-    required String? refreshToken,
-    required DateTime? refreshExpiresIn,
+    required DateTime expiresAt,
+    required String refreshToken,
+    required DateTime refreshExpiresAt,
   }) = _AuthTokensModel;
 
   const AuthTokensModel._();
@@ -26,8 +26,8 @@ abstract class AuthTokensModel with _$AuthTokensModel {
 
   AuthTokens toEntity() => AuthTokens(
     accessToken: accessToken,
-    expiresIn: expiresIn,
+    expiresAt: expiresAt,
     refreshToken: refreshToken,
-    refreshExpiresIn: refreshExpiresIn,
+    refreshExpiresAt: refreshExpiresAt,
   );
 }

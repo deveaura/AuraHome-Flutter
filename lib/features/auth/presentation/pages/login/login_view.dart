@@ -1,73 +1,43 @@
-import 'dart:ui' as ui;
+part of 'login_page.dart';
 
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_form_builder/flutter_form_builder.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:form_builder_validators/form_builder_validators.dart';
-import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-
-import '../../../../core/constants/app_assets.dart';
-import '../../../../core/constants/app_preferences.dart';
-import '../../../../core/constants/app_routes.dart';
-import '../../../../core/constants/app_strings.dart';
-import '../../../../core/theme/app_styles.dart';
-import '../../../../core/dependencies/injection_container.dart';
-import '../../../../shared/presentation/widgets/app_toast.dart';
-import '../cubit/auth_cubit.dart';
-import '../widgets/auth_elevated_button.dart';
-import '../widgets/auth_text_form_field.dart';
-
-part '../widgets/login_form.dart';
-
-class LoginPage extends StatelessWidget {
-  LoginPage({super.key});
+class _LoginView extends StatelessWidget {
+  _LoginView();
 
   final _formKey = GlobalKey<FormBuilderState>();
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 24.w),
-                child: Column(
-                  children: [
-                    35.verticalSpace,
-                    _buildLogo(),
-                    60.verticalSpace,
-                    _buildTitle(context),
-                    32.verticalSpace,
-                    _buildDisclaimerText(context),
-                    22.verticalSpace,
-                    _LoginForm(
-                      formKey: _formKey,
-                      onLoginButtonPressed: () =>
-                          _onLoginButtonPressed(context),
-                    ),
-                    12.verticalSpace,
-                    _buildForgotPasswordTextButton(context),
-                    24.verticalSpace,
-                    _buildLoginButton(context),
-                    35.verticalSpace,
-                    _buildDontHaveAccountText(context),
-                    5.verticalSpace,
-                    _buildContactAdministratorTextButton(context),
-                    24.verticalSpace,
-                  ],
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 24.w),
+            child: Column(
+              children: [
+                35.verticalSpace,
+                _buildLogo(),
+                60.verticalSpace,
+                _buildTitle(context),
+                32.verticalSpace,
+                _buildDisclaimerText(context),
+                22.verticalSpace,
+                _LoginForm(
+                  formKey: _formKey,
+                  onLoginButtonPressed: () => _onLoginButtonPressed(context),
                 ),
-              ),
-            ],
+                12.verticalSpace,
+                _buildForgotPasswordTextButton(context),
+                24.verticalSpace,
+                _buildLoginButton(context),
+                35.verticalSpace,
+                _buildDontHaveAccountText(context),
+                5.verticalSpace,
+                _buildContactAdministratorTextButton(context),
+                24.verticalSpace,
+              ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
@@ -155,7 +125,7 @@ class LoginPage extends StatelessWidget {
   }
 
   Widget _buildLoginButton(BuildContext context) {
-    return BlocConsumer<AuthCubit, AuthState>(
+    return BlocBuilder<AuthCubit, AuthState>(
       builder: (context, state) {
         return AuthElevatedButton(
           onPressed: () => _onLoginButtonPressed(context),
@@ -166,28 +136,9 @@ class LoginPage extends StatelessWidget {
           buttonColor: Theme.of(context).colorScheme.primary,
           isLoading: state.maybeWhen(
             authLoading: () => true,
+            sendingOtpEmail: () => true,
             orElse: () => false,
           ),
-        );
-      },
-      listener: (context, state) {
-        state.maybeWhen(
-          authError: (message) {
-            AppToast.show(
-              context: context,
-              type: AppToastType.error,
-              description: message,
-            );
-          },
-          authenticated: (_) async {
-            await getIt<SharedPreferencesWithCache>().setBool(
-              AppPreferences.shouldRedirectToHome,
-              true,
-            );
-            if (!context.mounted) return;
-            context.goNamed(AppRoutes.home);
-          },
-          orElse: () {},
         );
       },
     );

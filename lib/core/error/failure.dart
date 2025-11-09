@@ -47,7 +47,7 @@ sealed class Failure {
         ):
           return const ForbiddenError();
 
-        // Unprocessable Content Error
+        // Not Found Error
         case DioException(
           type: DioExceptionType.badResponse,
           response: Response(statusCode: 404),
@@ -68,6 +68,7 @@ sealed class Failure {
         ):
           return UnprocessableContent(
             error.response?.data['message'] ?? error.response?.data['error'],
+            error.response?.data['errors'],
           );
 
         // Server Error

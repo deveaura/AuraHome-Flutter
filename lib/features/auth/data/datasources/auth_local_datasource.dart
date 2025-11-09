@@ -1,9 +1,14 @@
+import 'dart:convert';
+
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../../../../core/constants/app_preferences.dart';
 import '../models/auth_tokens_model/auth_tokens_model.dart';
+import '../models/user_model/user_model.dart';
 
 abstract class AuthLocalDataSource {
+  Future<void> cacheUser({required UserModel user});
+  Future<UserModel?> getCachedUser();
   Future<void> cacheTokens({required AuthTokensModel authTokens});
   Future<String?> getAccessToken();
   Future<String?> getRefreshToken();
@@ -11,11 +16,31 @@ abstract class AuthLocalDataSource {
 }
 
 class AuthLocalDataSourceImpl implements AuthLocalDataSource {
+  AuthLocalDataSourceImpl(this.secureStorage);
+
   final FlutterSecureStorage secureStorage;
+
+  UserModel? _cachedUser;
   String? _cachedAccess;
   String? _cachedRefresh;
 
-  AuthLocalDataSourceImpl(this.secureStorage);
+  @override
+  Future<void> cacheUser({required UserModel user}) async {
+    _cachedUser = user;
+    await secureStorage.write(
+      key: SecurePreferences.user,
+      value: jsonEncode(user.toJson()),
+    );
+  }
+
+  @override
+  Future<UserModel?> getCachedUser() async {
+    if (_cachedUser != null) return _cachedUser;
+    final userRowJson = await secureStorage.read(key: SecurePreferences.user);
+    if (userRowJson == null) return null;
+    _cachedUser = UserModel.fromJson(jsonDecode(userRowJson));
+    return _cachedUser;
+  }
 
   @override
   Future<void> cacheTokens({required AuthTokensModel authTokens}) async {
@@ -25,12 +50,10 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
       key: SecurePreferences.accessToken,
       value: authTokens.accessToken,
     );
-    if (authTokens.refreshToken != null) {
-      await secureStorage.write(
-        key: SecurePreferences.refreshToken,
-        value: authTokens.refreshToken,
-      );
-    }
+    await secureStorage.write(
+      key: SecurePreferences.refreshToken,
+      value: authTokens.refreshToken,
+    );
   }
 
   @override

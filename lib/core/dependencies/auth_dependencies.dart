@@ -17,7 +17,11 @@ Future<void> _initAuthDependencies() async {
 
   // Use Cases
   _registerFactoryIfAbsent<GetTokens>(() => GetTokens(getIt()));
+  _registerFactoryIfAbsent<GetUser>(() => GetUser(getIt()));
   _registerFactoryIfAbsent<LoginUser>(() => LoginUser(getIt()));
   _registerFactoryIfAbsent<LogoutUser>(() => LogoutUser(getIt()));
   _registerFactoryIfAbsent<RefreshTokens>(() => RefreshTokens(getIt()));
+  _registerFactoryIfAbsent<SendEmailOtp>(() => SendEmailOtp(getIt()));
+  _registerFactoryIfAbsent<VerifyOtp>(() => VerifyOtp(getIt()));
+  _registerFactoryIfAbsent<VerifyEmail>(() => VerifyEmail(getIt()));
 }

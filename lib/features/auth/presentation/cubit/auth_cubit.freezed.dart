@@ -12,11 +12,17 @@ part of 'auth_cubit.dart';
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
-mixin _$AuthState {
+mixin _$AuthState implements DiagnosticableTreeMixin {
 
 
 
 
+@override
+void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  properties
+    ..add(DiagnosticsProperty('type', 'AuthState'))
+    ;
+}
 
 @override
 bool operator ==(Object other) {
@@ -28,7 +34,7 @@ bool operator ==(Object other) {
 int get hashCode => runtimeType.hashCode;
 
 @override
-String toString() {
+String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
   return 'AuthState()';
 }
 
@@ -55,13 +61,18 @@ extension AuthStatePatterns on AuthState {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Initial value)?  initial,TResult Function( _AuthLoading value)?  authLoading,TResult Function( _Authenticated value)?  authenticated,TResult Function( _AuthError value)?  authError,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Initial value)?  initial,TResult Function( _AuthLoading value)?  authLoading,TResult Function( _Authenticated value)?  authenticated,TResult Function( _EmailVerified value)?  emailVerified,TResult Function( _OtpRequired value)?  otpRequired,TResult Function( _SendingOtpEmail value)?  sendingOtpEmail,TResult Function( _OtpEmailSent value)?  otpEmailSent,TResult Function( _OtpResendCoolDown value)?  otpResendCoolDown,TResult Function( _AuthError value)?  authError,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial(_that);case _AuthLoading() when authLoading != null:
 return authLoading(_that);case _Authenticated() when authenticated != null:
-return authenticated(_that);case _AuthError() when authError != null:
+return authenticated(_that);case _EmailVerified() when emailVerified != null:
+return emailVerified(_that);case _OtpRequired() when otpRequired != null:
+return otpRequired(_that);case _SendingOtpEmail() when sendingOtpEmail != null:
+return sendingOtpEmail(_that);case _OtpEmailSent() when otpEmailSent != null:
+return otpEmailSent(_that);case _OtpResendCoolDown() when otpResendCoolDown != null:
+return otpResendCoolDown(_that);case _AuthError() when authError != null:
 return authError(_that);case _:
   return orElse();
 
@@ -80,13 +91,18 @@ return authError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Initial value)  initial,required TResult Function( _AuthLoading value)  authLoading,required TResult Function( _Authenticated value)  authenticated,required TResult Function( _AuthError value)  authError,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Initial value)  initial,required TResult Function( _AuthLoading value)  authLoading,required TResult Function( _Authenticated value)  authenticated,required TResult Function( _EmailVerified value)  emailVerified,required TResult Function( _OtpRequired value)  otpRequired,required TResult Function( _SendingOtpEmail value)  sendingOtpEmail,required TResult Function( _OtpEmailSent value)  otpEmailSent,required TResult Function( _OtpResendCoolDown value)  otpResendCoolDown,required TResult Function( _AuthError value)  authError,}){
 final _that = this;
 switch (_that) {
 case _Initial():
 return initial(_that);case _AuthLoading():
 return authLoading(_that);case _Authenticated():
-return authenticated(_that);case _AuthError():
+return authenticated(_that);case _EmailVerified():
+return emailVerified(_that);case _OtpRequired():
+return otpRequired(_that);case _SendingOtpEmail():
+return sendingOtpEmail(_that);case _OtpEmailSent():
+return otpEmailSent(_that);case _OtpResendCoolDown():
+return otpResendCoolDown(_that);case _AuthError():
 return authError(_that);case _:
   throw StateError('Unexpected subclass');
 
@@ -104,13 +120,18 @@ return authError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Initial value)?  initial,TResult? Function( _AuthLoading value)?  authLoading,TResult? Function( _Authenticated value)?  authenticated,TResult? Function( _AuthError value)?  authError,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Initial value)?  initial,TResult? Function( _AuthLoading value)?  authLoading,TResult? Function( _Authenticated value)?  authenticated,TResult? Function( _EmailVerified value)?  emailVerified,TResult? Function( _OtpRequired value)?  otpRequired,TResult? Function( _SendingOtpEmail value)?  sendingOtpEmail,TResult? Function( _OtpEmailSent value)?  otpEmailSent,TResult? Function( _OtpResendCoolDown value)?  otpResendCoolDown,TResult? Function( _AuthError value)?  authError,}){
 final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial(_that);case _AuthLoading() when authLoading != null:
 return authLoading(_that);case _Authenticated() when authenticated != null:
-return authenticated(_that);case _AuthError() when authError != null:
+return authenticated(_that);case _EmailVerified() when emailVerified != null:
+return emailVerified(_that);case _OtpRequired() when otpRequired != null:
+return otpRequired(_that);case _SendingOtpEmail() when sendingOtpEmail != null:
+return sendingOtpEmail(_that);case _OtpEmailSent() when otpEmailSent != null:
+return otpEmailSent(_that);case _OtpResendCoolDown() when otpResendCoolDown != null:
+return otpResendCoolDown(_that);case _AuthError() when authError != null:
 return authError(_that);case _:
   return null;
 
@@ -128,12 +149,17 @@ return authError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  authLoading,TResult Function( AuthTokens tokens)?  authenticated,TResult Function( String message)?  authError,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  authLoading,TResult Function( User user,  AuthTokens tokens)?  authenticated,TResult Function( User user)?  emailVerified,TResult Function( OtpVerificationType verificationType,  int userId,  String email)?  otpRequired,TResult Function()?  sendingOtpEmail,TResult Function( OtpVerificationType verificationType,  int userId,  String email,  int coolDownSeconds)?  otpEmailSent,TResult Function( int remainingSeconds)?  otpResendCoolDown,TResult Function( String message)?  authError,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _AuthLoading() when authLoading != null:
 return authLoading();case _Authenticated() when authenticated != null:
-return authenticated(_that.tokens);case _AuthError() when authError != null:
+return authenticated(_that.user,_that.tokens);case _EmailVerified() when emailVerified != null:
+return emailVerified(_that.user);case _OtpRequired() when otpRequired != null:
+return otpRequired(_that.verificationType,_that.userId,_that.email);case _SendingOtpEmail() when sendingOtpEmail != null:
+return sendingOtpEmail();case _OtpEmailSent() when otpEmailSent != null:
+return otpEmailSent(_that.verificationType,_that.userId,_that.email,_that.coolDownSeconds);case _OtpResendCoolDown() when otpResendCoolDown != null:
+return otpResendCoolDown(_that.remainingSeconds);case _AuthError() when authError != null:
 return authError(_that.message);case _:
   return orElse();
 
@@ -152,12 +178,17 @@ return authError(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  authLoading,required TResult Function( AuthTokens tokens)  authenticated,required TResult Function( String message)  authError,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  authLoading,required TResult Function( User user,  AuthTokens tokens)  authenticated,required TResult Function( User user)  emailVerified,required TResult Function( OtpVerificationType verificationType,  int userId,  String email)  otpRequired,required TResult Function()  sendingOtpEmail,required TResult Function( OtpVerificationType verificationType,  int userId,  String email,  int coolDownSeconds)  otpEmailSent,required TResult Function( int remainingSeconds)  otpResendCoolDown,required TResult Function( String message)  authError,}) {final _that = this;
 switch (_that) {
 case _Initial():
 return initial();case _AuthLoading():
 return authLoading();case _Authenticated():
-return authenticated(_that.tokens);case _AuthError():
+return authenticated(_that.user,_that.tokens);case _EmailVerified():
+return emailVerified(_that.user);case _OtpRequired():
+return otpRequired(_that.verificationType,_that.userId,_that.email);case _SendingOtpEmail():
+return sendingOtpEmail();case _OtpEmailSent():
+return otpEmailSent(_that.verificationType,_that.userId,_that.email,_that.coolDownSeconds);case _OtpResendCoolDown():
+return otpResendCoolDown(_that.remainingSeconds);case _AuthError():
 return authError(_that.message);case _:
   throw StateError('Unexpected subclass');
 
@@ -175,12 +206,17 @@ return authError(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  authLoading,TResult? Function( AuthTokens tokens)?  authenticated,TResult? Function( String message)?  authError,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  authLoading,TResult? Function( User user,  AuthTokens tokens)?  authenticated,TResult? Function( User user)?  emailVerified,TResult? Function( OtpVerificationType verificationType,  int userId,  String email)?  otpRequired,TResult? Function()?  sendingOtpEmail,TResult? Function( OtpVerificationType verificationType,  int userId,  String email,  int coolDownSeconds)?  otpEmailSent,TResult? Function( int remainingSeconds)?  otpResendCoolDown,TResult? Function( String message)?  authError,}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _AuthLoading() when authLoading != null:
 return authLoading();case _Authenticated() when authenticated != null:
-return authenticated(_that.tokens);case _AuthError() when authError != null:
+return authenticated(_that.user,_that.tokens);case _EmailVerified() when emailVerified != null:
+return emailVerified(_that.user);case _OtpRequired() when otpRequired != null:
+return otpRequired(_that.verificationType,_that.userId,_that.email);case _SendingOtpEmail() when sendingOtpEmail != null:
+return sendingOtpEmail();case _OtpEmailSent() when otpEmailSent != null:
+return otpEmailSent(_that.verificationType,_that.userId,_that.email,_that.coolDownSeconds);case _OtpResendCoolDown() when otpResendCoolDown != null:
+return otpResendCoolDown(_that.remainingSeconds);case _AuthError() when authError != null:
 return authError(_that.message);case _:
   return null;
 
@@ -192,7 +228,7 @@ return authError(_that.message);case _:
 /// @nodoc
 
 
-class _Initial implements AuthState {
+class _Initial with DiagnosticableTreeMixin implements AuthState {
   const _Initial();
   
 
@@ -200,6 +236,12 @@ class _Initial implements AuthState {
 
 
 
+@override
+void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  properties
+    ..add(DiagnosticsProperty('type', 'AuthState.initial'))
+    ;
+}
 
 @override
 bool operator ==(Object other) {
@@ -211,7 +253,7 @@ bool operator ==(Object other) {
 int get hashCode => runtimeType.hashCode;
 
 @override
-String toString() {
+String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
   return 'AuthState.initial()';
 }
 
@@ -224,7 +266,7 @@ String toString() {
 /// @nodoc
 
 
-class _AuthLoading implements AuthState {
+class _AuthLoading with DiagnosticableTreeMixin implements AuthState {
   const _AuthLoading();
   
 
@@ -232,6 +274,12 @@ class _AuthLoading implements AuthState {
 
 
 
+@override
+void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  properties
+    ..add(DiagnosticsProperty('type', 'AuthState.authLoading'))
+    ;
+}
 
 @override
 bool operator ==(Object other) {
@@ -243,7 +291,7 @@ bool operator ==(Object other) {
 int get hashCode => runtimeType.hashCode;
 
 @override
-String toString() {
+String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
   return 'AuthState.authLoading()';
 }
 
@@ -256,10 +304,11 @@ String toString() {
 /// @nodoc
 
 
-class _Authenticated implements AuthState {
-  const _Authenticated({required this.tokens});
+class _Authenticated with DiagnosticableTreeMixin implements AuthState {
+  const _Authenticated({required this.user, required this.tokens});
   
 
+ final  User user;
  final  AuthTokens tokens;
 
 /// Create a copy of AuthState
@@ -269,19 +318,25 @@ class _Authenticated implements AuthState {
 _$AuthenticatedCopyWith<_Authenticated> get copyWith => __$AuthenticatedCopyWithImpl<_Authenticated>(this, _$identity);
 
 
+@override
+void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  properties
+    ..add(DiagnosticsProperty('type', 'AuthState.authenticated'))
+    ..add(DiagnosticsProperty('user', user))..add(DiagnosticsProperty('tokens', tokens));
+}
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Authenticated&&(identical(other.tokens, tokens) || other.tokens == tokens));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Authenticated&&(identical(other.user, user) || other.user == user)&&(identical(other.tokens, tokens) || other.tokens == tokens));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,tokens);
+int get hashCode => Object.hash(runtimeType,user,tokens);
 
 @override
-String toString() {
-  return 'AuthState.authenticated(tokens: $tokens)';
+String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
+  return 'AuthState.authenticated(user: $user, tokens: $tokens)';
 }
 
 
@@ -292,7 +347,7 @@ abstract mixin class _$AuthenticatedCopyWith<$Res> implements $AuthStateCopyWith
   factory _$AuthenticatedCopyWith(_Authenticated value, $Res Function(_Authenticated) _then) = __$AuthenticatedCopyWithImpl;
 @useResult
 $Res call({
- AuthTokens tokens
+ User user, AuthTokens tokens
 });
 
 
@@ -309,9 +364,10 @@ class __$AuthenticatedCopyWithImpl<$Res>
 
 /// Create a copy of AuthState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? tokens = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? user = null,Object? tokens = null,}) {
   return _then(_Authenticated(
-tokens: null == tokens ? _self.tokens : tokens // ignore: cast_nullable_to_non_nullable
+user: null == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
+as User,tokens: null == tokens ? _self.tokens : tokens // ignore: cast_nullable_to_non_nullable
 as AuthTokens,
   ));
 }
@@ -322,7 +378,343 @@ as AuthTokens,
 /// @nodoc
 
 
-class _AuthError implements AuthState {
+class _EmailVerified with DiagnosticableTreeMixin implements AuthState {
+  const _EmailVerified({required this.user});
+  
+
+ final  User user;
+
+/// Create a copy of AuthState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$EmailVerifiedCopyWith<_EmailVerified> get copyWith => __$EmailVerifiedCopyWithImpl<_EmailVerified>(this, _$identity);
+
+
+@override
+void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  properties
+    ..add(DiagnosticsProperty('type', 'AuthState.emailVerified'))
+    ..add(DiagnosticsProperty('user', user));
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EmailVerified&&(identical(other.user, user) || other.user == user));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,user);
+
+@override
+String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
+  return 'AuthState.emailVerified(user: $user)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$EmailVerifiedCopyWith<$Res> implements $AuthStateCopyWith<$Res> {
+  factory _$EmailVerifiedCopyWith(_EmailVerified value, $Res Function(_EmailVerified) _then) = __$EmailVerifiedCopyWithImpl;
+@useResult
+$Res call({
+ User user
+});
+
+
+
+
+}
+/// @nodoc
+class __$EmailVerifiedCopyWithImpl<$Res>
+    implements _$EmailVerifiedCopyWith<$Res> {
+  __$EmailVerifiedCopyWithImpl(this._self, this._then);
+
+  final _EmailVerified _self;
+  final $Res Function(_EmailVerified) _then;
+
+/// Create a copy of AuthState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? user = null,}) {
+  return _then(_EmailVerified(
+user: null == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
+as User,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _OtpRequired with DiagnosticableTreeMixin implements AuthState {
+  const _OtpRequired({required this.verificationType, required this.userId, required this.email});
+  
+
+ final  OtpVerificationType verificationType;
+ final  int userId;
+ final  String email;
+
+/// Create a copy of AuthState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$OtpRequiredCopyWith<_OtpRequired> get copyWith => __$OtpRequiredCopyWithImpl<_OtpRequired>(this, _$identity);
+
+
+@override
+void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  properties
+    ..add(DiagnosticsProperty('type', 'AuthState.otpRequired'))
+    ..add(DiagnosticsProperty('verificationType', verificationType))..add(DiagnosticsProperty('userId', userId))..add(DiagnosticsProperty('email', email));
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OtpRequired&&(identical(other.verificationType, verificationType) || other.verificationType == verificationType)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.email, email) || other.email == email));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,verificationType,userId,email);
+
+@override
+String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
+  return 'AuthState.otpRequired(verificationType: $verificationType, userId: $userId, email: $email)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$OtpRequiredCopyWith<$Res> implements $AuthStateCopyWith<$Res> {
+  factory _$OtpRequiredCopyWith(_OtpRequired value, $Res Function(_OtpRequired) _then) = __$OtpRequiredCopyWithImpl;
+@useResult
+$Res call({
+ OtpVerificationType verificationType, int userId, String email
+});
+
+
+
+
+}
+/// @nodoc
+class __$OtpRequiredCopyWithImpl<$Res>
+    implements _$OtpRequiredCopyWith<$Res> {
+  __$OtpRequiredCopyWithImpl(this._self, this._then);
+
+  final _OtpRequired _self;
+  final $Res Function(_OtpRequired) _then;
+
+/// Create a copy of AuthState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? verificationType = null,Object? userId = null,Object? email = null,}) {
+  return _then(_OtpRequired(
+verificationType: null == verificationType ? _self.verificationType : verificationType // ignore: cast_nullable_to_non_nullable
+as OtpVerificationType,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
+as int,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _SendingOtpEmail with DiagnosticableTreeMixin implements AuthState {
+  const _SendingOtpEmail();
+  
+
+
+
+
+
+@override
+void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  properties
+    ..add(DiagnosticsProperty('type', 'AuthState.sendingOtpEmail'))
+    ;
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SendingOtpEmail);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
+  return 'AuthState.sendingOtpEmail()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _OtpEmailSent with DiagnosticableTreeMixin implements AuthState {
+  const _OtpEmailSent({required this.verificationType, required this.userId, required this.email, required this.coolDownSeconds});
+  
+
+ final  OtpVerificationType verificationType;
+ final  int userId;
+ final  String email;
+ final  int coolDownSeconds;
+
+/// Create a copy of AuthState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$OtpEmailSentCopyWith<_OtpEmailSent> get copyWith => __$OtpEmailSentCopyWithImpl<_OtpEmailSent>(this, _$identity);
+
+
+@override
+void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  properties
+    ..add(DiagnosticsProperty('type', 'AuthState.otpEmailSent'))
+    ..add(DiagnosticsProperty('verificationType', verificationType))..add(DiagnosticsProperty('userId', userId))..add(DiagnosticsProperty('email', email))..add(DiagnosticsProperty('coolDownSeconds', coolDownSeconds));
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OtpEmailSent&&(identical(other.verificationType, verificationType) || other.verificationType == verificationType)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.email, email) || other.email == email)&&(identical(other.coolDownSeconds, coolDownSeconds) || other.coolDownSeconds == coolDownSeconds));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,verificationType,userId,email,coolDownSeconds);
+
+@override
+String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
+  return 'AuthState.otpEmailSent(verificationType: $verificationType, userId: $userId, email: $email, coolDownSeconds: $coolDownSeconds)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$OtpEmailSentCopyWith<$Res> implements $AuthStateCopyWith<$Res> {
+  factory _$OtpEmailSentCopyWith(_OtpEmailSent value, $Res Function(_OtpEmailSent) _then) = __$OtpEmailSentCopyWithImpl;
+@useResult
+$Res call({
+ OtpVerificationType verificationType, int userId, String email, int coolDownSeconds
+});
+
+
+
+
+}
+/// @nodoc
+class __$OtpEmailSentCopyWithImpl<$Res>
+    implements _$OtpEmailSentCopyWith<$Res> {
+  __$OtpEmailSentCopyWithImpl(this._self, this._then);
+
+  final _OtpEmailSent _self;
+  final $Res Function(_OtpEmailSent) _then;
+
+/// Create a copy of AuthState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? verificationType = null,Object? userId = null,Object? email = null,Object? coolDownSeconds = null,}) {
+  return _then(_OtpEmailSent(
+verificationType: null == verificationType ? _self.verificationType : verificationType // ignore: cast_nullable_to_non_nullable
+as OtpVerificationType,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
+as int,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
+as String,coolDownSeconds: null == coolDownSeconds ? _self.coolDownSeconds : coolDownSeconds // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _OtpResendCoolDown with DiagnosticableTreeMixin implements AuthState {
+  const _OtpResendCoolDown({required this.remainingSeconds});
+  
+
+ final  int remainingSeconds;
+
+/// Create a copy of AuthState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$OtpResendCoolDownCopyWith<_OtpResendCoolDown> get copyWith => __$OtpResendCoolDownCopyWithImpl<_OtpResendCoolDown>(this, _$identity);
+
+
+@override
+void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  properties
+    ..add(DiagnosticsProperty('type', 'AuthState.otpResendCoolDown'))
+    ..add(DiagnosticsProperty('remainingSeconds', remainingSeconds));
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OtpResendCoolDown&&(identical(other.remainingSeconds, remainingSeconds) || other.remainingSeconds == remainingSeconds));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,remainingSeconds);
+
+@override
+String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
+  return 'AuthState.otpResendCoolDown(remainingSeconds: $remainingSeconds)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$OtpResendCoolDownCopyWith<$Res> implements $AuthStateCopyWith<$Res> {
+  factory _$OtpResendCoolDownCopyWith(_OtpResendCoolDown value, $Res Function(_OtpResendCoolDown) _then) = __$OtpResendCoolDownCopyWithImpl;
+@useResult
+$Res call({
+ int remainingSeconds
+});
+
+
+
+
+}
+/// @nodoc
+class __$OtpResendCoolDownCopyWithImpl<$Res>
+    implements _$OtpResendCoolDownCopyWith<$Res> {
+  __$OtpResendCoolDownCopyWithImpl(this._self, this._then);
+
+  final _OtpResendCoolDown _self;
+  final $Res Function(_OtpResendCoolDown) _then;
+
+/// Create a copy of AuthState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? remainingSeconds = null,}) {
+  return _then(_OtpResendCoolDown(
+remainingSeconds: null == remainingSeconds ? _self.remainingSeconds : remainingSeconds // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _AuthError with DiagnosticableTreeMixin implements AuthState {
   const _AuthError(this.message);
   
 
@@ -335,6 +727,12 @@ class _AuthError implements AuthState {
 _$AuthErrorCopyWith<_AuthError> get copyWith => __$AuthErrorCopyWithImpl<_AuthError>(this, _$identity);
 
 
+@override
+void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  properties
+    ..add(DiagnosticsProperty('type', 'AuthState.authError'))
+    ..add(DiagnosticsProperty('message', message));
+}
 
 @override
 bool operator ==(Object other) {
@@ -346,7 +744,7 @@ bool operator ==(Object other) {
 int get hashCode => Object.hash(runtimeType,message);
 
 @override
-String toString() {
+String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
   return 'AuthState.authError(message: $message)';
 }
 

@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AuthTokensModel implements DiagnosticableTreeMixin {
 
- String get accessToken; DateTime get expiresIn; String? get refreshToken; DateTime? get refreshExpiresIn;
+ String get accessToken; DateTime get expiresAt; String get refreshToken; DateTime get refreshExpiresAt;
 /// Create a copy of AuthTokensModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -29,21 +29,21 @@ $AuthTokensModelCopyWith<AuthTokensModel> get copyWith => _$AuthTokensModelCopyW
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
   properties
     ..add(DiagnosticsProperty('type', 'AuthTokensModel'))
-    ..add(DiagnosticsProperty('accessToken', accessToken))..add(DiagnosticsProperty('expiresIn', expiresIn))..add(DiagnosticsProperty('refreshToken', refreshToken))..add(DiagnosticsProperty('refreshExpiresIn', refreshExpiresIn));
+    ..add(DiagnosticsProperty('accessToken', accessToken))..add(DiagnosticsProperty('expiresAt', expiresAt))..add(DiagnosticsProperty('refreshToken', refreshToken))..add(DiagnosticsProperty('refreshExpiresAt', refreshExpiresAt));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthTokensModel&&(identical(other.accessToken, accessToken) || other.accessToken == accessToken)&&(identical(other.expiresIn, expiresIn) || other.expiresIn == expiresIn)&&(identical(other.refreshToken, refreshToken) || other.refreshToken == refreshToken)&&(identical(other.refreshExpiresIn, refreshExpiresIn) || other.refreshExpiresIn == refreshExpiresIn));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthTokensModel&&(identical(other.accessToken, accessToken) || other.accessToken == accessToken)&&(identical(other.expiresAt, expiresAt) || other.expiresAt == expiresAt)&&(identical(other.refreshToken, refreshToken) || other.refreshToken == refreshToken)&&(identical(other.refreshExpiresAt, refreshExpiresAt) || other.refreshExpiresAt == refreshExpiresAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,accessToken,expiresIn,refreshToken,refreshExpiresIn);
+int get hashCode => Object.hash(runtimeType,accessToken,expiresAt,refreshToken,refreshExpiresAt);
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'AuthTokensModel(accessToken: $accessToken, expiresIn: $expiresIn, refreshToken: $refreshToken, refreshExpiresIn: $refreshExpiresIn)';
+  return 'AuthTokensModel(accessToken: $accessToken, expiresAt: $expiresAt, refreshToken: $refreshToken, refreshExpiresAt: $refreshExpiresAt)';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $AuthTokensModelCopyWith<$Res>  {
   factory $AuthTokensModelCopyWith(AuthTokensModel value, $Res Function(AuthTokensModel) _then) = _$AuthTokensModelCopyWithImpl;
 @useResult
 $Res call({
- String accessToken, DateTime expiresIn, String? refreshToken, DateTime? refreshExpiresIn
+ String accessToken, DateTime expiresAt, String refreshToken, DateTime refreshExpiresAt
 });
 
 
@@ -71,13 +71,13 @@ class _$AuthTokensModelCopyWithImpl<$Res>
 
 /// Create a copy of AuthTokensModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? accessToken = null,Object? expiresIn = null,Object? refreshToken = freezed,Object? refreshExpiresIn = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? accessToken = null,Object? expiresAt = null,Object? refreshToken = null,Object? refreshExpiresAt = null,}) {
   return _then(_self.copyWith(
 accessToken: null == accessToken ? _self.accessToken : accessToken // ignore: cast_nullable_to_non_nullable
-as String,expiresIn: null == expiresIn ? _self.expiresIn : expiresIn // ignore: cast_nullable_to_non_nullable
-as DateTime,refreshToken: freezed == refreshToken ? _self.refreshToken : refreshToken // ignore: cast_nullable_to_non_nullable
-as String?,refreshExpiresIn: freezed == refreshExpiresIn ? _self.refreshExpiresIn : refreshExpiresIn // ignore: cast_nullable_to_non_nullable
-as DateTime?,
+as String,expiresAt: null == expiresAt ? _self.expiresAt : expiresAt // ignore: cast_nullable_to_non_nullable
+as DateTime,refreshToken: null == refreshToken ? _self.refreshToken : refreshToken // ignore: cast_nullable_to_non_nullable
+as String,refreshExpiresAt: null == refreshExpiresAt ? _self.refreshExpiresAt : refreshExpiresAt // ignore: cast_nullable_to_non_nullable
+as DateTime,
   ));
 }
 
@@ -162,10 +162,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String accessToken,  DateTime expiresIn,  String? refreshToken,  DateTime? refreshExpiresIn)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String accessToken,  DateTime expiresAt,  String refreshToken,  DateTime refreshExpiresAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AuthTokensModel() when $default != null:
-return $default(_that.accessToken,_that.expiresIn,_that.refreshToken,_that.refreshExpiresIn);case _:
+return $default(_that.accessToken,_that.expiresAt,_that.refreshToken,_that.refreshExpiresAt);case _:
   return orElse();
 
 }
@@ -183,10 +183,10 @@ return $default(_that.accessToken,_that.expiresIn,_that.refreshToken,_that.refre
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String accessToken,  DateTime expiresIn,  String? refreshToken,  DateTime? refreshExpiresIn)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String accessToken,  DateTime expiresAt,  String refreshToken,  DateTime refreshExpiresAt)  $default,) {final _that = this;
 switch (_that) {
 case _AuthTokensModel():
-return $default(_that.accessToken,_that.expiresIn,_that.refreshToken,_that.refreshExpiresIn);case _:
+return $default(_that.accessToken,_that.expiresAt,_that.refreshToken,_that.refreshExpiresAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -203,10 +203,10 @@ return $default(_that.accessToken,_that.expiresIn,_that.refreshToken,_that.refre
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String accessToken,  DateTime expiresIn,  String? refreshToken,  DateTime? refreshExpiresIn)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String accessToken,  DateTime expiresAt,  String refreshToken,  DateTime refreshExpiresAt)?  $default,) {final _that = this;
 switch (_that) {
 case _AuthTokensModel() when $default != null:
-return $default(_that.accessToken,_that.expiresIn,_that.refreshToken,_that.refreshExpiresIn);case _:
+return $default(_that.accessToken,_that.expiresAt,_that.refreshToken,_that.refreshExpiresAt);case _:
   return null;
 
 }
@@ -218,13 +218,13 @@ return $default(_that.accessToken,_that.expiresIn,_that.refreshToken,_that.refre
 @JsonSerializable()
 
 class _AuthTokensModel extends AuthTokensModel with DiagnosticableTreeMixin {
-  const _AuthTokensModel({required this.accessToken, required this.expiresIn, required this.refreshToken, required this.refreshExpiresIn}): super._();
+  const _AuthTokensModel({required this.accessToken, required this.expiresAt, required this.refreshToken, required this.refreshExpiresAt}): super._();
   factory _AuthTokensModel.fromJson(Map<String, dynamic> json) => _$AuthTokensModelFromJson(json);
 
 @override final  String accessToken;
-@override final  DateTime expiresIn;
-@override final  String? refreshToken;
-@override final  DateTime? refreshExpiresIn;
+@override final  DateTime expiresAt;
+@override final  String refreshToken;
+@override final  DateTime refreshExpiresAt;
 
 /// Create a copy of AuthTokensModel
 /// with the given fields replaced by the non-null parameter values.
@@ -240,21 +240,21 @@ Map<String, dynamic> toJson() {
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
   properties
     ..add(DiagnosticsProperty('type', 'AuthTokensModel'))
-    ..add(DiagnosticsProperty('accessToken', accessToken))..add(DiagnosticsProperty('expiresIn', expiresIn))..add(DiagnosticsProperty('refreshToken', refreshToken))..add(DiagnosticsProperty('refreshExpiresIn', refreshExpiresIn));
+    ..add(DiagnosticsProperty('accessToken', accessToken))..add(DiagnosticsProperty('expiresAt', expiresAt))..add(DiagnosticsProperty('refreshToken', refreshToken))..add(DiagnosticsProperty('refreshExpiresAt', refreshExpiresAt));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthTokensModel&&(identical(other.accessToken, accessToken) || other.accessToken == accessToken)&&(identical(other.expiresIn, expiresIn) || other.expiresIn == expiresIn)&&(identical(other.refreshToken, refreshToken) || other.refreshToken == refreshToken)&&(identical(other.refreshExpiresIn, refreshExpiresIn) || other.refreshExpiresIn == refreshExpiresIn));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthTokensModel&&(identical(other.accessToken, accessToken) || other.accessToken == accessToken)&&(identical(other.expiresAt, expiresAt) || other.expiresAt == expiresAt)&&(identical(other.refreshToken, refreshToken) || other.refreshToken == refreshToken)&&(identical(other.refreshExpiresAt, refreshExpiresAt) || other.refreshExpiresAt == refreshExpiresAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,accessToken,expiresIn,refreshToken,refreshExpiresIn);
+int get hashCode => Object.hash(runtimeType,accessToken,expiresAt,refreshToken,refreshExpiresAt);
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'AuthTokensModel(accessToken: $accessToken, expiresIn: $expiresIn, refreshToken: $refreshToken, refreshExpiresIn: $refreshExpiresIn)';
+  return 'AuthTokensModel(accessToken: $accessToken, expiresAt: $expiresAt, refreshToken: $refreshToken, refreshExpiresAt: $refreshExpiresAt)';
 }
 
 
@@ -265,7 +265,7 @@ abstract mixin class _$AuthTokensModelCopyWith<$Res> implements $AuthTokensModel
   factory _$AuthTokensModelCopyWith(_AuthTokensModel value, $Res Function(_AuthTokensModel) _then) = __$AuthTokensModelCopyWithImpl;
 @override @useResult
 $Res call({
- String accessToken, DateTime expiresIn, String? refreshToken, DateTime? refreshExpiresIn
+ String accessToken, DateTime expiresAt, String refreshToken, DateTime refreshExpiresAt
 });
 
 
@@ -282,13 +282,13 @@ class __$AuthTokensModelCopyWithImpl<$Res>
 
 /// Create a copy of AuthTokensModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? accessToken = null,Object? expiresIn = null,Object? refreshToken = freezed,Object? refreshExpiresIn = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? accessToken = null,Object? expiresAt = null,Object? refreshToken = null,Object? refreshExpiresAt = null,}) {
   return _then(_AuthTokensModel(
 accessToken: null == accessToken ? _self.accessToken : accessToken // ignore: cast_nullable_to_non_nullable
-as String,expiresIn: null == expiresIn ? _self.expiresIn : expiresIn // ignore: cast_nullable_to_non_nullable
-as DateTime,refreshToken: freezed == refreshToken ? _self.refreshToken : refreshToken // ignore: cast_nullable_to_non_nullable
-as String?,refreshExpiresIn: freezed == refreshExpiresIn ? _self.refreshExpiresIn : refreshExpiresIn // ignore: cast_nullable_to_non_nullable
-as DateTime?,
+as String,expiresAt: null == expiresAt ? _self.expiresAt : expiresAt // ignore: cast_nullable_to_non_nullable
+as DateTime,refreshToken: null == refreshToken ? _self.refreshToken : refreshToken // ignore: cast_nullable_to_non_nullable
+as String,refreshExpiresAt: null == refreshExpiresAt ? _self.refreshExpiresAt : refreshExpiresAt // ignore: cast_nullable_to_non_nullable
+as DateTime,
   ));
 }
 

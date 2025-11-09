@@ -31,7 +31,14 @@ class NotAcceptable extends Failure {
 
 class UnprocessableContent extends Failure {
   final String message;
-  const UnprocessableContent(this.message);
+  final Map<String, dynamic> errors;
+  const UnprocessableContent(this.message, this.errors);
+
+  /// Formats all validation errors into a single string separated by newlines
+  String get formattedErrors {
+    if (errors.isEmpty) return message;
+    return errors.values.expand((errorList) => errorList).join('\n');
+  }
 }
 
 class UnexpectedError extends Failure {

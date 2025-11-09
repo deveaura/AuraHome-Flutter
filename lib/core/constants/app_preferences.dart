@@ -7,6 +7,7 @@ class AppPreferences {
 }
 
 class SecurePreferences {
+  static const user = 'USER';
   static const accessToken = 'ACCESS_TOKEN';
   static const refreshToken = 'REFRESH_TOKEN';
 }

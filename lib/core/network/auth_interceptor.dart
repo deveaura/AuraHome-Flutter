@@ -63,7 +63,7 @@ class AuthInterceptor extends Interceptor {
     final isRefreshRequest = _isRefreshRequest(reqOptions);
     final is401 = _is401Error(err);
 
-    if (is401 && _isLogoutRequest(reqOptions)) {
+    if (is401 && _isWhiteListedEndPoint(reqOptions)) {
       handler.next(err);
       return;
     }
@@ -134,12 +134,16 @@ class AuthInterceptor extends Interceptor {
     return options.path.endsWith(ApiUrls.refreshToken);
   }
 
-  bool _isLogoutRequest(RequestOptions options) {
-    final uriPath = options.uri.path;
-    if (uriPath.isNotEmpty) {
-      return uriPath.endsWith(ApiUrls.logout);
-    }
-    return options.path.endsWith(ApiUrls.logout);
+  bool _isWhiteListedEndPoint(RequestOptions options) {
+    bool isWhiteListed;
+
+    isWhiteListed = options.path.endsWith(ApiUrls.logout);
+    if (isWhiteListed) return true;
+
+    isWhiteListed = options.path.endsWith(ApiUrls.login);
+    if (isWhiteListed) return true;
+
+    return false;
   }
 
   Future<Response<dynamic>> _retryRequestWithNewToken(
