@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../features/auth/auth.dart';
 import '../../features/auth/presentation/pages/otp/otp_verification_page.dart';
@@ -8,6 +9,7 @@ import '../../features/home/home.dart';
 import '../../features/splash/splash.dart';
 import '../../shared/presentation/cubit/session/session_cubit.dart';
 import '../../shared/presentation/widgets/quit_on_double_back.dart';
+import '../constants/app_preferences.dart';
 import '../dependencies/injection_container.dart';
 import '../constants/app_routes.dart';
 import '../utilities/transition_factory.dart';
@@ -91,36 +93,34 @@ class AppRouter {
       ),
     ],
     redirect: (context, state) {
-      // final shouldRedirectToHome =
-      //     getIt<SharedPreferencesWithCache>().getBool(
-      //       AppPreferences.shouldRedirectToHome,
-      //     ) ??
-      //     false;
-      // final loc = state.uri.path;
+      final shouldRedirectToHome =
+          getIt<SharedPreferencesWithCache>().getBool(
+            AppPreferences.shouldRedirectToHome,
+          ) ??
+          false;
+      final loc = state.uri.path;
 
-      // final splashPath = '/${AppRoutes.splashScreen}';
-      // final onboardingPath = '/${AppRoutes.onboarding}';
-      // final welcomeRoot = '/${AppRoutes.welcome}';
-      // final homePath = state.namedLocation(AppRoutes.home);
+      final splashPath = '/${AppRoutes.splashScreen}';
+      final loginPath = '/${AppRoutes.login}';
+      final homePath = state.namedLocation(AppRoutes.home);
 
-      // final isOnboarding = loc == onboardingPath;
-      // final isInWelcome = loc.startsWith(welcomeRoot);
+      final isInLogin = loc.startsWith(loginPath);
 
-      // if (loc == splashPath) {
-      //   return null; // always allow splash
-      // }
+      if (loc == splashPath) {
+        return null; // always allow splash
+      }
 
-      // if (shouldRedirectToHome) {
-      //   if (isOnboarding || isInWelcome) {
-      //     return homePath; // redirect away from blocked pages
-      //   }
-      //   return null; // allow everything else
-      // }
+      if (shouldRedirectToHome) {
+        if (isInLogin) {
+          return homePath; // redirect away from blocked pages
+        }
+        return null; // allow everything else
+      }
 
-      // // Not logged in or guest: keep them on onboarding/welcome, otherwise send to onboarding
-      // if (!isOnboarding && !isInWelcome) {
-      //   return onboardingPath;
-      // }
+      // Not logged in or guest: keep them on onboarding/welcome, otherwise send to onboarding
+      if (!isInLogin) {
+        return loginPath;
+      }
 
       return null;
     },

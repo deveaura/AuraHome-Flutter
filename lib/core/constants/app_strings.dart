@@ -38,8 +38,11 @@ class AppStrings {
   static const emailVerifiedSuccessfullyPleaseLogin =
       "Email verified successfully. Please log in.";
 
-  // App Bar strings
-  static const welcome = "welcome";
+  // Home strings
+  static const goodEvening = "Good Evening";
+  static const allSecure = "All Secure";
+  static const devicesOnline = "devices online";
+  static const devices = "Devices";
 
   // Error & Status strings
   static const success = "Success!";

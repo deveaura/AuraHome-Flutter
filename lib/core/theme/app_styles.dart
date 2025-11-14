@@ -26,6 +26,12 @@ class AppStyles {
     fontVariations: const [FontVariation.weight(400)],
   );
 
+  static final f12w500 = TextStyle(
+    fontSize: 12.sp,
+    fontWeight: FontWeight.w500,
+    fontVariations: const [FontVariation.weight(500)],
+  );
+
   static final f13w400 = TextStyle(
     fontSize: 13.sp,
     fontWeight: FontWeight.w400,
@@ -116,6 +122,12 @@ class AppStyles {
     fontVariations: const [FontVariation.weight(500)],
   );
 
+  static final f20w600 = TextStyle(
+    fontSize: 20.sp,
+    fontWeight: FontWeight.w600,
+    fontVariations: const [FontVariation.weight(600)],
+  );
+
   static final f20w700 = TextStyle(
     fontSize: 20.sp,
     fontWeight: FontWeight.w700,
@@ -156,6 +168,12 @@ class AppStyles {
     fontSize: 30.sp,
     fontWeight: FontWeight.w400,
     fontVariations: const [FontVariation.weight(400)],
+  );
+
+  static final f32w700 = TextStyle(
+    fontSize: 32.sp,
+    fontWeight: FontWeight.w700,
+    fontVariations: const [FontVariation.weight(700)],
   );
 
   static final f44w400 = TextStyle(
