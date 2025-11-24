@@ -92,7 +92,7 @@ class _HomeAppBar extends StatelessWidget {
 
   Widget _buildSettingsButton(BuildContext context) {
     return IconButton(
-      onPressed: () {},
+      onPressed: () => context.goNamed(AppRoutes.settings),
       style: IconButton.styleFrom(
         minimumSize: Size.zero,
         padding: EdgeInsets.all(8.r),

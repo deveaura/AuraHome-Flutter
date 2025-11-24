@@ -1,0 +1,96 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+
+import '../../../../core/constants/app_routes.dart';
+import '../../../../core/constants/app_strings.dart';
+import '../../../../core/theme/app_styles.dart';
+import '../../../../features/auth/domain/values/logout_type.dart';
+import '../../../../shared/presentation/cubit/session/session_cubit.dart';
+import '../../../../shared/presentation/cubit/theme/theme_cubit.dart';
+import '../../../../shared/presentation/widgets/profile_avatar.dart';
+
+part '../widgets/account_section.dart';
+part '../widgets/appearance_section.dart';
+part '../widgets/logout_dialog.dart';
+part '../widgets/privacy_section.dart';
+part '../widgets/section_card.dart';
+
+class SettingsPage extends StatelessWidget {
+  const SettingsPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          AppStrings.settings,
+          style: AppStyles.f20w600.copyWith(
+            color: Theme.of(context).colorScheme.onSurface,
+          ),
+        ),
+        shape: Border(
+          bottom: BorderSide(
+            color: Theme.of(
+              context,
+            ).colorScheme.onSurface.withValues(alpha: 0.1),
+            width: 1.r,
+          ),
+        ),
+      ),
+      body: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.all(24.r),
+          child: SingleChildScrollView(
+            child: Column(
+              spacing: 24.h,
+              children: [
+                Column(
+                  spacing: 12.h,
+                  children: [_AccountSection(), _buildSignOutButton(context)],
+                ),
+                _AppearanceSection(),
+                _PrivacySection(),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  TextButton _buildSignOutButton(BuildContext context) {
+    return TextButton(
+      onPressed: () => _LogoutDialog.show(context),
+      style: TextButton.styleFrom(
+        backgroundColor: Theme.of(
+          context,
+        ).colorScheme.onSurface.withValues(alpha: 0.05),
+        elevation: 0,
+        padding: EdgeInsets.all(12.r),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(8.r),
+          side: BorderSide(
+            color: Theme.of(
+              context,
+            ).colorScheme.onSurface.withValues(alpha: 0.05),
+            width: 1.r,
+          ),
+        ),
+      ),
+      child: Row(
+        spacing: 8.w,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(LucideIcons.logOut, size: 20.r, color: Colors.red),
+          Text(
+            AppStrings.signOut,
+            style: AppStyles.f14w500.copyWith(color: Colors.red),
+          ),
+        ],
+      ),
+    );
+  }
+}

@@ -1,10 +1,9 @@
 part of '../pages/home_page.dart';
 
 class _HomeHeader extends StatelessWidget {
-  final int _onlineDevicesCount;
+  final int onlineDevicesCount;
 
-  const _HomeHeader({required int onlineDevicesCount})
-    : _onlineDevicesCount = onlineDevicesCount;
+  const _HomeHeader({required this.onlineDevicesCount});
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +55,7 @@ class _HomeHeader extends StatelessWidget {
 
   Text _buildOnlineDevicesCountText(BuildContext context) {
     return Text(
-      "$_onlineDevicesCount ${AppStrings.devicesOnline}",
+      "$onlineDevicesCount ${AppStrings.devicesOnline}",
       style: AppStyles.f14w400.copyWith(
         color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
       ),

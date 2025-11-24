@@ -17,7 +17,6 @@ Future<void> initCoreDependencies() async {
       ),
     ),
   );
-
   await _registerSingletonAsyncIfAbsent<ThemeCubit>(ThemeCubit.init());
 
   await _initAuthDependencies();
@@ -25,4 +24,9 @@ Future<void> initCoreDependencies() async {
   _registerSingletonIfAbsent<Dio>(ApiService.initDio());
   getIt<Dio>().interceptors.add(AuthInterceptor.fromGetIt());
   getIt<Dio>().addSentry();
+
+  await _registerSingletonAsyncIfAbsent<AppDatabase>(AppDatabase.create());
+  await _registerSingletonAsyncIfAbsent<NotificationsService>(
+    NotificationsService.init(),
+  );
 }

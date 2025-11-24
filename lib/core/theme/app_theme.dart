@@ -1,19 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import '../constants/app_locals.dart';
 import 'app_colors.dart';
 
 class AppTheme {
-  static const String notoSans = "NotoSans";
-  static const String notoSansArabic = "NotoSansArabic";
+  // static const String notoSans = "NotoSans";
+  // static const String notoSansArabic = "NotoSansArabic";
 
-  static const String fontAssetPath =
-      "assets/fonts/NotoSans-VariableFont_wdth,wght.ttf";
+  // static const String fontAssetPath =
+  //     "assets/fonts/NotoSans-VariableFont_wdth,wght.ttf";
 
   static ThemeData _theme(Locale? locale) {
     return ThemeData(
-      fontFamily: (locale == AppLocals.arabicLocal) ? notoSansArabic : notoSans,
+      textTheme: (locale == AppLocals.arabicLocal)
+          ? GoogleFonts.notoSansArabicTextTheme()
+          : GoogleFonts.notoSansTextTheme(),
       useMaterial3: true,
     );
   }

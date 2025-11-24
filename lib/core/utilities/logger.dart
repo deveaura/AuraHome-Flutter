@@ -4,7 +4,7 @@ import 'package:logging/logging.dart';
 
 /// Global logger instance for the application.
 /// This logger is integrated with Sentry via sentry_logging package.
-final logger = Logger('Azer');
+final logger = Logger('AuraHome');
 
 /// Initialize the logging system.
 /// Call this once at app startup, before other operations.

@@ -5,7 +5,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../../core/constants/app_strings.dart';
-import '../../../core/theme/app_theme.dart';
 
 class QuitOnDoubleBack extends StatefulWidget {
   const QuitOnDoubleBack({super.key, required this.child});
@@ -38,7 +37,6 @@ class _QuitOnDoubleBackState extends State<QuitOnDoubleBack> {
       Fluttertoast.showToast(
         msg: AppStrings.tabAgainToQuit,
         fontSize: 14.sp,
-        fontAsset: AppTheme.fontAssetPath,
         textColor: Theme.of(context).colorScheme.surface,
         backgroundColor: Theme.of(context).colorScheme.onSurface,
         gravity: ToastGravity.TOP,

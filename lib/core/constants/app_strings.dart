@@ -44,6 +44,51 @@ class AppStrings {
   static const devicesOnline = "devices online";
   static const devices = "Devices";
 
+  // Settings strings
+  static const settings = "Settings";
+  static const account = "Account";
+  static const signOut = "Sign Out";
+  static const firebaseTopics = "Firebase Topics";
+  static const testFirebaseIntegration = "Test Firebase integration";
+  static const topicName = "Topic Name";
+  static const add = "Add";
+  static const subscribedTopics = "Subscribed Topics";
+  static const deleteAll = "Delete All";
+  static const unsubscribeAllConfirmation =
+      "Are you sure you want to unsubscribe from all topics?";
+  static const subscribedAt = "Subscribed at:";
+  static const unsubscribeConfirmation =
+      "Are you sure you want to unsubscribe from \"{topic}\"?";
+  static const delete = "Delete";
+  static const enterTopicName = "Enter topic name";
+  static const topicSubscribedSuccessfully = "Topic subscribed successfully";
+  static const topicUnsubscribedSuccessfully =
+      "Topic unsubscribed successfully";
+  static const allTopicsDeleted = "All topics deleted";
+  static const topicAlreadyExists = "Topic already exists";
+  static const darkMode = "Dark Mode";
+  static const reduceEyeStrain = "Reduce eye strain";
+  static const language = "Language";
+  static const user = "User";
+  static const privacyAndSecurity = "Privacy & Security";
+  static const enableForAddedSecurity = "Enable for added security";
+  static const aiModelSensitivity = "AI Model Sensitivity";
+  static const adjustDetectionThresholds = "Adjust detection thresholds";
+  static const dataRetention = "Data Retention";
+  static const manageLocalStorage = "Manage local storage";
+
+  // Logout Dialog strings
+  static const chooseHowYouWantToSignOut = "Choose how you want to sign out";
+  static const signOutFromThisDevice = "Sign out from this device";
+  static const youWillRemainSignedInOnOtherDevices =
+      "You'll remain signed in on other devices";
+  static const signOutFromOtherDevices = "Sign out from other devices";
+  static const youWillRemainSignedInOnThisDevice =
+      "You'll remain signed in on this device";
+  static const signOutFromAllDevices = "Sign out from all devices";
+  static const youWillBeSignedOutEverywhere = "You'll be signed out everywhere";
+  static const cancel = "Cancel";
+
   // Error & Status strings
   static const success = "Success!";
   static const errorOccurred = "An error occurred!";

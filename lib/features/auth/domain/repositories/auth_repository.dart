@@ -21,7 +21,14 @@ abstract class AuthRepository {
 
   TaskEither<Failure, AuthTokens> refreshToken();
 
+  /// Logs out the current user from the current device.
   TaskEither<Failure, void> logout();
+
+  /// Logs out the current user from all other devices except the current one.
+  TaskEither<Failure, void> logoutAll();
+
+  /// Logs out the current user from all devices including the current one.
+  TaskEither<Failure, void> logoutEverywhere();
 
   Future<String?> getAccessToken();
 

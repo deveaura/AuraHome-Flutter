@@ -13,3 +13,4 @@ export 'domain/usecases/verify_email.dart';
 export 'domain/entities/login_result/login_result.dart';
 export 'presentation/cubit/auth_cubit.dart';
 export 'presentation/pages/login/login_page.dart';
+export 'presentation/pages/otp/otp_verification_page.dart';

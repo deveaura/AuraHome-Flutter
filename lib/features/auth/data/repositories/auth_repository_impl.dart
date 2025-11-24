@@ -141,6 +141,37 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  TaskEither<Failure, void> logoutAll() {
+    return TaskEither.tryCatch(
+      () async {
+        await _remote.logoutAll();
+      },
+      (error, stackTrace) {
+        if (error is! DioException) {
+          logger.severe("Logout All error", error, stackTrace);
+        }
+        return Failure.handleError(error);
+      },
+    );
+  }
+
+  @override
+  TaskEither<Failure, void> logoutEverywhere() {
+    return TaskEither.tryCatch(
+      () async {
+        await _remote.logoutEverywhere();
+        await _local.clearTokens();
+      },
+      (error, stackTrace) {
+        if (error is! DioException) {
+          logger.severe("Logout Everywhere error", error, stackTrace);
+        }
+        return Failure.handleError(error);
+      },
+    );
+  }
+
+  @override
   Future<String?> getAccessToken() {
     return _local.getAccessToken();
   }

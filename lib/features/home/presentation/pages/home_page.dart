@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../../../core/constants/app_routes.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_styles.dart';
 
@@ -16,22 +18,20 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Center(
-          child: Column(
-            children: [
-              Padding(
-                padding: EdgeInsets.all(24.r).copyWith(bottom: 16.r),
-                child: Column(
-                  spacing: 16.h,
-                  children: [_HomeAppBar(), _HomeHeader(onlineDevicesCount: 4)],
-                ),
+        child: Column(
+          children: [
+            Padding(
+              padding: EdgeInsets.all(24.r).copyWith(bottom: 16.r),
+              child: Column(
+                spacing: 16.h,
+                children: [_HomeAppBar(), _HomeHeader(onlineDevicesCount: 4)],
               ),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 24.w),
-                child: _DevicesSection(),
-              ),
-            ],
-          ),
+            ),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 24.w),
+              child: _DevicesSection(),
+            ),
+          ],
         ),
       ),
     );

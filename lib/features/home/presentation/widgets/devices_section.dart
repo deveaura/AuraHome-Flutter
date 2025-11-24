@@ -45,40 +45,50 @@ class _DevicesSection extends StatelessWidget {
     );
   }
 
-  IconButton _buildGridViewButton(BuildContext context) {
-    return IconButton(
+  _ViewModeIconButton _buildGridViewButton(BuildContext context) {
+    return _ViewModeIconButton(
+      icon: LucideIcons.grid3x3,
+      isSelected: _viewMode.value == _ViewMode.grid,
       onPressed: () => _viewMode.value = _ViewMode.grid,
-      style: IconButton.styleFrom(
-        minimumSize: Size.zero,
-        padding: EdgeInsets.all(6.r),
-        backgroundColor: (_viewMode.value == _ViewMode.list)
-            ? null
-            : Theme.of(context).colorScheme.surface,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4.r)),
-        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-      ),
-      icon: Icon(
-        LucideIcons.grid3x3,
-        size: 16.sp,
-        color: Theme.of(context).colorScheme.onSurface,
-      ),
     );
   }
 
-  IconButton _buildListViewButton(BuildContext context) {
-    return IconButton(
+  _ViewModeIconButton _buildListViewButton(BuildContext context) {
+    return _ViewModeIconButton(
+      icon: LucideIcons.list,
+      isSelected: _viewMode.value == _ViewMode.list,
       onPressed: () => _viewMode.value = _ViewMode.list,
+    );
+  }
+}
+
+class _ViewModeIconButton extends StatelessWidget {
+  final IconData icon;
+  final bool isSelected;
+  final VoidCallback onPressed;
+
+  const _ViewModeIconButton({
+    required this.icon,
+    required this.isSelected,
+    required this.onPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      onPressed: onPressed,
       style: IconButton.styleFrom(
         minimumSize: Size.zero,
         padding: EdgeInsets.all(6.r),
-        backgroundColor: (_viewMode.value == _ViewMode.grid)
-            ? null
-            : Theme.of(context).colorScheme.surface,
+        backgroundColor: isSelected
+            ? Theme.of(context).colorScheme.surface
+            : null,
+        overlayColor: Colors.transparent,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4.r)),
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
       ),
       icon: Icon(
-        LucideIcons.list,
+        icon,
         size: 16.sp,
         color: Theme.of(context).colorScheme.onSurface,
       ),

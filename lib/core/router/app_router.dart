@@ -4,14 +4,16 @@ import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../features/auth/auth.dart';
-import '../../features/auth/presentation/pages/otp/otp_verification_page.dart';
 import '../../features/home/home.dart';
+import '../../features/settings/settings.dart';
 import '../../features/splash/splash.dart';
 import '../../shared/presentation/cubit/session/session_cubit.dart';
 import '../../shared/presentation/widgets/quit_on_double_back.dart';
 import '../constants/app_preferences.dart';
+import '../database/app_database.dart';
 import '../dependencies/injection_container.dart';
 import '../constants/app_routes.dart';
+import '../services/notifications_service.dart';
 import '../utilities/transition_factory.dart';
 
 class AppRouter {
@@ -73,8 +75,11 @@ class AppRouter {
           child: MultiBlocProvider(
             providers: [
               BlocProvider(
-                create: (context) =>
-                    SessionCubit(getTokens: getIt(), getUser: getIt())..init(),
+                create: (context) => SessionCubit(
+                  getTokens: getIt(),
+                  getUser: getIt(),
+                  logoutUser: getIt(),
+                )..init(),
               ),
             ],
             child: child,
@@ -87,7 +92,32 @@ class AppRouter {
             pageBuilder: TransitionFactory.slidingPageBuilder(
               child: HomePage(),
             ),
-            routes: [],
+            routes: [
+              GoRoute(
+                path: AppRoutes.settings,
+                name: AppRoutes.settings,
+                pageBuilder: TransitionFactory.slidingPageBuilder(
+                  child: SettingsPage(),
+                ),
+                routes: [
+                  GoRoute(
+                    path: AppRoutes.firebaseTopics,
+                    name: AppRoutes.firebaseTopics,
+                    pageBuilder: (context, state) =>
+                        TransitionFactory.slideTransitionPage(
+                      state: state,
+                      child: BlocProvider(
+                        create: (context) => FirebaseTopicsCubit(
+                          database: getIt<AppDatabase>(),
+                          notificationsService: getIt<NotificationsService>(),
+                        ),
+                        child: const FirebaseTopicsPage(),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
           ),
         ],
       ),
