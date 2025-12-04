@@ -1,3 +1,4 @@
+import 'package:aurahome/core/dependencies/injection_container.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -7,19 +8,32 @@ import '../../../../core/constants/app_strings.dart';
 import '../../../../core/database/app_database.dart';
 import '../../../../core/theme/app_styles.dart';
 import '../../../../shared/presentation/widgets/custom_text_form_field.dart';
-import '../cubit/firebase_topics_cubit.dart';
+import '../cubit/firebase_topics/firebase_topics_cubit.dart';
 
 part '../widgets/firebase_topics/topic_input_section.dart';
 part '../widgets/firebase_topics/topics_list_section.dart';
 
-class FirebaseTopicsPage extends StatefulWidget {
+class FirebaseTopicsPage extends StatelessWidget {
   const FirebaseTopicsPage({super.key});
 
   @override
-  State<FirebaseTopicsPage> createState() => _FirebaseTopicsPageState();
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) =>
+          FirebaseTopicsCubit(database: getIt(), notificationsService: getIt()),
+      child: const _FirebaseTopicsContent(),
+    );
+  }
 }
 
-class _FirebaseTopicsPageState extends State<FirebaseTopicsPage> {
+class _FirebaseTopicsContent extends StatefulWidget {
+  const _FirebaseTopicsContent();
+
+  @override
+  State<_FirebaseTopicsContent> createState() => _FirebaseTopicsContentState();
+}
+
+class _FirebaseTopicsContentState extends State<_FirebaseTopicsContent> {
   final _topicController = TextEditingController();
 
   @override

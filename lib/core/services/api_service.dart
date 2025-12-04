@@ -6,7 +6,7 @@ class ApiService {
   static Dio initDio() {
     final dio = Dio(
       BaseOptions(
-        baseUrl: const String.fromEnvironment('BASE_API_URL'),
+        baseUrl: "https://dev.aurahome.deveaura.com",
         validateStatus: (status) {
           if (status == null) {
             return false;

@@ -15,6 +15,7 @@ import '../../../../../core/constants/app_routes.dart';
 import '../../../../../core/constants/app_strings.dart';
 import '../../../../../core/theme/app_styles.dart';
 import '../../../../../core/dependencies/injection_container.dart';
+import '../../../../../shared/presentation/cubit/theme/theme_cubit.dart';
 import '../../../../../shared/presentation/widgets/app_toast.dart';
 import '../../../domain/entities/login_result/login_result.dart';
 import '../../cubit/auth_cubit.dart';
@@ -24,8 +25,16 @@ import '../../widgets/auth_text_form_field.dart';
 part '../../widgets/login/login_form.dart';
 part 'login_view.dart';
 
-class LoginPage extends StatelessWidget {
+class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
+
+  @override
+  State<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
+  // Store the password temporarily for the change password flow
+  String? _lastUsedPassword;
 
   @override
   Widget build(BuildContext context) {
@@ -56,26 +65,47 @@ class LoginPage extends StatelessWidget {
                     );
                     return;
                   }
-                  // Navigate to OTP page
+                  // Navigate to OTP page, pass password for potential change password flow
                   context.pushNamed(
                     AppRoutes.otpVerification,
-                    extra: {'type': type, 'user_id': id, 'email': email},
+                    extra: {
+                      'type': type,
+                      'user_id': id,
+                      'email': email,
+                      'password': _lastUsedPassword,
+                    },
                   );
                 },
                 otpEmailSent: (type, userId, email, coolDownSeconds) {
-                  // Navigate to OTP page
+                  // Navigate to OTP page, pass password for potential change password flow
                   context.pushNamed(
                     AppRoutes.otpVerification,
-                    extra: {'type': type, 'user_id': userId, 'email': email},
+                    extra: {
+                      'type': type,
+                      'user_id': userId,
+                      'email': email,
+                      'password': _lastUsedPassword,
+                    },
                   );
                 },
                 authenticated: (user, tokens) {
+                  // Check if user requires password change
+                  if (user.requiresPasswordChange &&
+                      _lastUsedPassword != null) {
+                    context.pushNamed(
+                      AppRoutes.changePassword,
+                      extra: {'old_password': _lastUsedPassword},
+                    );
+                    return;
+                  }
                   context.goNamed(AppRoutes.home);
                 },
                 orElse: () {},
               );
             },
-            child: _LoginView(),
+            child: _LoginView(
+              onPasswordUsed: (password) => _lastUsedPassword = password,
+            ),
           ),
         ),
       ),

@@ -8,13 +8,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../core/constants/app_preferences.dart';
 import '../../../../core/dependencies/injection_container.dart';
 import '../../../../core/error/failure.dart';
+import '../../../../core/services/notifications_service.dart';
+import '../../../../core/utilities/logger.dart';
 import '../../domain/entities/auth_tokens/auth_tokens.dart';
 import '../../domain/entities/login_result/login_result.dart';
 import '../../domain/entities/user/user.dart';
 import '../../domain/usecases/login_user.dart';
 import '../../domain/usecases/send_email_otp.dart';
+import '../../domain/usecases/update_fcm_token.dart';
 import '../../domain/usecases/verify_email.dart';
-import '../../domain/usecases/verify_otp.dart';
+import '../../domain/usecases/verify_2fa.dart';
 
 part 'auth_state.dart';
 part 'auth_cubit.freezed.dart';
@@ -22,7 +25,7 @@ part 'auth_cubit.freezed.dart';
 class AuthCubit extends Cubit<AuthState> {
   final LoginUser _loginUser;
   final SendEmailOtp _sendEmailOtp;
-  final VerifyOtp _verifyOtp;
+  final Verify2fa _verify2fa;
   final VerifyEmail _verifyEmail;
 
   Timer? _coolDownTimer;
@@ -35,11 +38,11 @@ class AuthCubit extends Cubit<AuthState> {
   AuthCubit({
     required LoginUser loginUser,
     required SendEmailOtp sendEmailOtp,
-    required VerifyOtp verifyOtp,
+    required Verify2fa verifyOtp,
     required VerifyEmail verifyEmail,
   }) : _loginUser = loginUser,
        _sendEmailOtp = sendEmailOtp,
-       _verifyOtp = verifyOtp,
+       _verify2fa = verifyOtp,
        _verifyEmail = verifyEmail,
        super(AuthState.initial());
 
@@ -47,6 +50,39 @@ class AuthCubit extends Cubit<AuthState> {
   Future<void> close() {
     _coolDownTimer?.cancel();
     return super.close();
+  }
+
+  /// Sends the FCM token to the backend silently.
+  /// This is a fire-and-forget operation - failures don't block the user flow.
+  Future<void> _sendFcmToken() async {
+    try {
+      final fcmToken = NotificationsService.instance.fcmToken;
+      if (fcmToken.isEmpty) {
+        logger.warning('FCM token is empty, skipping update');
+        return;
+      }
+      final result = await getIt<UpdateFcmToken>()(fcmToken).run();
+      result.fold(
+        (failure) => logger.warning('Failed to send FCM token: $failure'),
+        (_) => logger.fine('FCM token sent successfully'),
+      );
+    } catch (e, st) {
+      // Log but don't block user flow
+      logger.warning('Failed to send FCM token', e, st);
+    }
+  }
+
+  /// Subscribes to the user's FCM topic for targeted notifications.
+  /// Topic format: "user_{userId}_{mqttUsername}"
+  Future<void> _subscribeToUserTopic(User user) async {
+    try {
+      final topic = 'user_${user.id}_${user.mqttUsername}';
+      await NotificationsService.instance.subscribeToTopic(topic);
+      logger.fine('Subscribed to FCM topic: $topic');
+    } catch (e, st) {
+      // Log but don't block user flow
+      logger.warning('Failed to subscribe to FCM topic', e, st);
+    }
   }
 
   Future<void> login({required String email, required String password}) async {
@@ -71,11 +107,20 @@ class AuthCubit extends Cubit<AuthState> {
         // Handle different login results using pattern matching
         loginResult.when(
           authenticated: (user, tokens) async {
-            // User logged in successfully with tokens
-            await getIt<SharedPreferencesWithCache>().setBool(
-              AppPreferences.shouldRedirectToHome,
-              true,
-            );
+            // Send FCM token to backend
+            await _sendFcmToken();
+
+            // Subscribe to user-specific FCM topic
+            await _subscribeToUserTopic(user);
+
+            // Only set redirect flag if user doesn't require password change
+            // If they need to change password, they should stay in login flow
+            if (!user.requiresPasswordChange) {
+              await getIt<SharedPreferencesWithCache>().setBool(
+                AppPreferences.shouldRedirectToHome,
+                true,
+              );
+            }
             emit(AuthState.authenticated(user: user, tokens: tokens));
           },
           twoFactorRequired: (userId, twoFactorMethod, message) {
@@ -183,8 +228,14 @@ class AuthCubit extends Cubit<AuthState> {
         }
         emit(AuthState.authError(message));
       },
-      (result) {
-        emit(AuthState.emailVerified(user: result.user));
+      (result) async {
+        // Send FCM token since user is authenticated
+        await _sendFcmToken();
+
+        // Subscribe to user-specific FCM topic
+        await _subscribeToUserTopic(result.user);
+
+        emit(AuthState.emailVerified(user: result.user, tokens: result.tokens));
       },
     );
   }
@@ -195,7 +246,7 @@ class AuthCubit extends Cubit<AuthState> {
     required OtpVerificationType verificationType,
   }) async {
     emit(AuthState.authLoading());
-    final result = await _verifyOtp(userId, code, verificationType).run();
+    final result = await _verify2fa(userId, code, verificationType).run();
 
     if (isClosed) return;
 
@@ -210,6 +261,12 @@ class AuthCubit extends Cubit<AuthState> {
         emit(AuthState.authError(message));
       },
       (result) async {
+        // Send FCM token to backend
+        await _sendFcmToken();
+
+        // Subscribe to user-specific FCM topic
+        await _subscribeToUserTopic(result.user);
+
         await getIt<SharedPreferencesWithCache>().setBool(
           AppPreferences.shouldRedirectToHome,
           true,

@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$VerifyEmailResponse implements DiagnosticableTreeMixin {
 
- UserModel get user;
+ UserModel get user; AuthTokensModel get tokens;
 /// Create a copy of VerifyEmailResponse
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -29,21 +29,21 @@ $VerifyEmailResponseCopyWith<VerifyEmailResponse> get copyWith => _$VerifyEmailR
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
   properties
     ..add(DiagnosticsProperty('type', 'VerifyEmailResponse'))
-    ..add(DiagnosticsProperty('user', user));
+    ..add(DiagnosticsProperty('user', user))..add(DiagnosticsProperty('tokens', tokens));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is VerifyEmailResponse&&(identical(other.user, user) || other.user == user));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is VerifyEmailResponse&&(identical(other.user, user) || other.user == user)&&(identical(other.tokens, tokens) || other.tokens == tokens));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,user);
+int get hashCode => Object.hash(runtimeType,user,tokens);
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'VerifyEmailResponse(user: $user)';
+  return 'VerifyEmailResponse(user: $user, tokens: $tokens)';
 }
 
 
@@ -54,11 +54,11 @@ abstract mixin class $VerifyEmailResponseCopyWith<$Res>  {
   factory $VerifyEmailResponseCopyWith(VerifyEmailResponse value, $Res Function(VerifyEmailResponse) _then) = _$VerifyEmailResponseCopyWithImpl;
 @useResult
 $Res call({
- UserModel user
+ UserModel user, AuthTokensModel tokens
 });
 
 
-$UserModelCopyWith<$Res> get user;
+$UserModelCopyWith<$Res> get user;$AuthTokensModelCopyWith<$Res> get tokens;
 
 }
 /// @nodoc
@@ -71,10 +71,11 @@ class _$VerifyEmailResponseCopyWithImpl<$Res>
 
 /// Create a copy of VerifyEmailResponse
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? user = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? user = null,Object? tokens = null,}) {
   return _then(_self.copyWith(
 user: null == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
-as UserModel,
+as UserModel,tokens: null == tokens ? _self.tokens : tokens // ignore: cast_nullable_to_non_nullable
+as AuthTokensModel,
   ));
 }
 /// Create a copy of VerifyEmailResponse
@@ -85,6 +86,15 @@ $UserModelCopyWith<$Res> get user {
   
   return $UserModelCopyWith<$Res>(_self.user, (value) {
     return _then(_self.copyWith(user: value));
+  });
+}/// Create a copy of VerifyEmailResponse
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AuthTokensModelCopyWith<$Res> get tokens {
+  
+  return $AuthTokensModelCopyWith<$Res>(_self.tokens, (value) {
+    return _then(_self.copyWith(tokens: value));
   });
 }
 }
@@ -168,10 +178,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( UserModel user)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( UserModel user,  AuthTokensModel tokens)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _VerifyEmailResponse() when $default != null:
-return $default(_that.user);case _:
+return $default(_that.user,_that.tokens);case _:
   return orElse();
 
 }
@@ -189,10 +199,10 @@ return $default(_that.user);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( UserModel user)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( UserModel user,  AuthTokensModel tokens)  $default,) {final _that = this;
 switch (_that) {
 case _VerifyEmailResponse():
-return $default(_that.user);case _:
+return $default(_that.user,_that.tokens);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -209,10 +219,10 @@ return $default(_that.user);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( UserModel user)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( UserModel user,  AuthTokensModel tokens)?  $default,) {final _that = this;
 switch (_that) {
 case _VerifyEmailResponse() when $default != null:
-return $default(_that.user);case _:
+return $default(_that.user,_that.tokens);case _:
   return null;
 
 }
@@ -224,10 +234,11 @@ return $default(_that.user);case _:
 
 @JsonSerializable(explicitToJson: true)
 class _VerifyEmailResponse extends VerifyEmailResponse with DiagnosticableTreeMixin {
-  const _VerifyEmailResponse({required this.user}): super._();
+  const _VerifyEmailResponse({required this.user, required this.tokens}): super._();
   factory _VerifyEmailResponse.fromJson(Map<String, dynamic> json) => _$VerifyEmailResponseFromJson(json);
 
 @override final  UserModel user;
+@override final  AuthTokensModel tokens;
 
 /// Create a copy of VerifyEmailResponse
 /// with the given fields replaced by the non-null parameter values.
@@ -243,21 +254,21 @@ Map<String, dynamic> toJson() {
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
   properties
     ..add(DiagnosticsProperty('type', 'VerifyEmailResponse'))
-    ..add(DiagnosticsProperty('user', user));
+    ..add(DiagnosticsProperty('user', user))..add(DiagnosticsProperty('tokens', tokens));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _VerifyEmailResponse&&(identical(other.user, user) || other.user == user));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _VerifyEmailResponse&&(identical(other.user, user) || other.user == user)&&(identical(other.tokens, tokens) || other.tokens == tokens));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,user);
+int get hashCode => Object.hash(runtimeType,user,tokens);
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'VerifyEmailResponse(user: $user)';
+  return 'VerifyEmailResponse(user: $user, tokens: $tokens)';
 }
 
 
@@ -268,11 +279,11 @@ abstract mixin class _$VerifyEmailResponseCopyWith<$Res> implements $VerifyEmail
   factory _$VerifyEmailResponseCopyWith(_VerifyEmailResponse value, $Res Function(_VerifyEmailResponse) _then) = __$VerifyEmailResponseCopyWithImpl;
 @override @useResult
 $Res call({
- UserModel user
+ UserModel user, AuthTokensModel tokens
 });
 
 
-@override $UserModelCopyWith<$Res> get user;
+@override $UserModelCopyWith<$Res> get user;@override $AuthTokensModelCopyWith<$Res> get tokens;
 
 }
 /// @nodoc
@@ -285,10 +296,11 @@ class __$VerifyEmailResponseCopyWithImpl<$Res>
 
 /// Create a copy of VerifyEmailResponse
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? user = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? user = null,Object? tokens = null,}) {
   return _then(_VerifyEmailResponse(
 user: null == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
-as UserModel,
+as UserModel,tokens: null == tokens ? _self.tokens : tokens // ignore: cast_nullable_to_non_nullable
+as AuthTokensModel,
   ));
 }
 
@@ -300,6 +312,15 @@ $UserModelCopyWith<$Res> get user {
   
   return $UserModelCopyWith<$Res>(_self.user, (value) {
     return _then(_self.copyWith(user: value));
+  });
+}/// Create a copy of VerifyEmailResponse
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AuthTokensModelCopyWith<$Res> get tokens {
+  
+  return $AuthTokensModelCopyWith<$Res>(_self.tokens, (value) {
+    return _then(_self.copyWith(tokens: value));
   });
 }
 }

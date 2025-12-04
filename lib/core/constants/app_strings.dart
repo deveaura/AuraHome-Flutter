@@ -9,7 +9,7 @@ class AppStrings {
   static const invalidLoginCredentials =
       "The username or password is incorrect.";
   static const email = "Email";
-  static const invalidEmailError = "Invalid email";
+  static const invalidEmailError = "Email format is invalid";
   static const password = "Password";
   static const forgotPassword = "Forgot password?";
   static const login = "Login";
@@ -19,12 +19,116 @@ class AppStrings {
   static const errorPasswordMismatch = "Passwords do not match";
   static const continueText = "Continue";
 
+  // Forgot Password strings
+  static const forgotPasswordTitle = "Forgot Password?";
+  static const forgotPasswordSubtitle =
+      "No worries! Enter your email address and we'll send you instructions to reset your password.";
+  static const forgotPasswordAlert =
+      "Only accounts created by your home administrator can reset passwords. Contact your admin if you need assistance.";
+  static const emailAddress = "Email Address";
+  static const emailPlaceholder = "your.email@example.com";
+  static const sendResetInstructions = "Send Reset Instructions";
+  static const backToLogin = "Back to Login";
+  static const needHelpContactAdmin =
+      "Need help? Contact your home administrator";
+
+  // Reset Password strings
+  static const resetPasswordTitle = "Reset Password";
+  static const resetPasswordSubtitle =
+      "Create a new secure password for your AuraHome account.";
+  static const newPassword = "New Password";
+  static const confirmPassword = "Confirm Password";
+  static const enterNewPassword = "Enter new password";
+  static const reEnterNewPassword = "Re-enter new password";
+  static const passwordMustContain = "Password must contain:";
+  static const atLeast8Characters = "At least 8 characters";
+  static const uppercaseAndLowercaseLetters = "Uppercase and lowercase letters";
+  static const atLeastOneNumber = "At least one number";
+  static const atLeastOneSpecialCharacter = "At least one special character";
+  static const resetPasswordAlert =
+      "Your password is encrypted and stored securely. AuraHome will never share your password.";
+  static const resetPassword = "Reset Password";
+  static const passwordResetSuccessMessage =
+      "Password reset successfully. Please log in with your new password.";
+
+  // Change Password strings
+  static const changePasswordTitle = "Change Password";
+  static const changePasswordSubtitle =
+      "Your administrator requires you to change your password before continuing.";
+  static const changePasswordAlert =
+      "Your password is encrypted and stored securely. Choose a strong password that you haven't used before.";
+  static const changePassword = "Change Password";
+  static const passwordChangedSuccessMessage =
+      "Password changed successfully. Welcome to AuraHome!";
+
   // OTP strings
   static const resend = "Resend";
   static const verifyYourEmail = "Verify Your Email";
   static const enterTheCodeSentToYourEmail =
       "Enter the code sent to your email";
   static const twoFactorAuth = "Two-Factor Authentication";
+  static const choose2FAMethod = "Choose 2FA Method";
+  static const select2FAMethodDescription =
+      "Select how you'd like to receive your verification codes";
+  static const emailMethod = "Email";
+  static const emailMethodEasiestBadge = "Easiest";
+  static const emailMethodDescription = "Receive verification codes at";
+  static const noSetupRequired = "No setup required";
+  static const authenticatorMethod = "Authenticator";
+  static const authenticatorMethodMostSecureBadge = "Most Secure";
+  static const authenticatorMethodDescription =
+      "Use Google Authenticator, Authy, or similar apps";
+  static const worksOffline = "Works offline";
+  static const timeBasedCodesTotp = "Time-based codes (TOTP)";
+  static const twoFactorInfoNote =
+      "You can change your 2FA method anytime from Settings. We recommend using an authenticator app for the highest level of security.";
+  static const twoFactorSecurityInfo =
+      "Two-factor authentication adds an extra layer of security to your account by requiring a second form of verification.";
+  static const verifyYourPassword = "Verify Your Password";
+  static const verifyPasswordDescription =
+      "For security, please confirm your password before enabling 2FA.";
+  static const currentPassword = "Current Password";
+  static const enterYourPassword = "Enter your password";
+  static const emailVerification = "Email Verification";
+  static const email2FAReady = "Email 2FA Ready";
+  static const email2FAReadyDescription =
+      "You're all set! No additional setup is required for email-based two-factor authentication.";
+  static const emailAddressVerified = "Email Address Verified";
+  static const howItWorks = "How It Works";
+  static const howItWorksStep1 =
+      "When you sign in, we'll send a verification code to your email";
+  static const howItWorksStep2 =
+      "Enter the code in the app to complete your login";
+  static const howItWorksStep3 = "Codes expire after 10 minutes for security";
+  static const important = "Important";
+  static const email2FAImportantNote =
+      "Make sure you have access to {email}. You won't be able to sign in without it.";
+  static const enableEmail2FA = "Enable Email 2FA";
+  static const authenticatorApp = "Authenticator App";
+  static const scanQRCode = "Scan QR Code";
+  static const scanQRCodeDescription =
+      "Use your authenticator app to scan this code";
+  static const cantScan = "Can't scan?";
+  static const manualEntry = "Manual entry";
+  static const manualEntryDescription =
+      "Enter this setup key manually in your authenticator app:";
+  static const setupInstructions = "Setup Instructions";
+  static const authenticatorStep1 =
+      "Install an authenticator app like Google Authenticator or Authy";
+  static const authenticatorStep2 =
+      "Scan the QR code above or enter the setup key manually";
+  static const authenticatorStep3 =
+      "Your app will display a 6-digit code that changes every 30 seconds";
+  static const iveScannedTheCode = "I've Scanned the Code";
+  static const verifySetup = "Verify Setup";
+  static const enterThe6DigitCode =
+      "Enter the 6-digit code from your authenticator app";
+  static const verificationCode = "Verification Code";
+  static const enterCodeFromGoogleAuthenticator =
+      "Enter the 6-digit code from Google Authenticator";
+  static const verifyAndEnable = "Verify and Enable";
+  static const cantSeeACode =
+      "Can't see a code? Make sure your device's time is set correctly. TOTP codes are time-based and require accurate system time.";
   static const authenticatorCode = "Authenticator Code";
   static const enterTheCodeFromYourAuthenticatorApp =
       "Enter the code from your authenticator app";
@@ -37,6 +141,34 @@ class AppStrings {
   static const resendAvailableIn = "Resend available in";
   static const emailVerifiedSuccessfullyPleaseLogin =
       "Email verified successfully. Please log in.";
+
+  // 2FA Success strings
+  static const twoFactorEnabled = "Two-Factor Authentication Enabled";
+  static const email2FAEnabledDescription =
+      "Your account is now protected with email verification. You'll receive a code at your email each time you sign in.";
+  static const authenticator2FAEnabledDescription =
+      "Your account is now protected with authenticator app verification. Use your authenticator app to generate codes when signing in.";
+  static const saveYourRecoveryCodes = "Save Your Recovery Codes";
+  static const recoveryCodesDescription =
+      "Store these codes safely. You can use them to access your account if you lose your authenticator device.";
+  static const copyAllCodes = "Copy All Codes";
+  static const codesCopied = "Recovery codes copied to clipboard";
+  static const done = "Done";
+
+  // 2FA Disable strings
+  static const twoFactorCurrentlyEnabled =
+      "Two-factor authentication is currently enabled";
+  static const currentMethod2FA = "Current method:";
+  static const disable2FA = "Disable 2FA";
+  static const disable2FADescription =
+      "Disabling 2FA will make your account less secure. You can re-enable it at any time.";
+  static const enterPasswordToDisable =
+      "Enter your password to disable two-factor authentication";
+  static const disabling2FA = "Disabling...";
+  static const twoFactorDisabled = "Two-Factor Authentication Disabled";
+  static const twoFactorDisabledDescription =
+      "Your account is no longer protected with two-factor authentication. We recommend enabling it again for better security.";
+  static const enableNow = "Enable Now";
 
   // Home strings
   static const goodEvening = "Good Evening";

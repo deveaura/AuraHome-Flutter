@@ -9,7 +9,9 @@ class UnauthorizedError extends Failure {
 }
 
 class ForbiddenError extends Failure {
-  const ForbiddenError();
+  final String? message;
+
+  const ForbiddenError(this.message);
 }
 
 class DataParsingException extends Failure {

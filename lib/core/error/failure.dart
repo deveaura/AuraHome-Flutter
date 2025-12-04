@@ -14,7 +14,8 @@ sealed class Failure {
     NetworkError() => AppStrings.networkError,
     DataParsingException() => AppStrings.dataParsingError,
     ServerError() => AppStrings.serverError,
-    ForbiddenError() => AppStrings.forbiddenError,
+    ForbiddenError(message: final message) =>
+      message ?? AppStrings.forbiddenError,
     UnauthorizedError() => AppStrings.unauthorizedError,
     NotAcceptable(message: final message) => message,
     UnprocessableContent(message: final message) => message,
@@ -45,7 +46,7 @@ sealed class Failure {
           type: DioExceptionType.badResponse,
           response: Response(statusCode: 403),
         ):
-          return const ForbiddenError();
+          return ForbiddenError(error.response?.data['message']);
 
         // Not Found Error
         case DioException(

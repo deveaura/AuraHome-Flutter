@@ -2,11 +2,13 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/app_assets.dart';
 import '../../../../core/constants/app_routes.dart';
+import '../../../../shared/presentation/cubit/theme/theme_cubit.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
@@ -43,6 +45,16 @@ class _SplashPageState extends State<SplashPage> {
   }
 
   Widget _buildLogo() {
-    return Image.asset(RasterAsset.fullAppLogoLight, height: 55.h);
+    return BlocBuilder<ThemeCubit, ThemeState>(
+      builder: (context, state) {
+        final isDarkMode = state.themeMode == ThemeMode.dark;
+        return Image.asset(
+          isDarkMode
+              ? RasterAsset.fullAppLogoDark
+              : RasterAsset.fullAppLogoLight,
+          height: 55.h,
+        );
+      },
+    );
   }
 }

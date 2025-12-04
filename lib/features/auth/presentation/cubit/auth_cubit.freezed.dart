@@ -149,13 +149,13 @@ return authError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  authLoading,TResult Function( User user,  AuthTokens tokens)?  authenticated,TResult Function( User user)?  emailVerified,TResult Function( OtpVerificationType verificationType,  int userId,  String email)?  otpRequired,TResult Function()?  sendingOtpEmail,TResult Function( OtpVerificationType verificationType,  int userId,  String email,  int coolDownSeconds)?  otpEmailSent,TResult Function( int remainingSeconds)?  otpResendCoolDown,TResult Function( String message)?  authError,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  authLoading,TResult Function( User user,  AuthTokens tokens)?  authenticated,TResult Function( User user,  AuthTokens? tokens)?  emailVerified,TResult Function( OtpVerificationType verificationType,  int userId,  String email)?  otpRequired,TResult Function()?  sendingOtpEmail,TResult Function( OtpVerificationType verificationType,  int userId,  String email,  int coolDownSeconds)?  otpEmailSent,TResult Function( int remainingSeconds)?  otpResendCoolDown,TResult Function( String message)?  authError,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _AuthLoading() when authLoading != null:
 return authLoading();case _Authenticated() when authenticated != null:
 return authenticated(_that.user,_that.tokens);case _EmailVerified() when emailVerified != null:
-return emailVerified(_that.user);case _OtpRequired() when otpRequired != null:
+return emailVerified(_that.user,_that.tokens);case _OtpRequired() when otpRequired != null:
 return otpRequired(_that.verificationType,_that.userId,_that.email);case _SendingOtpEmail() when sendingOtpEmail != null:
 return sendingOtpEmail();case _OtpEmailSent() when otpEmailSent != null:
 return otpEmailSent(_that.verificationType,_that.userId,_that.email,_that.coolDownSeconds);case _OtpResendCoolDown() when otpResendCoolDown != null:
@@ -178,13 +178,13 @@ return authError(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  authLoading,required TResult Function( User user,  AuthTokens tokens)  authenticated,required TResult Function( User user)  emailVerified,required TResult Function( OtpVerificationType verificationType,  int userId,  String email)  otpRequired,required TResult Function()  sendingOtpEmail,required TResult Function( OtpVerificationType verificationType,  int userId,  String email,  int coolDownSeconds)  otpEmailSent,required TResult Function( int remainingSeconds)  otpResendCoolDown,required TResult Function( String message)  authError,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  authLoading,required TResult Function( User user,  AuthTokens tokens)  authenticated,required TResult Function( User user,  AuthTokens? tokens)  emailVerified,required TResult Function( OtpVerificationType verificationType,  int userId,  String email)  otpRequired,required TResult Function()  sendingOtpEmail,required TResult Function( OtpVerificationType verificationType,  int userId,  String email,  int coolDownSeconds)  otpEmailSent,required TResult Function( int remainingSeconds)  otpResendCoolDown,required TResult Function( String message)  authError,}) {final _that = this;
 switch (_that) {
 case _Initial():
 return initial();case _AuthLoading():
 return authLoading();case _Authenticated():
 return authenticated(_that.user,_that.tokens);case _EmailVerified():
-return emailVerified(_that.user);case _OtpRequired():
+return emailVerified(_that.user,_that.tokens);case _OtpRequired():
 return otpRequired(_that.verificationType,_that.userId,_that.email);case _SendingOtpEmail():
 return sendingOtpEmail();case _OtpEmailSent():
 return otpEmailSent(_that.verificationType,_that.userId,_that.email,_that.coolDownSeconds);case _OtpResendCoolDown():
@@ -206,13 +206,13 @@ return authError(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  authLoading,TResult? Function( User user,  AuthTokens tokens)?  authenticated,TResult? Function( User user)?  emailVerified,TResult? Function( OtpVerificationType verificationType,  int userId,  String email)?  otpRequired,TResult? Function()?  sendingOtpEmail,TResult? Function( OtpVerificationType verificationType,  int userId,  String email,  int coolDownSeconds)?  otpEmailSent,TResult? Function( int remainingSeconds)?  otpResendCoolDown,TResult? Function( String message)?  authError,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  authLoading,TResult? Function( User user,  AuthTokens tokens)?  authenticated,TResult? Function( User user,  AuthTokens? tokens)?  emailVerified,TResult? Function( OtpVerificationType verificationType,  int userId,  String email)?  otpRequired,TResult? Function()?  sendingOtpEmail,TResult? Function( OtpVerificationType verificationType,  int userId,  String email,  int coolDownSeconds)?  otpEmailSent,TResult? Function( int remainingSeconds)?  otpResendCoolDown,TResult? Function( String message)?  authError,}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _AuthLoading() when authLoading != null:
 return authLoading();case _Authenticated() when authenticated != null:
 return authenticated(_that.user,_that.tokens);case _EmailVerified() when emailVerified != null:
-return emailVerified(_that.user);case _OtpRequired() when otpRequired != null:
+return emailVerified(_that.user,_that.tokens);case _OtpRequired() when otpRequired != null:
 return otpRequired(_that.verificationType,_that.userId,_that.email);case _SendingOtpEmail() when sendingOtpEmail != null:
 return sendingOtpEmail();case _OtpEmailSent() when otpEmailSent != null:
 return otpEmailSent(_that.verificationType,_that.userId,_that.email,_that.coolDownSeconds);case _OtpResendCoolDown() when otpResendCoolDown != null:
@@ -379,10 +379,11 @@ as AuthTokens,
 
 
 class _EmailVerified with DiagnosticableTreeMixin implements AuthState {
-  const _EmailVerified({required this.user});
+  const _EmailVerified({required this.user, this.tokens});
   
 
  final  User user;
+ final  AuthTokens? tokens;
 
 /// Create a copy of AuthState
 /// with the given fields replaced by the non-null parameter values.
@@ -395,21 +396,21 @@ _$EmailVerifiedCopyWith<_EmailVerified> get copyWith => __$EmailVerifiedCopyWith
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
   properties
     ..add(DiagnosticsProperty('type', 'AuthState.emailVerified'))
-    ..add(DiagnosticsProperty('user', user));
+    ..add(DiagnosticsProperty('user', user))..add(DiagnosticsProperty('tokens', tokens));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EmailVerified&&(identical(other.user, user) || other.user == user));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EmailVerified&&(identical(other.user, user) || other.user == user)&&(identical(other.tokens, tokens) || other.tokens == tokens));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,user);
+int get hashCode => Object.hash(runtimeType,user,tokens);
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'AuthState.emailVerified(user: $user)';
+  return 'AuthState.emailVerified(user: $user, tokens: $tokens)';
 }
 
 
@@ -420,7 +421,7 @@ abstract mixin class _$EmailVerifiedCopyWith<$Res> implements $AuthStateCopyWith
   factory _$EmailVerifiedCopyWith(_EmailVerified value, $Res Function(_EmailVerified) _then) = __$EmailVerifiedCopyWithImpl;
 @useResult
 $Res call({
- User user
+ User user, AuthTokens? tokens
 });
 
 
@@ -437,10 +438,11 @@ class __$EmailVerifiedCopyWithImpl<$Res>
 
 /// Create a copy of AuthState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? user = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? user = null,Object? tokens = freezed,}) {
   return _then(_EmailVerified(
 user: null == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
-as User,
+as User,tokens: freezed == tokens ? _self.tokens : tokens // ignore: cast_nullable_to_non_nullable
+as AuthTokens?,
   ));
 }
 

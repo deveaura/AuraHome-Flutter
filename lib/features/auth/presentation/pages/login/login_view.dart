@@ -1,7 +1,9 @@
 part of 'login_page.dart';
 
 class _LoginView extends StatelessWidget {
-  _LoginView();
+  final ValueChanged<String>? onPasswordUsed;
+
+  _LoginView({this.onPasswordUsed});
 
   final _formKey = GlobalKey<FormBuilderState>();
 
@@ -43,14 +45,21 @@ class _LoginView extends StatelessWidget {
   }
 
   Widget _buildLogo() {
-    return Center(
-      child: Padding(
-        padding: EdgeInsets.only(bottom: 6.h),
-        child: SvgPicture.asset(
-          VectorAsset.fullVerticalAppLogoLight,
-          height: 120.h,
-        ),
-      ),
+    return BlocBuilder<ThemeCubit, ThemeState>(
+      builder: (context, state) {
+        final isDarkMode = state.themeMode == ThemeMode.dark;
+        return Center(
+          child: Padding(
+            padding: EdgeInsets.only(bottom: 6.h),
+            child: SvgPicture.asset(
+              (isDarkMode)
+                  ? VectorAsset.fullVerticalAppLogoDark
+                  : VectorAsset.fullVerticalAppLogoLight,
+              height: 120.h,
+            ),
+          ),
+        );
+      },
     );
   }
 
@@ -107,10 +116,11 @@ class _LoginView extends StatelessWidget {
     return Align(
       alignment: AlignmentDirectional.centerStart,
       child: TextButton(
-        onPressed: () {},
+        onPressed: () => context.pushNamed(AppRoutes.forgotPassword),
         style: TextButton.styleFrom(
           padding: EdgeInsets.symmetric(horizontal: 2.w, vertical: 2.h),
           minimumSize: Size.zero,
+          overlayColor: Theme.of(context).colorScheme.onSurface,
           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           alignment: AlignmentDirectional.centerStart,
         ),
@@ -150,6 +160,8 @@ class _LoginView extends StatelessWidget {
     final formValues = _formKey.currentState!.value;
     final email = formValues[AppStrings.email] as String;
     final password = formValues[AppStrings.password] as String;
+    // Store the password for potential change password flow
+    onPasswordUsed?.call(password);
     context.read<AuthCubit>().login(email: email, password: password);
   }
 

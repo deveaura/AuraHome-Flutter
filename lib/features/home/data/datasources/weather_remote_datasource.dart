@@ -19,7 +19,7 @@ class WeatherRemoteDataSourceImpl implements WeatherRemoteDataSource {
     final queryParameters = {
       'lat': latitude.toString(),
       'lon': longitude.toString(),
-      'appid': String.fromEnvironment('OPENWEATHER_API_KEY'),
+      'appid': '697220dd9d7305188eda627cf4ed10bb',
     };
 
     final response = await ApiService.get(

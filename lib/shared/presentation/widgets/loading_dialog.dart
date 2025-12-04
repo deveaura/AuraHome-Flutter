@@ -23,7 +23,9 @@ class LoadingDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: CircularProgressIndicator(
-        color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.5),
+        color: Theme.of(
+          context,
+        ).colorScheme.primaryFixedDim.withValues(alpha: 0.8),
         strokeWidth: (size == null) ? 2.sp : (size! / 12).sp,
       ),
     );

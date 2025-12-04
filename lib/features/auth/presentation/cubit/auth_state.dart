@@ -11,7 +11,10 @@ abstract class AuthState with _$AuthState {
     required AuthTokens tokens,
   }) = _Authenticated;
 
-  const factory AuthState.emailVerified({required User user}) = _EmailVerified;
+  const factory AuthState.emailVerified({
+    required User user,
+    AuthTokens? tokens,
+  }) = _EmailVerified;
 
   const factory AuthState.otpRequired({
     required OtpVerificationType verificationType,

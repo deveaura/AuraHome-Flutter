@@ -1,6 +1,12 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../../core/constants/app_preferences.dart';
+import '../../../../core/dependencies/injection_container.dart';
+import '../../../../core/error/failure.dart';
+import '../../../../core/services/notifications_service.dart';
+import '../../../../core/utilities/logger.dart';
 import '../../../../features/auth/domain/values/logout_type.dart';
 import '../../../../features/auth/domain/entities/user/user.dart';
 import '../../../../features/auth/domain/usecases/get_tokens.dart';
@@ -48,17 +54,52 @@ class SessionCubit extends Cubit<SessionState> {
   }
 
   Future<void> logout({LogoutType type = LogoutType.currentDevice}) async {
+    // Unsubscribe from user topic before logout
+    await _unsubscribeFromUserTopic();
+
     final result = await _logoutUser(type).run();
 
-    result.fold(
-      (failure) {
-        // Handle failure if needed
+    if (isClosed) return;
+
+    await result.fold(
+      (failure) async {
+        if (failure is UnauthorizedError) {
+          await getIt<SharedPreferencesWithCache>().setBool(
+            AppPreferences.shouldRedirectToHome,
+            false,
+          );
+          emit(const SessionState.unauthenticated());
+        } else {
+          emit(SessionState.failure(failure.toString()));
+        }
       },
       (_) async {
-        if (isClosed) return;
+        // User logged in successfully with tokens
+        await getIt<SharedPreferencesWithCache>().setBool(
+          AppPreferences.shouldRedirectToHome,
+          false,
+        );
         emit(const SessionState.unauthenticated());
       },
     );
+  }
+
+  /// Unsubscribes from the user's FCM topic.
+  /// Should be called before logout or session expiry.
+  Future<void> _unsubscribeFromUserTopic() async {
+    try {
+      final user = await _getUser();
+      if (user == null) {
+        logger.warning('No user found, skipping FCM topic unsubscription');
+        return;
+      }
+      final topic = 'user_${user.id}_${user.mqttUsername}';
+      await NotificationsService.instance.unsubscribeFromTopic(topic);
+      logger.fine('Unsubscribed from FCM topic: $topic');
+    } catch (e, st) {
+      // Log but don't block logout flow
+      logger.warning('Failed to unsubscribe from FCM topic', e, st);
+    }
   }
 
   void onAvatarUpdated(String? avatarUrl) {
@@ -68,6 +109,18 @@ class SessionCubit extends Cubit<SessionState> {
       },
       orElse: () {},
     );
+  }
+
+  /// Refresh the user data from local cache
+  /// Call this when user data has been updated (e.g., 2FA status changed)
+  Future<void> refreshUser() async {
+    final user = await _getUser();
+
+    if (isClosed) return;
+
+    if (user != null) {
+      emit(SessionState.authenticated(user: user));
+    }
   }
 
   Future<String?> getAccessToken() {

@@ -47,6 +47,7 @@ class AppTheme {
         brightness: Brightness.light,
       ).copyWith(
         primary: AppColors.deepNavyColor,
+        primaryFixedDim: AppColors.deepNavyColor,
         onPrimary: AppColors.whiteColor,
         secondary: AppColors.secureCyanColor,
         onSecondary: AppColors.blackColor,
@@ -74,6 +75,7 @@ class AppTheme {
         brightness: Brightness.dark,
       ).copyWith(
         primary: AppColors.deepNavyColor,
+        primaryFixedDim: AppColors.secureCyanColor,
         onPrimary: AppColors.whiteColor,
         secondary: AppColors.secureCyanColor,
         onSecondary: AppColors.blackColor,

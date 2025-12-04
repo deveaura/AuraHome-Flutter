@@ -44,6 +44,7 @@ class _OtpVerificationViewState extends State<_OtpVerificationView> {
       padding: EdgeInsets.all(32.r),
       alignment: Alignment.center,
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           _buildIcon(context),
           20.verticalSpace,
@@ -71,7 +72,7 @@ class _OtpVerificationViewState extends State<_OtpVerificationView> {
       child: Icon(
         LucideIcons.shield,
         size: 30.r,
-        color: Theme.of(context).colorScheme.primary,
+        color: Theme.of(context).colorScheme.primaryFixedDim,
       ),
     );
   }

@@ -38,6 +38,7 @@ class _PrivacySection extends StatelessWidget {
             ),
           ),
           _SectionCardListTile(
+            onTap: () => context.pushNamed(AppRoutes.twoFactorAuth),
             title: AppStrings.twoFactorAuth,
             subtitle: AppStrings.enableForAddedSecurity,
             trailing: Icon(

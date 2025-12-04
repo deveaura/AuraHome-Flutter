@@ -5,4 +5,9 @@ class AppRoutes {
   static const home = 'home';
   static const settings = 'settings';
   static const firebaseTopics = 'firebase_topics';
+  static const twoFactorAuth = 'two_factor_auth';
+  static const forgotPassword = 'forgot_password';
+  static const passwordResetOtp = 'password_reset_otp';
+  static const resetPassword = 'reset_password';
+  static const changePassword = 'change_password';
 }

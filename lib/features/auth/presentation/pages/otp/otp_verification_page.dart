@@ -28,15 +28,18 @@ class OtpVerificationPage extends StatelessWidget {
   final int _userId;
   final String _email;
   final OtpVerificationType _verificationType;
+  final String? _password;
 
   const OtpVerificationPage({
     super.key,
     required int userId,
     required String email,
     required OtpVerificationType verificationType,
+    String? password,
   }) : _userId = userId,
        _email = email,
-       _verificationType = verificationType;
+       _verificationType = verificationType,
+       _password = password;
 
   @override
   Widget build(BuildContext context) {
@@ -69,14 +72,34 @@ class OtpVerificationPage extends StatelessWidget {
                   type: AppToastType.success,
                   description: AppStrings.otpEmailSentSuccessfully,
                 ),
-                emailVerified: (user) {
+                emailVerified: (user, tokens) async {
+                  // If tokens are provided, user is auto-logged in
+                  if (tokens != null) {
+                    await getIt<SharedPreferencesWithCache>().setBool(
+                      AppPreferences.shouldRedirectToHome,
+                      !user.requiresPasswordChange,
+                    );
+                    if (!context.mounted) return;
+
+                    // Check if user requires password change
+                    if (user.requiresPasswordChange && _password != null) {
+                      context.pushNamed(
+                        AppRoutes.changePassword,
+                        extra: {'old_password': _password},
+                      );
+                      return;
+                    }
+                    context.goNamed(AppRoutes.home);
+                    return;
+                  }
+
+                  // No tokens - user needs to login again
                   AppToast.show(
                     context: context,
                     type: AppToastType.success,
                     description:
                         AppStrings.emailVerifiedSuccessfullyPleaseLogin,
                   );
-
                   context.goNamed(AppRoutes.login);
                 },
                 authenticated: (user, tokens) async {
@@ -85,6 +108,15 @@ class OtpVerificationPage extends StatelessWidget {
                     true,
                   );
                   if (!context.mounted) return;
+
+                  // Check if user requires password change
+                  if (user.requiresPasswordChange && _password != null) {
+                    context.pushNamed(
+                      AppRoutes.changePassword,
+                      extra: {'old_password': _password},
+                    );
+                    return;
+                  }
                   context.goNamed(AppRoutes.home);
                 },
                 orElse: () {},

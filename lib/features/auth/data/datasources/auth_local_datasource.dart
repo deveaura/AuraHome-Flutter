@@ -9,6 +9,10 @@ import '../models/user_model/user_model.dart';
 abstract class AuthLocalDataSource {
   Future<void> cacheUser({required UserModel user});
   Future<UserModel?> getCachedUser();
+  Future<void> updateCachedUser2FAStatus({
+    required bool twoFactorEnabled,
+    String? twoFactorMethod,
+  });
   Future<void> cacheTokens({required AuthTokensModel authTokens});
   Future<String?> getAccessToken();
   Future<String?> getRefreshToken();
@@ -40,6 +44,21 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
     if (userRowJson == null) return null;
     _cachedUser = UserModel.fromJson(jsonDecode(userRowJson));
     return _cachedUser;
+  }
+
+  @override
+  Future<void> updateCachedUser2FAStatus({
+    required bool twoFactorEnabled,
+    String? twoFactorMethod,
+  }) async {
+    final currentUser = await getCachedUser();
+    if (currentUser == null) return;
+
+    final updatedUser = currentUser.copyWith(
+      twoFactorEnabled: twoFactorEnabled,
+      twoFactorMethod: twoFactorMethod,
+    );
+    await cacheUser(user: updatedUser);
   }
 
   @override

@@ -21,99 +21,127 @@ class _LogoutDialog extends StatelessWidget {
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
       backgroundColor: Theme.of(context).colorScheme.surface,
-      child: Container(
-        constraints: BoxConstraints(maxWidth: 400.w),
-        padding: EdgeInsets.all(24.r),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // Icon
-            Container(
-              padding: EdgeInsets.all(16.r),
-              decoration: BoxDecoration(
-                color: Colors.red.withValues(alpha: 0.1),
-                shape: BoxShape.circle,
+      child: BlocListener<SessionCubit, SessionState>(
+        listener: (context, state) {
+          state.maybeWhen(
+            unauthenticated: () {
+              // Close the dialog if still open
+              context.pop();
+
+              context.goNamed(AppRoutes.login);
+            },
+            failure: (message) {
+              AppToast.show(
+                context: context,
+                type: AppToastType.error,
+                description: message,
+              );
+            },
+            orElse: () {},
+          );
+        },
+        child: Container(
+          constraints: BoxConstraints(maxWidth: 400.w),
+          padding: EdgeInsets.all(24.r),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // Icon
+              Container(
+                padding: EdgeInsets.all(16.r),
+                decoration: BoxDecoration(
+                  color: Colors.red.withValues(alpha: 0.1),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(LucideIcons.logOut, size: 32.r, color: Colors.red),
               ),
-              child: Icon(LucideIcons.logOut, size: 32.r, color: Colors.red),
-            ),
-            SizedBox(height: 20.h),
+              SizedBox(height: 20.h),
 
-            // Title
-            Text(
-              AppStrings.signOut,
-              style: AppStyles.f20w600.copyWith(color: colorScheme.onSurface),
-            ),
-            SizedBox(height: 8.h),
-
-            // Description
-            Text(
-              AppStrings.chooseHowYouWantToSignOut,
-              style: AppStyles.f14w400.copyWith(
-                color: colorScheme.onSurface.withValues(alpha: 0.6),
+              // Title
+              Text(
+                AppStrings.signOut,
+                style: AppStyles.f20w600.copyWith(color: colorScheme.onSurface),
               ),
-              textAlign: TextAlign.center,
-            ),
-            SizedBox(height: 24.h),
+              SizedBox(height: 8.h),
 
-            // Logout Options
-            _LogoutOption(
-              icon: LucideIcons.smartphone,
-              title: AppStrings.signOutFromThisDevice,
-              description: AppStrings.youWillRemainSignedInOnOtherDevices,
-              onTap: () {
-                context.read<SessionCubit>().logout(
-                  type: LogoutType.currentDevice,
-                );
-                Navigator.of(context).pop();
-              },
-            ),
-            SizedBox(height: 12.h),
-            _LogoutOption(
-              icon: LucideIcons.laptopMinimal,
-              title: AppStrings.signOutFromOtherDevices,
-              description: AppStrings.youWillRemainSignedInOnThisDevice,
-              onTap: () {
-                context.read<SessionCubit>().logout(
-                  type: LogoutType.allOtherDevices,
-                );
-                Navigator.of(context).pop();
-              },
-            ),
-            SizedBox(height: 12.h),
-            _LogoutOption(
-              icon: LucideIcons.power,
-              title: AppStrings.signOutFromAllDevices,
-              description: AppStrings.youWillBeSignedOutEverywhere,
-              isDestructive: true,
-              onTap: () {
-                context.read<SessionCubit>().logout(
-                  type: LogoutType.allDevices,
-                );
-                Navigator.of(context).pop();
-              },
-            ),
-            SizedBox(height: 20.h),
+              // Description
+              Text(
+                AppStrings.chooseHowYouWantToSignOut,
+                style: AppStyles.f14w400.copyWith(
+                  color: colorScheme.onSurface.withValues(alpha: 0.6),
+                ),
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: 24.h),
 
-            // Cancel Button
-            SizedBox(
-              width: double.infinity,
-              child: TextButton(
-                onPressed: () => Navigator.of(context).pop(),
-                style: TextButton.styleFrom(
-                  padding: EdgeInsets.symmetric(vertical: 12.h),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8.r),
+              // Logout Options
+              _LogoutOption(
+                icon: LucideIcons.smartphone,
+                title: AppStrings.signOutFromThisDevice,
+                description: AppStrings.youWillRemainSignedInOnOtherDevices,
+                onTap: () async {
+                  LoadingDialog.show(context);
+
+                  await context.read<SessionCubit>().logout(
+                    type: LogoutType.currentDevice,
+                  );
+                  if (context.mounted) context.pop(); // Close loading dialog
+                },
+              ),
+              SizedBox(height: 12.h),
+              _LogoutOption(
+                icon: LucideIcons.laptopMinimal,
+                title: AppStrings.signOutFromOtherDevices,
+                description: AppStrings.youWillRemainSignedInOnThisDevice,
+                onTap: () async {
+                  LoadingDialog.show(context);
+
+                  await context.read<SessionCubit>().logout(
+                    type: LogoutType.allOtherDevices,
+                  );
+
+                  if (context.mounted) context.pop(); // Close loading dialog
+                },
+              ),
+              SizedBox(height: 12.h),
+              _LogoutOption(
+                icon: LucideIcons.power,
+                title: AppStrings.signOutFromAllDevices,
+                description: AppStrings.youWillBeSignedOutEverywhere,
+                isDestructive: true,
+                onTap: () async {
+                  LoadingDialog.show(context);
+
+                  await context.read<SessionCubit>().logout(
+                    type: LogoutType.allDevices,
+                  );
+
+                  if (context.mounted) context.pop(); // Close loading dialog
+                },
+              ),
+              SizedBox(height: 20.h),
+
+              // Cancel Button
+              SizedBox(
+                width: double.infinity,
+                child: TextButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  style: TextButton.styleFrom(
+                    padding: EdgeInsets.symmetric(vertical: 12.h),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8.r),
+                    ),
+                  ),
+                  child: Text(
+                    AppStrings.cancel,
+                    style: AppStyles.f14w500.copyWith(
+                      color: colorScheme.onSurface.withValues(alpha: 0.7),
+                    ),
                   ),
                 ),
-                child: Text(
-                  AppStrings.cancel,
-                  style: AppStyles.f14w500.copyWith(
-                    color: colorScheme.onSurface.withValues(alpha: 0.7),
-                  ),
-                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

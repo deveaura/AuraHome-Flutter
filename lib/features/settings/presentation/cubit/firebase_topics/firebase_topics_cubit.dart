@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import '../../../../core/database/app_database.dart';
-import '../../../../core/services/notifications_service.dart';
+import '../../../../../core/database/app_database.dart';
+import '../../../../../core/services/notifications_service.dart';
 
 part 'firebase_topics_state.dart';
 part 'firebase_topics_cubit.freezed.dart';
@@ -14,9 +14,9 @@ class FirebaseTopicsCubit extends Cubit<FirebaseTopicsState> {
   FirebaseTopicsCubit({
     required AppDatabase database,
     required NotificationsService notificationsService,
-  })  : _database = database,
-        _notificationsService = notificationsService,
-        super(const FirebaseTopicsState.initial());
+  }) : _database = database,
+       _notificationsService = notificationsService,
+       super(const FirebaseTopicsState.initial());
 
   void init() {
     _loadTopics();
@@ -42,10 +42,12 @@ class FirebaseTopicsCubit extends Cubit<FirebaseTopicsState> {
     if (topicName.trim().isEmpty) return;
 
     final trimmedTopic = topicName.trim();
-    
+
     try {
       // Check if topic already exists
-      final existing = await _database.firebaseTopicsDao.getByTopicName(trimmedTopic);
+      final existing = await _database.firebaseTopicsDao.getByTopicName(
+        trimmedTopic,
+      );
       if (existing != null) {
         emit(const FirebaseTopicsState.topicAlreadyExists());
         _loadTopics();
@@ -59,9 +61,7 @@ class FirebaseTopicsCubit extends Cubit<FirebaseTopicsState> {
 
       // Add to database
       await _database.firebaseTopicsDao.insertOrUpdateTopic(
-        FirebaseTopicsCompanion.insert(
-          topicName: trimmedTopic,
-        ),
+        FirebaseTopicsCompanion.insert(topicName: trimmedTopic),
       );
 
       if (!isClosed) {

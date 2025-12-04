@@ -12,6 +12,8 @@ import '../constants/api_urls.dart';
 import '../constants/app_preferences.dart';
 import '../constants/app_routes.dart';
 import '../router/app_router.dart';
+import '../services/notifications_service.dart';
+import '../utilities/logger.dart';
 
 /// Robust AuthInterceptor:
 /// - Attaches access token to requests.
@@ -199,6 +201,9 @@ class AuthInterceptor extends Interceptor {
 
   Future<void> _handleRefreshFailure() async {
     Future<void> executeRefreshFailureFlow() async {
+      // Unsubscribe from user FCM topic before clearing tokens
+      await _unsubscribeFromUserTopic();
+
       // Clear stored tokens
       await _getTokens.clearTokens();
 
@@ -242,4 +247,22 @@ class QueuedRequest {
   final Completer<Response<dynamic>> completer;
 
   QueuedRequest({required this.requestOptions, required this.completer});
+}
+
+/// Unsubscribes from the user's FCM topic.
+/// Used when session expires and user is logged out.
+Future<void> _unsubscribeFromUserTopic() async {
+  try {
+    final user = await getIt<GetUser>()();
+    if (user == null) {
+      logger.warning('No user found, skipping FCM topic unsubscription');
+      return;
+    }
+    final topic = 'user_${user.id}_${user.mqttUsername}';
+    await NotificationsService.instance.unsubscribeFromTopic(topic);
+    logger.fine('Unsubscribed from FCM topic: $topic');
+  } catch (e, st) {
+    // Log but don't block logout flow
+    logger.warning('Failed to unsubscribe from FCM topic', e, st);
+  }
 }

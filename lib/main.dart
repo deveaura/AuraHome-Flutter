@@ -23,7 +23,7 @@ void main() async {
   await SentryFlutter.init(
     (options) {
       options.dsn = kReleaseMode
-          ? const String.fromEnvironment('SENTRY_DSN', defaultValue: "")
+          ? "https://eee49d4aa8b16721af28a882d9fdf377@o4510266417610752.ingest.de.sentry.io/4510266422132816"
           : "";
       options.addIntegration(LoggingIntegration());
       options.environment = kReleaseMode ? 'production' : 'development';

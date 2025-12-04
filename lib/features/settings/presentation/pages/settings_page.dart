@@ -10,7 +10,10 @@ import '../../../../core/theme/app_styles.dart';
 import '../../../../features/auth/domain/values/logout_type.dart';
 import '../../../../shared/presentation/cubit/session/session_cubit.dart';
 import '../../../../shared/presentation/cubit/theme/theme_cubit.dart';
+import '../../../../shared/presentation/widgets/app_toast.dart';
+import '../../../../shared/presentation/widgets/loading_dialog.dart';
 import '../../../../shared/presentation/widgets/profile_avatar.dart';
+import '../../../auth/domain/entities/user/user.dart';
 
 part '../widgets/account_section.dart';
 part '../widgets/appearance_section.dart';
@@ -47,9 +50,25 @@ class SettingsPage extends StatelessWidget {
             child: Column(
               spacing: 24.h,
               children: [
-                Column(
-                  spacing: 12.h,
-                  children: [_AccountSection(), _buildSignOutButton(context)],
+                BlocBuilder<SessionCubit, SessionState>(
+                  builder: (context, state) {
+                    final user = state.maybeWhen(
+                      authenticated: (user) => user,
+                      orElse: () => null,
+                    );
+
+                    if (user == null) {
+                      return SizedBox.shrink();
+                    }
+
+                    return Column(
+                      spacing: 12.h,
+                      children: [
+                        _AccountSection(user: user),
+                        _buildSignOutButton(context),
+                      ],
+                    );
+                  },
                 ),
                 _AppearanceSection(),
                 _PrivacySection(),

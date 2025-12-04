@@ -3,8 +3,10 @@ import 'package:dio/dio.dart';
 import '../../../../core/constants/api_urls.dart';
 import '../../../../core/services/api_service.dart';
 import '../models/auth_tokens_model/auth_tokens_model.dart';
+import '../models/enable_2fa_response/enable_2fa_response.dart';
 import '../models/login_response_model/login_response_model.dart';
 import '../models/verify_email_response/verify_email_response.dart';
+import '../models/verify_otp_response.dart/verify_otp_response.dart';
 
 abstract class AuthRemoteDataSource {
   Future<LoginResponseModel> login(String email, String password);
@@ -24,6 +26,34 @@ abstract class AuthRemoteDataSource {
   Future<void> logoutAll();
 
   Future<void> logoutEverywhere();
+
+  Future<void> changePassword(
+    String oldPassword,
+    String newPassword,
+    String newPasswordConfirmation,
+  );
+
+  Future<int> forgotPassword(String email);
+
+  Future<VerifyOtpResponse> verifyOtp(int userId, String otp);
+
+  Future<void> resetPassword(
+    String token,
+    String newPassword,
+    String newPasswordConfirmation,
+  );
+
+  /// Enable two-factor authentication
+  /// [method] can be 'email' or 'app'
+  Future<Enable2faResponse> enable2fa(String method, String password);
+
+  /// Confirm 2FA setup for authenticator app method
+  Future<void> confirm2fa(String code);
+
+  /// Disable two-factor authentication
+  Future<void> disable2fa(String password);
+
+  Future<void> updateFcmToken(String fcmToken);
 }
 
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
@@ -122,5 +152,91 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     final url = ApiUrls.logoutEverywhere;
 
     await ApiService.post(url: url);
+  }
+
+  @override
+  Future<void> changePassword(
+    String oldPassword,
+    String newPassword,
+    String newPasswordConfirmation,
+  ) async {
+    final url = ApiUrls.changePassword;
+    final body = {
+      'old_password': oldPassword,
+      'new_password': newPassword,
+      'new_password_confirmation': newPasswordConfirmation,
+    };
+
+    await ApiService.post(url: url, data: body);
+  }
+
+  @override
+  Future<int> forgotPassword(String email) async {
+    final url = ApiUrls.forgotPassword;
+    final body = {'email': email};
+
+    final response = await ApiService.post(url: url, data: body);
+    return response.data['data']['user_id'] as int;
+  }
+
+  @override
+  Future<VerifyOtpResponse> verifyOtp(int userId, String otp) async {
+    final url = ApiUrls.verifyOtp;
+    final body = {'user_id': userId, 'otp': otp};
+
+    final response = await ApiService.post(url: url, data: body);
+    return VerifyOtpResponse.fromJson(response.data);
+  }
+
+  @override
+  Future<void> resetPassword(
+    String token,
+    String newPassword,
+    String newPasswordConfirmation,
+  ) async {
+    final url = ApiUrls.resetPassword;
+    final body = {
+      'new_password': newPassword,
+      'new_password_confirmation': newPasswordConfirmation,
+    };
+
+    await ApiService.post(
+      url: url,
+      data: body,
+      options: Options(headers: {'Authorization': 'Bearer $token'}),
+    );
+  }
+
+  @override
+  Future<Enable2faResponse> enable2fa(String method, String password) async {
+    final url = ApiUrls.enable2fa;
+    final body = {'method': method, 'password': password};
+
+    final response = await ApiService.post(url: url, data: body);
+    return Enable2faResponse.fromJson(response.data);
+  }
+
+  @override
+  Future<void> confirm2fa(String code) async {
+    final url = ApiUrls.confirm2fa;
+    final body = {'code': code};
+
+    await ApiService.post(url: url, data: body);
+  }
+
+  @override
+  Future<void> disable2fa(String password) async {
+    final url = ApiUrls.disable2fa;
+    final body = {'password': password};
+
+    await ApiService.post(url: url, data: body);
+  }
+
+  @override
+  Future<void> updateFcmToken(String fcmToken) async {
+    final url = ApiUrls.updateFcm;
+    final body = {'fcm_token': fcmToken};
+
+    await ApiService.post(url: url, data: body);
   }
 }

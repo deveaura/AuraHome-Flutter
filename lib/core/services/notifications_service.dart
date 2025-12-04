@@ -13,6 +13,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../dependencies/injection_container.dart' as di;
 import '../constants/app_preferences.dart';
 import '../utilities/logger.dart';
+import '../../features/auth/auth.dart';
 
 /// IMPORTANT: How to send notifications from backend
 ///
@@ -65,6 +66,38 @@ NotificationRouteHandler? _routeHandler;
 void setNotificationRouteHandler(NotificationRouteHandler handler) {
   _routeHandler = handler;
   _tryProcessPendingNavigation();
+}
+
+/// Syncs the FCM token to the backend if the user is logged in.
+/// This is called on token refresh to keep the server in sync.
+Future<void> _syncFcmTokenToBackend(String fcmToken) async {
+  try {
+    // Check if DI is ready and user is logged in
+    if (!di.getIt.isRegistered<GetUser>()) {
+      logger.fine('DI not ready, skipping FCM token sync');
+      return;
+    }
+
+    final user = await di.getIt<GetUser>()();
+    if (user == null) {
+      logger.fine('No logged-in user, skipping FCM token sync');
+      return;
+    }
+
+    // User is logged in, update the token on backend
+    if (!di.getIt.isRegistered<UpdateFcmToken>()) {
+      logger.warning('UpdateFcmToken use case not registered');
+      return;
+    }
+
+    final result = await di.getIt<UpdateFcmToken>()(fcmToken).run();
+    result.fold(
+      (failure) => logger.warning('Failed to sync FCM token: $failure'),
+      (_) => logger.fine('FCM token synced to backend successfully'),
+    );
+  } catch (e, st) {
+    logger.warning('Error syncing FCM token to backend', e, st);
+  }
 }
 
 @pragma('vm:entry-point')
@@ -362,7 +395,6 @@ class NotificationsService with WidgetsBindingObserver {
     );
 
     await instance._requestPermission();
-
     // Disable automatic foreground notification display by Firebase
     // We'll handle all notifications manually via flutter_local_notifications
     await instance.messaging.setForegroundNotificationPresentationOptions(
@@ -391,12 +423,12 @@ class NotificationsService with WidgetsBindingObserver {
     await instance._setupMessageHandlers();
 
     if (!_tokenRefreshListenerRegistered) {
-      FirebaseMessaging.instance.onTokenRefresh.listen((newToken) {
+      FirebaseMessaging.instance.onTokenRefresh.listen((newToken) async {
         instance.fcmToken = newToken;
-        logger.fine(
-          'FCM Token refreshed: $newToken',
-        ); // Debug-only, won't log in production
-        // Persist / sync with backend here.
+        logger.fine('FCM Token refreshed: $newToken');
+
+        // Update backend with new token if user is logged in
+        await _syncFcmTokenToBackend(newToken);
       });
       _tokenRefreshListenerRegistered = true;
     }

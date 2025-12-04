@@ -22,6 +22,17 @@ Future<void> _initAuthDependencies() async {
   _registerFactoryIfAbsent<LogoutUser>(() => LogoutUser(getIt()));
   _registerFactoryIfAbsent<RefreshTokens>(() => RefreshTokens(getIt()));
   _registerFactoryIfAbsent<SendEmailOtp>(() => SendEmailOtp(getIt()));
-  _registerFactoryIfAbsent<VerifyOtp>(() => VerifyOtp(getIt()));
+  _registerFactoryIfAbsent<Verify2fa>(() => Verify2fa(getIt()));
   _registerFactoryIfAbsent<VerifyEmail>(() => VerifyEmail(getIt()));
+  _registerFactoryIfAbsent<VerifyOtp>(() => VerifyOtp(getIt()));
+  _registerFactoryIfAbsent<ForgotPassword>(() => ForgotPassword(getIt()));
+  _registerFactoryIfAbsent<ResetPassword>(() => ResetPassword(getIt()));
+  _registerFactoryIfAbsent<ChangePassword>(() => ChangePassword(getIt()));
+  _registerFactoryIfAbsent<Enable2fa>(() => Enable2fa(getIt()));
+  _registerFactoryIfAbsent<Confirm2fa>(() => Confirm2fa(getIt()));
+  _registerFactoryIfAbsent<Disable2fa>(() => Disable2fa(getIt()));
+  _registerFactoryIfAbsent<UpdateCachedUser2FAStatus>(
+    () => UpdateCachedUser2FAStatus(getIt()),
+  );
+  _registerFactoryIfAbsent<UpdateFcmToken>(() => UpdateFcmToken(getIt()));
 }

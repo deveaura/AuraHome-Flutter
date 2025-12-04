@@ -1,9 +1,11 @@
+import 'package:aurahome/features/auth/domain/entities/otp_result/otp_result.dart';
 import 'package:dio/dio.dart';
 import 'package:fpdart/fpdart.dart';
 
 import '../../../../core/error/failure.dart';
 import '../../../../core/utilities/logger.dart';
 import '../../domain/entities/auth_tokens/auth_tokens.dart';
+import '../../domain/entities/enable_2fa_result/enable_2fa_result.dart';
 import '../../domain/entities/login_result/login_result.dart';
 import '../../domain/entities/user/user.dart';
 import '../../domain/entities/verify_email_result/verify_email_result.dart';
@@ -77,6 +79,11 @@ class AuthRepositoryImpl implements AuthRepository {
     return TaskEither.tryCatch(
       () async {
         final verifyEmailResponse = await _remote.verifyEmail(userId, otp);
+
+        // Cache tokens and user if provided (auto-login after email verification)
+        await _local.cacheTokens(authTokens: verifyEmailResponse.tokens);
+        await _local.cacheUser(user: verifyEmailResponse.user);
+
         return verifyEmailResponse.toEntity();
       },
       (error, stackTrace) {
@@ -89,7 +96,7 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  TaskEither<Failure, LoginSuccess> verifyOtp(
+  TaskEither<Failure, LoginSuccess> verify2fa(
     int userId,
     String code,
     OtpVerificationType verificationType,
@@ -215,5 +222,157 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<User?> getUser() async {
     final userModel = await _local.getCachedUser();
     return userModel?.toEntity();
+  }
+
+  @override
+  TaskEither<Failure, int> forgotPassword(String email) {
+    return TaskEither.tryCatch(
+      () async {
+        return await _remote.forgotPassword(email);
+      },
+      (error, stackTrace) {
+        if (error is! DioException) {
+          logger.severe("Forgot password error", error, stackTrace);
+        }
+        return Failure.handleError(error);
+      },
+    );
+  }
+
+  @override
+  TaskEither<Failure, void> changePassword(
+    String oldPassword,
+    String newPassword,
+    String newPasswordConfirmation,
+  ) {
+    return TaskEither.tryCatch(
+      () async {
+        await _remote.changePassword(
+          oldPassword,
+          newPassword,
+          newPasswordConfirmation,
+        );
+      },
+      (error, stackTrace) {
+        if (error is! DioException) {
+          logger.severe("Change password error", error, stackTrace);
+        }
+        return Failure.handleError(error);
+      },
+    );
+  }
+
+  @override
+  TaskEither<Failure, void> resetPassword(
+    String token,
+    String newPassword,
+    String newPasswordConfirmation,
+  ) {
+    return TaskEither.tryCatch(
+      () async {
+        await _remote.resetPassword(
+          token,
+          newPassword,
+          newPasswordConfirmation,
+        );
+      },
+      (error, stackTrace) {
+        if (error is! DioException) {
+          logger.severe("Reset password error", error, stackTrace);
+        }
+        return Failure.handleError(error);
+      },
+    );
+  }
+
+  @override
+  TaskEither<Failure, OtpResult> verifyOtp(int userId, String otp) {
+    return TaskEither.tryCatch(
+      () async {
+        final verifyOtpResponse = await _remote.verifyOtp(userId, otp);
+        return verifyOtpResponse.toEntity();
+      },
+      (error, stackTrace) {
+        if (error is! DioException) {
+          logger.severe("Verify OTP error", error, stackTrace);
+        }
+        return Failure.handleError(error);
+      },
+    );
+  }
+
+  @override
+  TaskEither<Failure, Enable2faResult> enable2fa(
+    String method,
+    String password,
+  ) {
+    return TaskEither.tryCatch(
+      () async {
+        final response = await _remote.enable2fa(method, password);
+        return response.toEntity();
+      },
+      (error, stackTrace) {
+        if (error is! DioException) {
+          logger.severe("Enable 2FA error", error, stackTrace);
+        }
+        return Failure.handleError(error);
+      },
+    );
+  }
+
+  @override
+  TaskEither<Failure, void> confirm2fa(String code) {
+    return TaskEither.tryCatch(
+      () async {
+        await _remote.confirm2fa(code);
+      },
+      (error, stackTrace) {
+        if (error is! DioException) {
+          logger.severe("Confirm 2FA error", error, stackTrace);
+        }
+        return Failure.handleError(error);
+      },
+    );
+  }
+
+  @override
+  TaskEither<Failure, void> disable2fa(String password) {
+    return TaskEither.tryCatch(
+      () async {
+        await _remote.disable2fa(password);
+      },
+      (error, stackTrace) {
+        if (error is! DioException) {
+          logger.severe("Disable 2FA error", error, stackTrace);
+        }
+        return Failure.handleError(error);
+      },
+    );
+  }
+
+  @override
+  Future<void> updateCachedUser2FAStatus({
+    required bool twoFactorEnabled,
+    String? twoFactorMethod,
+  }) async {
+    await _local.updateCachedUser2FAStatus(
+      twoFactorEnabled: twoFactorEnabled,
+      twoFactorMethod: twoFactorMethod,
+    );
+  }
+
+  @override
+  TaskEither<Failure, void> updateFcmToken(String fcmToken) {
+    return TaskEither.tryCatch(
+      () async {
+        await _remote.updateFcmToken(fcmToken);
+      },
+      (error, stackTrace) {
+        if (error is! DioException) {
+          logger.severe("Update FCM token error", error, stackTrace);
+        }
+        return Failure.handleError(error);
+      },
+    );
   }
 }
