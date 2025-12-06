@@ -226,6 +226,7 @@ class _DisablePasswordViewState extends State<_DisablePasswordView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        20.verticalSpace,
         _buildHeader(context),
         24.verticalSpace,
         _buildPasswordForm(context),

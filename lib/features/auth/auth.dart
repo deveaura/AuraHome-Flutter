@@ -27,6 +27,7 @@ export 'presentation/cubit/forgot_password/forgot_password_cubit.dart';
 export 'presentation/cubit/change_password/change_password_cubit.dart';
 export 'presentation/pages/login/login_page.dart';
 export 'presentation/pages/otp/otp_verification_page.dart';
+export 'presentation/pages/backup_code/backup_code_page.dart';
 export 'presentation/pages/forgot_password/forgot_password_page.dart';
 export 'presentation/pages/password_reset_otp/password_reset_otp_page.dart';
 export 'presentation/pages/reset_password/reset_password_page.dart';

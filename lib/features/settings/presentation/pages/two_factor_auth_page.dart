@@ -3,6 +3,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:pdf/pdf.dart';
+import 'package:pdf/widgets.dart' as pw;
+import 'package:printing/printing.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../../../core/constants/app_strings.dart';
@@ -21,6 +24,7 @@ part '../widgets/two_factor_auth/authenticator_setup_view.dart';
 part '../widgets/two_factor_auth/authenticator_code_entry_view.dart';
 part '../widgets/two_factor_auth/setup_success_view.dart';
 part '../widgets/two_factor_auth/disable_2fa_views.dart';
+part '../widgets/two_factor_auth/backup_codes_view.dart';
 
 class TwoFactorAuthPage extends StatelessWidget {
   const TwoFactorAuthPage({super.key});
@@ -134,6 +138,8 @@ class TwoFactorAuthPage extends StatelessWidget {
         message: message,
         recoveryCodes: recoveryCodes,
       ),
+      backupCodesView: (recoveryCodes) =>
+          _BackupCodesView(recoveryCodes: recoveryCodes),
       disablePasswordEntry: (method) =>
           _DisablePasswordView(currentMethod: method),
       disabling: (method) => _DisablePasswordView(currentMethod: method),
@@ -154,6 +160,7 @@ class TwoFactorAuthPage extends StatelessWidget {
       authenticatorCodeEntry: (_, __) => AppStrings.authenticatorApp,
       verifyingAuthenticatorCode: (_, __) => AppStrings.authenticatorApp,
       authenticatorSetupSuccess: (_, __) => AppStrings.twoFactorAuth,
+      backupCodesView: (_) => AppStrings.twoFactorAuth,
       orElse: () => AppStrings.twoFactorAuth,
     );
   }

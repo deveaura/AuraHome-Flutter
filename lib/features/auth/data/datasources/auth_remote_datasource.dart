@@ -109,7 +109,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     String backupCode,
   ) async {
     final url = ApiUrls.verify2fa;
-    final body = {'user_id': userId, 'recover_code': backupCode};
+    final body = {'user_id': userId, 'recovery_code': backupCode};
 
     final response = await ApiService.post(url: url, data: body);
     final result = LoginResponseModel.fromJson(response.data);

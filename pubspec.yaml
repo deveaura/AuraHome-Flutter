@@ -80,6 +80,8 @@ dependencies:
   google_fonts: ^6.3.2
   geolocator: ^14.0.1
   qr_flutter: ^4.1.0
+  pdf: ^3.11.2
+  printing: ^5.14.0
 
 
 dev_dependencies:

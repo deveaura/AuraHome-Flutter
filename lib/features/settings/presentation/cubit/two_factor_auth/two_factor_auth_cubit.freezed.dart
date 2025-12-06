@@ -55,7 +55,7 @@ extension TwoFactorAuthStatePatterns on TwoFactorAuthState {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Initial value)?  initial,TResult Function( _DisablePasswordEntry value)?  disablePasswordEntry,TResult Function( _Disabling value)?  disabling,TResult Function( _DisableSuccess value)?  disableSuccess,TResult Function( _MethodSelection value)?  methodSelection,TResult Function( _PasswordVerification value)?  passwordVerification,TResult Function( _VerifyingPassword value)?  verifyingPassword,TResult Function( _EmailSetup value)?  emailSetup,TResult Function( _EnablingEmail2FA value)?  enablingEmail2FA,TResult Function( _EmailSetupSuccess value)?  emailSetupSuccess,TResult Function( _AuthenticatorSetup value)?  authenticatorSetup,TResult Function( _ConfirmingAuthenticator value)?  confirmingAuthenticator,TResult Function( _AuthenticatorCodeEntry value)?  authenticatorCodeEntry,TResult Function( _VerifyingAuthenticatorCode value)?  verifyingAuthenticatorCode,TResult Function( _AuthenticatorSetupSuccess value)?  authenticatorSetupSuccess,TResult Function( _Error value)?  error,TResult Function( _DisableError value)?  disableError,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Initial value)?  initial,TResult Function( _DisablePasswordEntry value)?  disablePasswordEntry,TResult Function( _Disabling value)?  disabling,TResult Function( _DisableSuccess value)?  disableSuccess,TResult Function( _MethodSelection value)?  methodSelection,TResult Function( _PasswordVerification value)?  passwordVerification,TResult Function( _VerifyingPassword value)?  verifyingPassword,TResult Function( _EmailSetup value)?  emailSetup,TResult Function( _EnablingEmail2FA value)?  enablingEmail2FA,TResult Function( _EmailSetupSuccess value)?  emailSetupSuccess,TResult Function( _AuthenticatorSetup value)?  authenticatorSetup,TResult Function( _ConfirmingAuthenticator value)?  confirmingAuthenticator,TResult Function( _AuthenticatorCodeEntry value)?  authenticatorCodeEntry,TResult Function( _VerifyingAuthenticatorCode value)?  verifyingAuthenticatorCode,TResult Function( _AuthenticatorSetupSuccess value)?  authenticatorSetupSuccess,TResult Function( _BackupCodesView value)?  backupCodesView,TResult Function( _Error value)?  error,TResult Function( _DisableError value)?  disableError,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
@@ -73,7 +73,8 @@ return authenticatorSetup(_that);case _ConfirmingAuthenticator() when confirming
 return confirmingAuthenticator(_that);case _AuthenticatorCodeEntry() when authenticatorCodeEntry != null:
 return authenticatorCodeEntry(_that);case _VerifyingAuthenticatorCode() when verifyingAuthenticatorCode != null:
 return verifyingAuthenticatorCode(_that);case _AuthenticatorSetupSuccess() when authenticatorSetupSuccess != null:
-return authenticatorSetupSuccess(_that);case _Error() when error != null:
+return authenticatorSetupSuccess(_that);case _BackupCodesView() when backupCodesView != null:
+return backupCodesView(_that);case _Error() when error != null:
 return error(_that);case _DisableError() when disableError != null:
 return disableError(_that);case _:
   return orElse();
@@ -93,7 +94,7 @@ return disableError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Initial value)  initial,required TResult Function( _DisablePasswordEntry value)  disablePasswordEntry,required TResult Function( _Disabling value)  disabling,required TResult Function( _DisableSuccess value)  disableSuccess,required TResult Function( _MethodSelection value)  methodSelection,required TResult Function( _PasswordVerification value)  passwordVerification,required TResult Function( _VerifyingPassword value)  verifyingPassword,required TResult Function( _EmailSetup value)  emailSetup,required TResult Function( _EnablingEmail2FA value)  enablingEmail2FA,required TResult Function( _EmailSetupSuccess value)  emailSetupSuccess,required TResult Function( _AuthenticatorSetup value)  authenticatorSetup,required TResult Function( _ConfirmingAuthenticator value)  confirmingAuthenticator,required TResult Function( _AuthenticatorCodeEntry value)  authenticatorCodeEntry,required TResult Function( _VerifyingAuthenticatorCode value)  verifyingAuthenticatorCode,required TResult Function( _AuthenticatorSetupSuccess value)  authenticatorSetupSuccess,required TResult Function( _Error value)  error,required TResult Function( _DisableError value)  disableError,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Initial value)  initial,required TResult Function( _DisablePasswordEntry value)  disablePasswordEntry,required TResult Function( _Disabling value)  disabling,required TResult Function( _DisableSuccess value)  disableSuccess,required TResult Function( _MethodSelection value)  methodSelection,required TResult Function( _PasswordVerification value)  passwordVerification,required TResult Function( _VerifyingPassword value)  verifyingPassword,required TResult Function( _EmailSetup value)  emailSetup,required TResult Function( _EnablingEmail2FA value)  enablingEmail2FA,required TResult Function( _EmailSetupSuccess value)  emailSetupSuccess,required TResult Function( _AuthenticatorSetup value)  authenticatorSetup,required TResult Function( _ConfirmingAuthenticator value)  confirmingAuthenticator,required TResult Function( _AuthenticatorCodeEntry value)  authenticatorCodeEntry,required TResult Function( _VerifyingAuthenticatorCode value)  verifyingAuthenticatorCode,required TResult Function( _AuthenticatorSetupSuccess value)  authenticatorSetupSuccess,required TResult Function( _BackupCodesView value)  backupCodesView,required TResult Function( _Error value)  error,required TResult Function( _DisableError value)  disableError,}){
 final _that = this;
 switch (_that) {
 case _Initial():
@@ -111,7 +112,8 @@ return authenticatorSetup(_that);case _ConfirmingAuthenticator():
 return confirmingAuthenticator(_that);case _AuthenticatorCodeEntry():
 return authenticatorCodeEntry(_that);case _VerifyingAuthenticatorCode():
 return verifyingAuthenticatorCode(_that);case _AuthenticatorSetupSuccess():
-return authenticatorSetupSuccess(_that);case _Error():
+return authenticatorSetupSuccess(_that);case _BackupCodesView():
+return backupCodesView(_that);case _Error():
 return error(_that);case _DisableError():
 return disableError(_that);case _:
   throw StateError('Unexpected subclass');
@@ -130,7 +132,7 @@ return disableError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Initial value)?  initial,TResult? Function( _DisablePasswordEntry value)?  disablePasswordEntry,TResult? Function( _Disabling value)?  disabling,TResult? Function( _DisableSuccess value)?  disableSuccess,TResult? Function( _MethodSelection value)?  methodSelection,TResult? Function( _PasswordVerification value)?  passwordVerification,TResult? Function( _VerifyingPassword value)?  verifyingPassword,TResult? Function( _EmailSetup value)?  emailSetup,TResult? Function( _EnablingEmail2FA value)?  enablingEmail2FA,TResult? Function( _EmailSetupSuccess value)?  emailSetupSuccess,TResult? Function( _AuthenticatorSetup value)?  authenticatorSetup,TResult? Function( _ConfirmingAuthenticator value)?  confirmingAuthenticator,TResult? Function( _AuthenticatorCodeEntry value)?  authenticatorCodeEntry,TResult? Function( _VerifyingAuthenticatorCode value)?  verifyingAuthenticatorCode,TResult? Function( _AuthenticatorSetupSuccess value)?  authenticatorSetupSuccess,TResult? Function( _Error value)?  error,TResult? Function( _DisableError value)?  disableError,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Initial value)?  initial,TResult? Function( _DisablePasswordEntry value)?  disablePasswordEntry,TResult? Function( _Disabling value)?  disabling,TResult? Function( _DisableSuccess value)?  disableSuccess,TResult? Function( _MethodSelection value)?  methodSelection,TResult? Function( _PasswordVerification value)?  passwordVerification,TResult? Function( _VerifyingPassword value)?  verifyingPassword,TResult? Function( _EmailSetup value)?  emailSetup,TResult? Function( _EnablingEmail2FA value)?  enablingEmail2FA,TResult? Function( _EmailSetupSuccess value)?  emailSetupSuccess,TResult? Function( _AuthenticatorSetup value)?  authenticatorSetup,TResult? Function( _ConfirmingAuthenticator value)?  confirmingAuthenticator,TResult? Function( _AuthenticatorCodeEntry value)?  authenticatorCodeEntry,TResult? Function( _VerifyingAuthenticatorCode value)?  verifyingAuthenticatorCode,TResult? Function( _AuthenticatorSetupSuccess value)?  authenticatorSetupSuccess,TResult? Function( _BackupCodesView value)?  backupCodesView,TResult? Function( _Error value)?  error,TResult? Function( _DisableError value)?  disableError,}){
 final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
@@ -148,7 +150,8 @@ return authenticatorSetup(_that);case _ConfirmingAuthenticator() when confirming
 return confirmingAuthenticator(_that);case _AuthenticatorCodeEntry() when authenticatorCodeEntry != null:
 return authenticatorCodeEntry(_that);case _VerifyingAuthenticatorCode() when verifyingAuthenticatorCode != null:
 return verifyingAuthenticatorCode(_that);case _AuthenticatorSetupSuccess() when authenticatorSetupSuccess != null:
-return authenticatorSetupSuccess(_that);case _Error() when error != null:
+return authenticatorSetupSuccess(_that);case _BackupCodesView() when backupCodesView != null:
+return backupCodesView(_that);case _Error() when error != null:
 return error(_that);case _DisableError() when disableError != null:
 return disableError(_that);case _:
   return null;
@@ -167,7 +170,7 @@ return disableError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( bool is2FAEnabled,  String? currentMethod,  String? userEmail)?  initial,TResult Function( String currentMethod)?  disablePasswordEntry,TResult Function( String currentMethod)?  disabling,TResult Function()?  disableSuccess,TResult Function()?  methodSelection,TResult Function( TwoFactorMethod selectedMethod)?  passwordVerification,TResult Function( TwoFactorMethod selectedMethod)?  verifyingPassword,TResult Function( String email)?  emailSetup,TResult Function( String email)?  enablingEmail2FA,TResult Function( String email,  String message)?  emailSetupSuccess,TResult Function( String secretKey,  String qrCodeData,  List<String> recoveryCodes)?  authenticatorSetup,TResult Function( String secretKey)?  confirmingAuthenticator,TResult Function( String secretKey,  List<String> recoveryCodes)?  authenticatorCodeEntry,TResult Function( String secretKey,  List<String> recoveryCodes)?  verifyingAuthenticatorCode,TResult Function( List<String> recoveryCodes,  String message)?  authenticatorSetupSuccess,TResult Function( TwoFactorMethod selectedMethod,  String message)?  error,TResult Function( String currentMethod,  String message)?  disableError,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( bool is2FAEnabled,  String? currentMethod,  String? userEmail)?  initial,TResult Function( String currentMethod)?  disablePasswordEntry,TResult Function( String currentMethod)?  disabling,TResult Function()?  disableSuccess,TResult Function()?  methodSelection,TResult Function( TwoFactorMethod selectedMethod)?  passwordVerification,TResult Function( TwoFactorMethod selectedMethod)?  verifyingPassword,TResult Function( String email)?  emailSetup,TResult Function( String email)?  enablingEmail2FA,TResult Function( String email,  String message)?  emailSetupSuccess,TResult Function( String secretKey,  String qrCodeData,  List<String> recoveryCodes)?  authenticatorSetup,TResult Function( String secretKey)?  confirmingAuthenticator,TResult Function( String secretKey,  List<String> recoveryCodes)?  authenticatorCodeEntry,TResult Function( String secretKey,  List<String> recoveryCodes)?  verifyingAuthenticatorCode,TResult Function( List<String> recoveryCodes,  String message)?  authenticatorSetupSuccess,TResult Function( List<String> recoveryCodes)?  backupCodesView,TResult Function( TwoFactorMethod selectedMethod,  String message)?  error,TResult Function( String currentMethod,  String message)?  disableError,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial(_that.is2FAEnabled,_that.currentMethod,_that.userEmail);case _DisablePasswordEntry() when disablePasswordEntry != null:
@@ -184,7 +187,8 @@ return authenticatorSetup(_that.secretKey,_that.qrCodeData,_that.recoveryCodes);
 return confirmingAuthenticator(_that.secretKey);case _AuthenticatorCodeEntry() when authenticatorCodeEntry != null:
 return authenticatorCodeEntry(_that.secretKey,_that.recoveryCodes);case _VerifyingAuthenticatorCode() when verifyingAuthenticatorCode != null:
 return verifyingAuthenticatorCode(_that.secretKey,_that.recoveryCodes);case _AuthenticatorSetupSuccess() when authenticatorSetupSuccess != null:
-return authenticatorSetupSuccess(_that.recoveryCodes,_that.message);case _Error() when error != null:
+return authenticatorSetupSuccess(_that.recoveryCodes,_that.message);case _BackupCodesView() when backupCodesView != null:
+return backupCodesView(_that.recoveryCodes);case _Error() when error != null:
 return error(_that.selectedMethod,_that.message);case _DisableError() when disableError != null:
 return disableError(_that.currentMethod,_that.message);case _:
   return orElse();
@@ -204,7 +208,7 @@ return disableError(_that.currentMethod,_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( bool is2FAEnabled,  String? currentMethod,  String? userEmail)  initial,required TResult Function( String currentMethod)  disablePasswordEntry,required TResult Function( String currentMethod)  disabling,required TResult Function()  disableSuccess,required TResult Function()  methodSelection,required TResult Function( TwoFactorMethod selectedMethod)  passwordVerification,required TResult Function( TwoFactorMethod selectedMethod)  verifyingPassword,required TResult Function( String email)  emailSetup,required TResult Function( String email)  enablingEmail2FA,required TResult Function( String email,  String message)  emailSetupSuccess,required TResult Function( String secretKey,  String qrCodeData,  List<String> recoveryCodes)  authenticatorSetup,required TResult Function( String secretKey)  confirmingAuthenticator,required TResult Function( String secretKey,  List<String> recoveryCodes)  authenticatorCodeEntry,required TResult Function( String secretKey,  List<String> recoveryCodes)  verifyingAuthenticatorCode,required TResult Function( List<String> recoveryCodes,  String message)  authenticatorSetupSuccess,required TResult Function( TwoFactorMethod selectedMethod,  String message)  error,required TResult Function( String currentMethod,  String message)  disableError,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( bool is2FAEnabled,  String? currentMethod,  String? userEmail)  initial,required TResult Function( String currentMethod)  disablePasswordEntry,required TResult Function( String currentMethod)  disabling,required TResult Function()  disableSuccess,required TResult Function()  methodSelection,required TResult Function( TwoFactorMethod selectedMethod)  passwordVerification,required TResult Function( TwoFactorMethod selectedMethod)  verifyingPassword,required TResult Function( String email)  emailSetup,required TResult Function( String email)  enablingEmail2FA,required TResult Function( String email,  String message)  emailSetupSuccess,required TResult Function( String secretKey,  String qrCodeData,  List<String> recoveryCodes)  authenticatorSetup,required TResult Function( String secretKey)  confirmingAuthenticator,required TResult Function( String secretKey,  List<String> recoveryCodes)  authenticatorCodeEntry,required TResult Function( String secretKey,  List<String> recoveryCodes)  verifyingAuthenticatorCode,required TResult Function( List<String> recoveryCodes,  String message)  authenticatorSetupSuccess,required TResult Function( List<String> recoveryCodes)  backupCodesView,required TResult Function( TwoFactorMethod selectedMethod,  String message)  error,required TResult Function( String currentMethod,  String message)  disableError,}) {final _that = this;
 switch (_that) {
 case _Initial():
 return initial(_that.is2FAEnabled,_that.currentMethod,_that.userEmail);case _DisablePasswordEntry():
@@ -221,7 +225,8 @@ return authenticatorSetup(_that.secretKey,_that.qrCodeData,_that.recoveryCodes);
 return confirmingAuthenticator(_that.secretKey);case _AuthenticatorCodeEntry():
 return authenticatorCodeEntry(_that.secretKey,_that.recoveryCodes);case _VerifyingAuthenticatorCode():
 return verifyingAuthenticatorCode(_that.secretKey,_that.recoveryCodes);case _AuthenticatorSetupSuccess():
-return authenticatorSetupSuccess(_that.recoveryCodes,_that.message);case _Error():
+return authenticatorSetupSuccess(_that.recoveryCodes,_that.message);case _BackupCodesView():
+return backupCodesView(_that.recoveryCodes);case _Error():
 return error(_that.selectedMethod,_that.message);case _DisableError():
 return disableError(_that.currentMethod,_that.message);case _:
   throw StateError('Unexpected subclass');
@@ -240,7 +245,7 @@ return disableError(_that.currentMethod,_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( bool is2FAEnabled,  String? currentMethod,  String? userEmail)?  initial,TResult? Function( String currentMethod)?  disablePasswordEntry,TResult? Function( String currentMethod)?  disabling,TResult? Function()?  disableSuccess,TResult? Function()?  methodSelection,TResult? Function( TwoFactorMethod selectedMethod)?  passwordVerification,TResult? Function( TwoFactorMethod selectedMethod)?  verifyingPassword,TResult? Function( String email)?  emailSetup,TResult? Function( String email)?  enablingEmail2FA,TResult? Function( String email,  String message)?  emailSetupSuccess,TResult? Function( String secretKey,  String qrCodeData,  List<String> recoveryCodes)?  authenticatorSetup,TResult? Function( String secretKey)?  confirmingAuthenticator,TResult? Function( String secretKey,  List<String> recoveryCodes)?  authenticatorCodeEntry,TResult? Function( String secretKey,  List<String> recoveryCodes)?  verifyingAuthenticatorCode,TResult? Function( List<String> recoveryCodes,  String message)?  authenticatorSetupSuccess,TResult? Function( TwoFactorMethod selectedMethod,  String message)?  error,TResult? Function( String currentMethod,  String message)?  disableError,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( bool is2FAEnabled,  String? currentMethod,  String? userEmail)?  initial,TResult? Function( String currentMethod)?  disablePasswordEntry,TResult? Function( String currentMethod)?  disabling,TResult? Function()?  disableSuccess,TResult? Function()?  methodSelection,TResult? Function( TwoFactorMethod selectedMethod)?  passwordVerification,TResult? Function( TwoFactorMethod selectedMethod)?  verifyingPassword,TResult? Function( String email)?  emailSetup,TResult? Function( String email)?  enablingEmail2FA,TResult? Function( String email,  String message)?  emailSetupSuccess,TResult? Function( String secretKey,  String qrCodeData,  List<String> recoveryCodes)?  authenticatorSetup,TResult? Function( String secretKey)?  confirmingAuthenticator,TResult? Function( String secretKey,  List<String> recoveryCodes)?  authenticatorCodeEntry,TResult? Function( String secretKey,  List<String> recoveryCodes)?  verifyingAuthenticatorCode,TResult? Function( List<String> recoveryCodes,  String message)?  authenticatorSetupSuccess,TResult? Function( List<String> recoveryCodes)?  backupCodesView,TResult? Function( TwoFactorMethod selectedMethod,  String message)?  error,TResult? Function( String currentMethod,  String message)?  disableError,}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial(_that.is2FAEnabled,_that.currentMethod,_that.userEmail);case _DisablePasswordEntry() when disablePasswordEntry != null:
@@ -257,7 +262,8 @@ return authenticatorSetup(_that.secretKey,_that.qrCodeData,_that.recoveryCodes);
 return confirmingAuthenticator(_that.secretKey);case _AuthenticatorCodeEntry() when authenticatorCodeEntry != null:
 return authenticatorCodeEntry(_that.secretKey,_that.recoveryCodes);case _VerifyingAuthenticatorCode() when verifyingAuthenticatorCode != null:
 return verifyingAuthenticatorCode(_that.secretKey,_that.recoveryCodes);case _AuthenticatorSetupSuccess() when authenticatorSetupSuccess != null:
-return authenticatorSetupSuccess(_that.recoveryCodes,_that.message);case _Error() when error != null:
+return authenticatorSetupSuccess(_that.recoveryCodes,_that.message);case _BackupCodesView() when backupCodesView != null:
+return backupCodesView(_that.recoveryCodes);case _Error() when error != null:
 return error(_that.selectedMethod,_that.message);case _DisableError() when disableError != null:
 return disableError(_that.currentMethod,_that.message);case _:
   return null;
@@ -1223,6 +1229,78 @@ class __$AuthenticatorSetupSuccessCopyWithImpl<$Res>
 recoveryCodes: null == recoveryCodes ? _self._recoveryCodes : recoveryCodes // ignore: cast_nullable_to_non_nullable
 as List<String>,message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _BackupCodesView implements TwoFactorAuthState {
+  const _BackupCodesView({required final  List<String> recoveryCodes}): _recoveryCodes = recoveryCodes;
+  
+
+ final  List<String> _recoveryCodes;
+ List<String> get recoveryCodes {
+  if (_recoveryCodes is EqualUnmodifiableListView) return _recoveryCodes;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_recoveryCodes);
+}
+
+
+/// Create a copy of TwoFactorAuthState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$BackupCodesViewCopyWith<_BackupCodesView> get copyWith => __$BackupCodesViewCopyWithImpl<_BackupCodesView>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BackupCodesView&&const DeepCollectionEquality().equals(other._recoveryCodes, _recoveryCodes));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_recoveryCodes));
+
+@override
+String toString() {
+  return 'TwoFactorAuthState.backupCodesView(recoveryCodes: $recoveryCodes)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$BackupCodesViewCopyWith<$Res> implements $TwoFactorAuthStateCopyWith<$Res> {
+  factory _$BackupCodesViewCopyWith(_BackupCodesView value, $Res Function(_BackupCodesView) _then) = __$BackupCodesViewCopyWithImpl;
+@useResult
+$Res call({
+ List<String> recoveryCodes
+});
+
+
+
+
+}
+/// @nodoc
+class __$BackupCodesViewCopyWithImpl<$Res>
+    implements _$BackupCodesViewCopyWith<$Res> {
+  __$BackupCodesViewCopyWithImpl(this._self, this._then);
+
+  final _BackupCodesView _self;
+  final $Res Function(_BackupCodesView) _then;
+
+/// Create a copy of TwoFactorAuthState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? recoveryCodes = null,}) {
+  return _then(_BackupCodesView(
+recoveryCodes: null == recoveryCodes ? _self._recoveryCodes : recoveryCodes // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 

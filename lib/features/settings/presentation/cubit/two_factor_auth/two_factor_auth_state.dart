@@ -60,6 +60,12 @@ class TwoFactorAuthState with _$TwoFactorAuthState {
     required List<String> recoveryCodes,
     required String message,
   }) = _AuthenticatorSetupSuccess;
+
+  /// State for showing backup codes after successful 2FA setup
+  const factory TwoFactorAuthState.backupCodesView({
+    required List<String> recoveryCodes,
+  }) = _BackupCodesView;
+
   const factory TwoFactorAuthState.error({
     required TwoFactorMethod selectedMethod,
     required String message,

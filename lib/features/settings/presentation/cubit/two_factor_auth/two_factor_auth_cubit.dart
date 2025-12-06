@@ -180,7 +180,6 @@ class TwoFactorAuthCubit extends Cubit<TwoFactorAuthState> {
         recoveryCodes: currentState.recoveryCodes,
       ),
     );
-
     // Call the confirm 2FA API
     final result = await _confirm2fa(code: code).run();
 
@@ -202,18 +201,33 @@ class TwoFactorAuthCubit extends Cubit<TwoFactorAuthState> {
           twoFactorMethod: 'app',
         );
 
-        // Notify parent
-        onTwoFactorStatusChanged?.call(true, 'app');
+        // Don't notify parent yet - wait until user confirms backup codes are saved
+        // This prevents the BlocProvider from being recreated mid-flow
 
         if (isClosed) return;
 
+        // Navigate to backup codes view instead of success screen
         emit(
-          TwoFactorAuthState.authenticatorSetupSuccess(
+          TwoFactorAuthState.backupCodesView(
             recoveryCodes: currentState.recoveryCodes,
-            message: 'Two-factor authentication enabled successfully',
           ),
         );
       },
+    );
+  }
+
+  /// Called when user confirms they've saved backup codes and wants to continue
+  void continueFromBackupCodes() {
+    // Notify parent to refresh user data now that setup is complete
+    onTwoFactorStatusChanged?.call(true, 'app');
+
+    // Navigate back to initial state with 2FA enabled
+    emit(
+      TwoFactorAuthState.initial(
+        is2FAEnabled: true,
+        currentMethod: 'app',
+        userEmail: null,
+      ),
     );
   }
 

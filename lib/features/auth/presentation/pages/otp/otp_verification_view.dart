@@ -43,17 +43,21 @@ class _OtpVerificationViewState extends State<_OtpVerificationView> {
     return Container(
       padding: EdgeInsets.all(32.r),
       alignment: Alignment.center,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          _buildIcon(context),
-          20.verticalSpace,
-          _buildHeader(context),
-          40.verticalSpace,
-          _buildOtpFields(),
-          40.verticalSpace,
-          _buildVerifyButton(context),
-        ],
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            _buildIcon(context),
+            20.verticalSpace,
+            _buildHeader(context),
+            40.verticalSpace,
+            _buildOtpFields(),
+            40.verticalSpace,
+            _buildVerifyButton(context),
+            20.verticalSpace,
+            _buildBackupCodesButton(context),
+          ],
+        ),
       ),
     );
   }
@@ -240,5 +244,26 @@ class _OtpVerificationViewState extends State<_OtpVerificationView> {
     } else {
       return false;
     }
+  }
+
+  Widget _buildBackupCodesButton(BuildContext context) {
+    if (widget._verificationType != OtpVerificationType.authenticator2FA) {
+      return const SizedBox.shrink();
+    }
+
+    return TextButton(
+      onPressed: () {
+        context.pushNamed(
+          AppRoutes.backupCode,
+          extra: {'user_id': widget._userId, 'email': widget._email},
+        );
+      },
+      child: Text(
+        AppStrings.useBackupCodeInstead,
+        style: AppStyles.f16w400.copyWith(
+          color: Theme.of(context).colorScheme.onSurface,
+        ),
+      ),
+    );
   }
 }

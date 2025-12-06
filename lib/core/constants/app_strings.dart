@@ -135,8 +135,17 @@ class AppStrings {
   static const didNotGetIt = "Didn't get it?";
   static const verifyAndContinue = "Verify & Continue";
   static const youMustEnter6Digits = "You must enter 6 digits";
+  static const useBackupCodeInstead = "Use backup code instead";
   static const backupCode = "Backup Code";
   static const enterYourBackupCode = "Enter your backup code";
+  static const useBackupCode = "Use Backup Code";
+  static const enterOneOfYourBackupCodes =
+      "Enter one of your backup codes to sign in. Each code can only be used once.";
+  static const backupCodeFormat = "Format: XXXX-XXXX (8 characters)";
+  static const backupCodePlaceholder = "XXXX-XXXX";
+  static const oneTimeUse = "One-Time Use";
+  static const onceUsedThisBackupCodeWillBeInvalidated =
+      "Once used, this backup code will be invalidated. Make sure you have other backup codes or can access your authenticator app.";
   static const otpEmailSentSuccessfully = "OTP email sent successfully";
   static const resendAvailableIn = "Resend available in";
   static const emailVerifiedSuccessfullyPleaseLogin =
@@ -249,4 +258,29 @@ class AppStrings {
   static const couldNotLaunchUrl = "Could not launch URL";
   static const genericErrorMessage =
       "An error occurred, please try again later";
+
+  // Backup Codes strings
+  static const twoFAEnabled = "2FA Enabled";
+  static const saveYourBackupCodes = "Save Your Backup Codes";
+  static const backupCodesDescription =
+      "Store these codes in a safe place. You can use them to access your account if you lose your authenticator device.";
+  static const eachCodeCanOnlyBeUsedOnce = "• Each code can only be used once";
+  static const theseCodesWontBeShownAgain =
+      "• These codes won't be shown again";
+  static const keepThemAsSecureAsPassword =
+      "• Keep them as secure as your password";
+  static const copyAll = "Copy All";
+  static const download = "Download";
+  static const howToUseBackupCodes = "How to Use Backup Codes";
+  static const backupCodesStep1 =
+      "When signing in, you'll be asked for your authenticator code";
+  static const backupCodesStep2 =
+      "If you can't access your authenticator, tap \"Use backup code\"";
+  static const backupCodesStep3 =
+      "Enter one of these codes to sign in (each code works once)";
+  static const backupCodesConfirmation =
+      "I have saved my backup codes in a secure location and understand they won't be shown again";
+  static const continueToSettings = "Continue to Settings";
+  static const backupCodesCopied = "Backup codes copied to clipboard";
+  static const backupCodesDownloaded = "Backup codes PDF saved";
 }

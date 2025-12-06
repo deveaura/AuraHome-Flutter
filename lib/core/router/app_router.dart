@@ -154,6 +154,41 @@ class AppRouter {
             },
           ),
           GoRoute(
+            path: AppRoutes.backupCode,
+            name: AppRoutes.backupCode,
+            pageBuilder: (context, state) {
+              final extra = state.extra as Map<String, dynamic>?;
+              if (extra == null ||
+                  !extra.containsKey('user_id') ||
+                  !extra.containsKey('email')) {
+                return TransitionFactory.slideTransitionPage(
+                  state: state,
+                  child: const SizedBox.shrink(),
+                );
+              }
+              return TransitionFactory.slideTransitionPage(
+                state: state,
+                child: BackupCodePage(
+                  userId: extra['user_id'] as int,
+                  email: extra['email'] as String,
+                  password: extra['password'] as String?,
+                ),
+              );
+            },
+            redirect: (context, state) {
+              final extra = state.extra as Map<String, dynamic>?;
+              final hasRequiredData =
+                  extra != null &&
+                  extra.containsKey('user_id') &&
+                  extra.containsKey('email');
+
+              if (!hasRequiredData) {
+                return '/${AppRoutes.login}';
+              }
+              return null;
+            },
+          ),
+          GoRoute(
             path: AppRoutes.changePassword,
             name: AppRoutes.changePassword,
             pageBuilder: (context, state) {
