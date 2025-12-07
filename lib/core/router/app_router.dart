@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../features/auth/auth.dart';
 import '../../features/home/home.dart';
+import '../../features/notifications/presentation/pages/notifications_page.dart';
 import '../../features/settings/settings.dart';
 import '../../features/splash/splash.dart';
 import '../../shared/presentation/cubit/session/session_cubit.dart';
@@ -23,36 +24,109 @@ class AppRouter {
   static final goRouter = GoRouter(
     navigatorKey: rootNavKey,
     initialLocation: '/${AppRoutes.splashScreen}',
-    routes: <RouteBase>[
-      GoRoute(
-        path: '/${AppRoutes.splashScreen}',
-        name: AppRoutes.splashScreen,
-        builder: (context, state) => BlocProvider(
-          create: (context) => SplashCubit(),
-          child: const SplashPage(),
-        ),
-      ),
-      GoRoute(
-        path: '/${AppRoutes.login}',
-        name: AppRoutes.login,
-        pageBuilder: TransitionFactory.fadingPageBuilder(child: LoginPage()),
-        routes: [
+    routes: [
+      ShellRoute(
+        builder: (context, state, child) =>
+            BlocProvider.value(value: getIt<SessionCubit>(), child: child),
+        routes: <RouteBase>[
           GoRoute(
-            path: AppRoutes.forgotPassword,
-            name: AppRoutes.forgotPassword,
-            pageBuilder: TransitionFactory.slidingPageBuilder(
-              child: ForgotPasswordPage(),
+            path: '/${AppRoutes.splashScreen}',
+            name: AppRoutes.splashScreen,
+            builder: (context, state) => const SplashPage(),
+          ),
+          GoRoute(
+            path: '/${AppRoutes.login}',
+            name: AppRoutes.login,
+            pageBuilder: TransitionFactory.fadingPageBuilder(
+              child: LoginPage(),
             ),
             routes: [
               GoRoute(
-                path: AppRoutes.passwordResetOtp,
-                name: AppRoutes.passwordResetOtp,
+                path: AppRoutes.forgotPassword,
+                name: AppRoutes.forgotPassword,
+                pageBuilder: TransitionFactory.slidingPageBuilder(
+                  child: ForgotPasswordPage(),
+                ),
+                routes: [
+                  GoRoute(
+                    path: AppRoutes.passwordResetOtp,
+                    name: AppRoutes.passwordResetOtp,
+                    pageBuilder: (context, state) {
+                      final extra = state.extra as Map<String, dynamic>?;
+                      if (extra == null ||
+                          !extra.containsKey('user_id') ||
+                          !extra.containsKey('email') ||
+                          !extra.containsKey('cubit')) {
+                        return TransitionFactory.slideTransitionPage(
+                          state: state,
+                          child: const SizedBox.shrink(),
+                        );
+                      }
+                      return TransitionFactory.slideTransitionPage(
+                        state: state,
+                        child: PasswordResetOtpPage(
+                          userId: extra['user_id'] as int,
+                          email: extra['email'] as String,
+                          cubit: extra['cubit'] as ForgotPasswordCubit,
+                        ),
+                      );
+                    },
+                    redirect: (context, state) {
+                      final extra = state.extra as Map<String, dynamic>?;
+                      final hasRequiredData =
+                          extra != null &&
+                          extra.containsKey('cubit') &&
+                          extra.containsKey('user_id') &&
+                          extra.containsKey('email');
+
+                      if (!hasRequiredData) {
+                        return '/${AppRoutes.login}/${AppRoutes.forgotPassword}';
+                      }
+                      return null;
+                    },
+                  ),
+                  GoRoute(
+                    path: AppRoutes.resetPassword,
+                    name: AppRoutes.resetPassword,
+                    pageBuilder: (context, state) {
+                      final extra = state.extra as Map<String, dynamic>?;
+                      if (extra == null || !extra.containsKey('cubit')) {
+                        return TransitionFactory.slideTransitionPage(
+                          state: state,
+                          child: const SizedBox.shrink(),
+                        );
+                      }
+                      return TransitionFactory.slideTransitionPage(
+                        state: state,
+                        child: ResetPasswordPage(
+                          cubit: extra['cubit'] as ForgotPasswordCubit,
+                        ),
+                      );
+                    },
+                    redirect: (context, state) {
+                      final extra = state.extra as Map<String, dynamic>?;
+                      final hasRequiredData =
+                          extra != null && extra.containsKey('cubit');
+
+                      if (!hasRequiredData) {
+                        return '/${AppRoutes.login}/${AppRoutes.forgotPassword}';
+                      }
+                      return null;
+                    },
+                  ),
+                ],
+              ),
+              GoRoute(
+                path: AppRoutes.otpVerification,
+                name: AppRoutes.otpVerification,
                 pageBuilder: (context, state) {
                   final extra = state.extra as Map<String, dynamic>?;
+                  // Defensive check - redirect should handle this, but hot reload can bypass
                   if (extra == null ||
                       !extra.containsKey('user_id') ||
                       !extra.containsKey('email') ||
-                      !extra.containsKey('cubit')) {
+                      !extra.containsKey('type')) {
+                    // Return empty page, redirect will handle navigation
                     return TransitionFactory.slideTransitionPage(
                       state: state,
                       child: const SizedBox.shrink(),
@@ -60,10 +134,48 @@ class AppRouter {
                   }
                   return TransitionFactory.slideTransitionPage(
                     state: state,
-                    child: PasswordResetOtpPage(
+                    child: OtpVerificationPage(
                       userId: extra['user_id'] as int,
                       email: extra['email'] as String,
-                      cubit: extra['cubit'] as ForgotPasswordCubit,
+                      verificationType: extra['type'] as OtpVerificationType,
+                      password: extra['password'] as String?,
+                    ),
+                  );
+                },
+                redirect: (context, state) {
+                  // Prevent direct access to OTP page without going through login
+                  final extra = state.extra as Map<String, dynamic>?;
+                  final fromLogin =
+                      extra != null &&
+                      extra.containsKey('type') &&
+                      extra.containsKey('user_id') &&
+                      extra.containsKey('email');
+
+                  if (!fromLogin) {
+                    return '/${AppRoutes.login}';
+                  }
+                  return null;
+                },
+              ),
+              GoRoute(
+                path: AppRoutes.backupCode,
+                name: AppRoutes.backupCode,
+                pageBuilder: (context, state) {
+                  final extra = state.extra as Map<String, dynamic>?;
+                  if (extra == null ||
+                      !extra.containsKey('user_id') ||
+                      !extra.containsKey('email')) {
+                    return TransitionFactory.slideTransitionPage(
+                      state: state,
+                      child: const SizedBox.shrink(),
+                    );
+                  }
+                  return TransitionFactory.slideTransitionPage(
+                    state: state,
+                    child: BackupCodePage(
+                      userId: extra['user_id'] as int,
+                      email: extra['email'] as String,
+                      password: extra['password'] as String?,
                     ),
                   );
                 },
@@ -71,22 +183,21 @@ class AppRouter {
                   final extra = state.extra as Map<String, dynamic>?;
                   final hasRequiredData =
                       extra != null &&
-                      extra.containsKey('cubit') &&
                       extra.containsKey('user_id') &&
                       extra.containsKey('email');
 
                   if (!hasRequiredData) {
-                    return '/${AppRoutes.login}/${AppRoutes.forgotPassword}';
+                    return '/${AppRoutes.login}';
                   }
                   return null;
                 },
               ),
               GoRoute(
-                path: AppRoutes.resetPassword,
-                name: AppRoutes.resetPassword,
+                path: AppRoutes.changePassword,
+                name: AppRoutes.changePassword,
                 pageBuilder: (context, state) {
                   final extra = state.extra as Map<String, dynamic>?;
-                  if (extra == null || !extra.containsKey('cubit')) {
+                  if (extra == null || !extra.containsKey('old_password')) {
                     return TransitionFactory.slideTransitionPage(
                       state: state,
                       child: const SizedBox.shrink(),
@@ -94,178 +205,67 @@ class AppRouter {
                   }
                   return TransitionFactory.slideTransitionPage(
                     state: state,
-                    child: ResetPasswordPage(
-                      cubit: extra['cubit'] as ForgotPasswordCubit,
+                    child: ChangePasswordPage(
+                      oldPassword: extra['old_password'] as String,
                     ),
                   );
                 },
                 redirect: (context, state) {
                   final extra = state.extra as Map<String, dynamic>?;
                   final hasRequiredData =
-                      extra != null && extra.containsKey('cubit');
+                      extra != null && extra.containsKey('old_password');
 
                   if (!hasRequiredData) {
-                    return '/${AppRoutes.login}/${AppRoutes.forgotPassword}';
+                    return '/${AppRoutes.login}';
                   }
                   return null;
                 },
               ),
             ],
           ),
-          GoRoute(
-            path: AppRoutes.otpVerification,
-            name: AppRoutes.otpVerification,
-            pageBuilder: (context, state) {
-              final extra = state.extra as Map<String, dynamic>?;
-              // Defensive check - redirect should handle this, but hot reload can bypass
-              if (extra == null ||
-                  !extra.containsKey('user_id') ||
-                  !extra.containsKey('email') ||
-                  !extra.containsKey('type')) {
-                // Return empty page, redirect will handle navigation
-                return TransitionFactory.slideTransitionPage(
-                  state: state,
-                  child: const SizedBox.shrink(),
-                );
-              }
-              return TransitionFactory.slideTransitionPage(
-                state: state,
-                child: OtpVerificationPage(
-                  userId: extra['user_id'] as int,
-                  email: extra['email'] as String,
-                  verificationType: extra['type'] as OtpVerificationType,
-                  password: extra['password'] as String?,
-                ),
-              );
-            },
-            redirect: (context, state) {
-              // Prevent direct access to OTP page without going through login
-              final extra = state.extra as Map<String, dynamic>?;
-              final fromLogin =
-                  extra != null &&
-                  extra.containsKey('type') &&
-                  extra.containsKey('user_id') &&
-                  extra.containsKey('email');
-
-              if (!fromLogin) {
-                return '/${AppRoutes.login}';
-              }
-              return null;
-            },
-          ),
-          GoRoute(
-            path: AppRoutes.backupCode,
-            name: AppRoutes.backupCode,
-            pageBuilder: (context, state) {
-              final extra = state.extra as Map<String, dynamic>?;
-              if (extra == null ||
-                  !extra.containsKey('user_id') ||
-                  !extra.containsKey('email')) {
-                return TransitionFactory.slideTransitionPage(
-                  state: state,
-                  child: const SizedBox.shrink(),
-                );
-              }
-              return TransitionFactory.slideTransitionPage(
-                state: state,
-                child: BackupCodePage(
-                  userId: extra['user_id'] as int,
-                  email: extra['email'] as String,
-                  password: extra['password'] as String?,
-                ),
-              );
-            },
-            redirect: (context, state) {
-              final extra = state.extra as Map<String, dynamic>?;
-              final hasRequiredData =
-                  extra != null &&
-                  extra.containsKey('user_id') &&
-                  extra.containsKey('email');
-
-              if (!hasRequiredData) {
-                return '/${AppRoutes.login}';
-              }
-              return null;
-            },
-          ),
-          GoRoute(
-            path: AppRoutes.changePassword,
-            name: AppRoutes.changePassword,
-            pageBuilder: (context, state) {
-              final extra = state.extra as Map<String, dynamic>?;
-              if (extra == null || !extra.containsKey('old_password')) {
-                return TransitionFactory.slideTransitionPage(
-                  state: state,
-                  child: const SizedBox.shrink(),
-                );
-              }
-              return TransitionFactory.slideTransitionPage(
-                state: state,
-                child: ChangePasswordPage(
-                  oldPassword: extra['old_password'] as String,
-                ),
-              );
-            },
-            redirect: (context, state) {
-              final extra = state.extra as Map<String, dynamic>?;
-              final hasRequiredData =
-                  extra != null && extra.containsKey('old_password');
-
-              if (!hasRequiredData) {
-                return '/${AppRoutes.login}';
-              }
-              return null;
-            },
-          ),
-        ],
-      ),
-      ShellRoute(
-        builder: (context, state, child) => QuitOnDoubleBack(
-          child: MultiBlocProvider(
-            providers: [
-              BlocProvider(
-                create: (context) => SessionCubit(
-                  getTokens: getIt(),
-                  getUser: getIt(),
-                  logoutUser: getIt(),
-                )..init(),
-              ),
-            ],
-            child: child,
-          ),
-        ),
-        routes: [
-          GoRoute(
-            path: '/',
-            name: AppRoutes.home,
-            pageBuilder: TransitionFactory.slidingPageBuilder(
-              child: HomePage(),
-            ),
+          ShellRoute(
+            builder: (context, state, child) => QuitOnDoubleBack(child: child),
             routes: [
               GoRoute(
-                path: AppRoutes.settings,
-                name: AppRoutes.settings,
+                path: '/',
+                name: AppRoutes.home,
                 pageBuilder: TransitionFactory.slidingPageBuilder(
-                  child: SettingsPage(),
+                  child: HomePage(),
                 ),
                 routes: [
                   GoRoute(
-                    path: AppRoutes.firebaseTopics,
-                    name: AppRoutes.firebaseTopics,
-                    pageBuilder: (context, state) =>
-                        TransitionFactory.slideTransitionPage(
-                          state: state,
-                          child: const FirebaseTopicsPage(),
-                        ),
+                    path: AppRoutes.notifications,
+                    name: AppRoutes.notifications,
+                    pageBuilder: TransitionFactory.slidingPageBuilder(
+                      child: NotificationsPage(),
+                    ),
                   ),
                   GoRoute(
-                    path: AppRoutes.twoFactorAuth,
-                    name: AppRoutes.twoFactorAuth,
-                    pageBuilder: (context, state) =>
-                        TransitionFactory.slideTransitionPage(
-                          state: state,
-                          child: const TwoFactorAuthPage(),
-                        ),
+                    path: AppRoutes.settings,
+                    name: AppRoutes.settings,
+                    pageBuilder: TransitionFactory.slidingPageBuilder(
+                      child: SettingsPage(),
+                    ),
+                    routes: [
+                      GoRoute(
+                        path: AppRoutes.firebaseTopics,
+                        name: AppRoutes.firebaseTopics,
+                        pageBuilder: (context, state) =>
+                            TransitionFactory.slideTransitionPage(
+                              state: state,
+                              child: const FirebaseTopicsPage(),
+                            ),
+                      ),
+                      GoRoute(
+                        path: AppRoutes.twoFactorAuth,
+                        name: AppRoutes.twoFactorAuth,
+                        pageBuilder: (context, state) =>
+                            TransitionFactory.slideTransitionPage(
+                              state: state,
+                              child: const TwoFactorAuthPage(),
+                            ),
+                      ),
+                    ],
                   ),
                 ],
               ),

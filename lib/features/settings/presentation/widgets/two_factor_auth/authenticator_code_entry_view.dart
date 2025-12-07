@@ -200,7 +200,7 @@ class _AuthenticatorCodeEntryViewState
     return BlocBuilder<TwoFactorAuthCubit, TwoFactorAuthState>(
       builder: (context, state) {
         final isLoading = state.maybeWhen(
-          verifyingAuthenticatorCode: (_, __) => true,
+          verifyingAuthenticatorCode: (_, _) => true,
           orElse: () => false,
         );
 

@@ -1,0 +1,153 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../core/constants/app_strings.dart';
+import '../../../../core/database/app_database.dart';
+import '../../../../core/dependencies/injection_container.dart';
+import '../../../../core/theme/app_styles.dart';
+import '../../../../core/utilities/notification_icon_mapper.dart';
+import '../../../../core/utilities/timeago_formatter.dart';
+import '../cubit/notifications_cubit.dart';
+
+part '../widgets/filter_chip.dart';
+part '../widgets/notification_item.dart';
+
+class NotificationsPage extends StatelessWidget {
+  const NotificationsPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) => NotificationsCubit(getIt<AppDatabase>()),
+      child: const _NotificationsPageContent(),
+    );
+  }
+}
+
+class _NotificationsPageContent extends StatelessWidget {
+  const _NotificationsPageContent();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Theme.of(context).colorScheme.surface,
+      appBar: AppBar(
+        backgroundColor: Theme.of(context).colorScheme.surface,
+        title: Text(
+          AppStrings.notifications,
+          style: AppStyles.f20w600.copyWith(
+            color: Theme.of(context).colorScheme.onSurface,
+          ),
+        ),
+        shape: Border(
+          bottom: BorderSide(
+            color: Theme.of(
+              context,
+            ).colorScheme.onSurface.withValues(alpha: 0.1),
+            width: 0.8.r,
+          ),
+        ),
+      ),
+      body: Column(
+        children: [
+          _buildFilterChips(context),
+          Expanded(
+            child: BlocBuilder<NotificationsCubit, NotificationsState>(
+              builder: (context, state) {
+                return state.when(
+                  loading: () =>
+                      const Center(child: CircularProgressIndicator()),
+                  success: (notifications, activeFilter) {
+                    if (notifications.isEmpty) {
+                      return Center(
+                        child: Text(
+                          'No notifications',
+                          style: AppStyles.f16w400.copyWith(
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.onSurface.withValues(alpha: 0.5),
+                          ),
+                        ),
+                      );
+                    }
+                    return ListView.builder(
+                      itemCount: notifications.length,
+                      itemBuilder: (context, index) {
+                        return _NotificationItem(
+                          notification: notifications[index],
+                        );
+                      },
+                    );
+                  },
+                  error: (message) => Center(
+                    child: Text(
+                      message,
+                      style: AppStyles.f16w400.copyWith(
+                        color: Theme.of(context).colorScheme.error,
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildFilterChips(BuildContext context) {
+    return BlocBuilder<NotificationsCubit, NotificationsState>(
+      builder: (context, state) {
+        final activeFilter = state.maybeWhen(
+          success: (_, filter) => filter,
+          orElse: () => NotificationFilter.all,
+        );
+
+        return Container(
+          width: double.infinity,
+          padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 20.w),
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                _FilterChip(
+                  label: AppStrings.all,
+                  isActive: activeFilter == NotificationFilter.all,
+                  onTap: () => context.read<NotificationsCubit>().setFilter(
+                    NotificationFilter.all,
+                  ),
+                ),
+                SizedBox(width: 8.w),
+                _FilterChip(
+                  label: AppStrings.security,
+                  isActive: activeFilter == NotificationFilter.security,
+                  onTap: () => context.read<NotificationsCubit>().setFilter(
+                    NotificationFilter.security,
+                  ),
+                ),
+                SizedBox(width: 8.w),
+                _FilterChip(
+                  label: AppStrings.sensors,
+                  isActive: activeFilter == NotificationFilter.sensors,
+                  onTap: () => context.read<NotificationsCubit>().setFilter(
+                    NotificationFilter.sensors,
+                  ),
+                ),
+                SizedBox(width: 8.w),
+                _FilterChip(
+                  label: AppStrings.system,
+                  isActive: activeFilter == NotificationFilter.system,
+                  onTap: () => context.read<NotificationsCubit>().setFilter(
+                    NotificationFilter.system,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}

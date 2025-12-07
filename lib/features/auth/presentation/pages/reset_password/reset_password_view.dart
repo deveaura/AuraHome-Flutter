@@ -1,7 +1,7 @@
 part of 'reset_password_page.dart';
 
 class _ResetPasswordView extends StatefulWidget {
-  _ResetPasswordView();
+  const _ResetPasswordView();
 
   @override
   State<_ResetPasswordView> createState() => _ResetPasswordViewState();
@@ -33,6 +33,7 @@ class _ResetPasswordViewState extends State<_ResetPasswordView> {
     super.dispose();
   }
 
+  @override
   Widget build(BuildContext context) {
     return Column(
       children: [

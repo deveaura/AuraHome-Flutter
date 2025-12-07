@@ -11,4 +11,5 @@ class AppRoutes {
   static const passwordResetOtp = 'password_reset_otp';
   static const resetPassword = 'reset_password';
   static const changePassword = 'change_password';
+  static const notifications = 'notifications';
 }

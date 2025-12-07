@@ -75,8 +75,9 @@ class _HomeAppBar extends StatelessWidget {
 
   Widget _buildNotificationButton(BuildContext context) {
     return IconButton(
-      onPressed: () {},
-
+      onPressed: () {
+        context.goNamed(AppRoutes.notifications);
+      },
       style: IconButton.styleFrom(
         minimumSize: Size.zero,
         padding: EdgeInsets.all(8.r),

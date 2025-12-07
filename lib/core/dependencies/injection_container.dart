@@ -4,12 +4,12 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:sentry_dio/sentry_dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../shared/presentation/cubit/session/session_cubit.dart';
 import '../constants/app_preferences.dart';
 import '../database/app_database.dart';
 import '../network/auth_interceptor.dart';
 import '../services/api_service.dart';
 import '../services/notifications_service.dart';
-import '../utilities/user_agent_provider.dart';
 import '../../features/auth/auth.dart';
 import '../../shared/presentation/cubit/theme/theme_cubit.dart';
 
@@ -20,7 +20,7 @@ part 'core_dependencies.dart';
 final getIt = GetIt.instance;
 
 /// Helper registration functions to centralize idempotent guards.
-void _registerSingletonIfAbsent<T extends Object>(T instance) {
+void registerSingletonIfAbsent<T extends Object>(T instance) {
   if (!getIt.isRegistered<T>()) {
     getIt.registerSingleton<T>(instance);
   }

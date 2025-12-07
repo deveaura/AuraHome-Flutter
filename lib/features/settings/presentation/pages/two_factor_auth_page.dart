@@ -154,12 +154,12 @@ class TwoFactorAuthPage extends StatelessWidget {
     return state.maybeWhen(
       emailSetup: (_) => AppStrings.emailVerification,
       enablingEmail2FA: (_) => AppStrings.emailVerification,
-      emailSetupSuccess: (_, __) => AppStrings.twoFactorAuth,
-      authenticatorSetup: (_, __, ___) => AppStrings.authenticatorApp,
+      emailSetupSuccess: (_, _) => AppStrings.twoFactorAuth,
+      authenticatorSetup: (_, _, _) => AppStrings.authenticatorApp,
       confirmingAuthenticator: (_) => AppStrings.authenticatorApp,
-      authenticatorCodeEntry: (_, __) => AppStrings.authenticatorApp,
-      verifyingAuthenticatorCode: (_, __) => AppStrings.authenticatorApp,
-      authenticatorSetupSuccess: (_, __) => AppStrings.twoFactorAuth,
+      authenticatorCodeEntry: (_, _) => AppStrings.authenticatorApp,
+      verifyingAuthenticatorCode: (_, _) => AppStrings.authenticatorApp,
+      authenticatorSetupSuccess: (_, _) => AppStrings.twoFactorAuth,
       backupCodesView: (_) => AppStrings.twoFactorAuth,
       orElse: () => AppStrings.twoFactorAuth,
     );

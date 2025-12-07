@@ -283,4 +283,18 @@ class AppStrings {
   static const continueToSettings = "Continue to Settings";
   static const backupCodesCopied = "Backup codes copied to clipboard";
   static const backupCodesDownloaded = "Backup codes PDF saved";
+
+  // Notifications strings
+  static const notifications = "Notifications";
+  static const all = "All";
+  static const security = "Security";
+  static const sensors = "Sensors";
+  static const system = "System";
+  static const hoursAgo = "hours ago";
+  static const hourAgo = "hour ago";
+  static const daysAgo = "days ago";
+  static const dayAgo = "day ago";
+  static const minutesAgo = "minutes ago";
+  static const minuteAgo = "minute ago";
+  static const justNow = "Just now";
 }

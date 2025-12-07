@@ -1,4 +1,5 @@
 export 'daos/firebase_topics_dao.dart';
+export 'daos/notifications_dao.dart';
 
 import 'dart:io';
 import 'package:drift/drift.dart';
@@ -9,10 +10,16 @@ import 'package:sentry_drift/sentry_drift.dart';
 
 import 'tables/firebase_topics_table.dart';
 import 'daos/firebase_topics_dao.dart';
+import 'tables/notifications_table.dart';
+import 'daos/notifications_dao.dart';
+import 'migrations/migration_v1_to_v2.dart';
 
 part 'app_database.g.dart';
 
-@DriftDatabase(tables: [FirebaseTopics], daos: [FirebaseTopicsDao])
+@DriftDatabase(
+  tables: [FirebaseTopics, NotificationsTable],
+  daos: [FirebaseTopicsDao, NotificationsDao],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase._(super.executor);
 
@@ -29,17 +36,16 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration {
     return MigrationStrategy(
       onUpgrade: (migrator, from, to) async {
         // Future migrations will be added here:
-        // Example:
-        // if (from == 1) {
-        //   await MigrationV1ToV2.migrate(migrator, this);
-        // }
+        if (from == 1) {
+          await MigrationV1ToV2.migrate(migrator, this);
+        }
         // if (from <= 2) {
         //   await MigrationV2ToV3.migrate(migrator, this);
         // }

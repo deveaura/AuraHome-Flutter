@@ -14,6 +14,8 @@ import '../dependencies/injection_container.dart' as di;
 import '../constants/app_preferences.dart';
 import '../utilities/logger.dart';
 import '../../features/auth/auth.dart';
+import '../../shared/data/models/notification_model.dart';
+import '../database/app_database.dart';
 
 /// IMPORTANT: How to send notifications from backend
 ///
@@ -68,6 +70,22 @@ void setNotificationRouteHandler(NotificationRouteHandler handler) {
   _tryProcessPendingNavigation();
 }
 
+/// Saves a notification to the local database.
+/// Returns true if successful, false if the notification format is invalid.
+Future<bool> saveNotificationToDatabase(RemoteMessage message) async {
+  try {
+    final notificationModel = NotificationModel.fromFirebase(message);
+    await notificationModel.insertToDatabase();
+    return true;
+  } on ArgumentError catch (e) {
+    logger.fine('Invalid notification format, skipping storage: $e');
+    return false;
+  } catch (e, st) {
+    logger.warning('Failed to save notification to database', e, st);
+    return false;
+  }
+}
+
 /// Syncs the FCM token to the backend if the user is logged in.
 /// This is called on token refresh to keep the server in sync.
 Future<void> _syncFcmTokenToBackend(String fcmToken) async {
@@ -104,6 +122,14 @@ Future<void> _syncFcmTokenToBackend(String fcmToken) async {
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
+  initLogger();
+
+  if (!di.getIt.isRegistered<AppDatabase>()) {
+    di.getIt.registerSingleton(await AppDatabase.create());
+  }
+
+  // Save notification to database if possible
+  await saveNotificationToDatabase(message);
 
   // IMPORTANT: If the message has a 'notification' field, Firebase will automatically
   // show it in the background. We should NOT show it again with flutter_local_notifications
@@ -461,6 +487,9 @@ class NotificationsService with WidgetsBindingObserver {
 
   Future<void> _setupMessageHandlers() async {
     FirebaseMessaging.onMessage.listen((message) {
+      // Save notification to database
+      saveNotificationToDatabase(message);
+
       // Only show notification if app is truly in foreground
       // Ignore messages received when returning from background (already handled by background handler)
       if (_isAppInForeground) {
@@ -489,6 +518,10 @@ class NotificationsService with WidgetsBindingObserver {
 
   void _handleMessageOpenedApp(RemoteMessage message) {
     logger.info('Handling background/opened message: ${message.data}');
+
+    // Save notification to database
+    saveNotificationToDatabase(message);
+
     if (message.data.isNotEmpty) {
       _pendingTapPayload = jsonEncode(message.data);
       _tryProcessPendingNavigation();
