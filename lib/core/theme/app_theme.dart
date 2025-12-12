@@ -13,10 +13,34 @@ class AppTheme {
   //     "assets/fonts/NotoSans-VariableFont_wdth,wght.ttf";
 
   static ThemeData _theme(Locale? locale) {
+    final isArabic = locale == AppLocals.arabicLocal;
+
+    // Get base text theme
+    final baseTextTheme = isArabic
+        ? GoogleFonts.notoSansArabicTextTheme()
+        : GoogleFonts.notoSansTextTheme();
+
+    // Apply fallback fonts to each text style
+    final textThemeWithFallback = baseTextTheme.apply(
+      fontFamilyFallback: [
+        if (isArabic)
+          GoogleFonts.notoSans().fontFamily!
+        else
+          GoogleFonts.notoSansArabic().fontFamily!,
+      ],
+    );
+
     return ThemeData(
-      textTheme: (locale == AppLocals.arabicLocal)
-          ? GoogleFonts.notoSansArabicTextTheme()
-          : GoogleFonts.notoSansTextTheme(),
+      textTheme: textThemeWithFallback,
+      fontFamily: isArabic
+          ? GoogleFonts.notoSansArabic().fontFamily
+          : GoogleFonts.notoSans().fontFamily,
+      fontFamilyFallback: [
+        if (isArabic)
+          GoogleFonts.notoSans().fontFamily!
+        else
+          GoogleFonts.notoSansArabic().fontFamily!,
+      ],
       useMaterial3: true,
     );
   }

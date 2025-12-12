@@ -40,6 +40,11 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     _applyFilter();
   }
 
+  /// Mark a notification as read
+  Future<void> markAsRead(int id) async {
+    await _repository.markAsRead(id).run();
+  }
+
   void _applyFilter() {
     if (isClosed) return;
 

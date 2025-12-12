@@ -10,91 +10,107 @@ class _NotificationItem extends StatelessWidget {
     final iconConfig = getNotificationIcon(notification.data.deviceType);
     final timeAgo = formatTimeAgo(notification.timestamp);
 
-    return Container(
-      decoration: BoxDecoration(
-        border: Border(
-          bottom: BorderSide(
-            color: Theme.of(
-              context,
-            ).colorScheme.onSurface.withValues(alpha: 0.1),
-            width: 0.8.r,
+    return InkWell(
+      onTap: () {
+        // Mark as read if unread
+        if (!notification.read) {
+          context.read<NotificationsCubit>().markAsRead(notification.id);
+        }
+
+        // Show bottom sheet with details
+        showModalBottomSheet(
+          context: context,
+          isScrollControlled: true,
+          backgroundColor: Colors.transparent,
+          builder: (context) =>
+              NotificationDetailSheet(notification: notification),
+        );
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          border: Border(
+            bottom: BorderSide(
+              color: Theme.of(
+                context,
+              ).colorScheme.onSurface.withValues(alpha: 0.1),
+              width: 0.8.r,
+            ),
           ),
         ),
-      ),
-      child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Icon container
-            Container(
-              width: 48.r,
-              height: 48.r,
-              decoration: BoxDecoration(
-                color: iconConfig.backgroundColor.withValues(alpha: 0.5),
-                borderRadius: BorderRadius.circular(10.r),
-              ),
-              child: Center(
-                child: Icon(
-                  iconConfig.icon,
-                  size: 24.r,
-                  color: Theme.of(context).colorScheme.onSurface,
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Icon container
+              Container(
+                width: 48.r,
+                height: 48.r,
+                decoration: BoxDecoration(
+                  color: iconConfig.backgroundColor.withValues(alpha: 0.5),
+                  borderRadius: BorderRadius.circular(10.r),
+                ),
+                child: Center(
+                  child: Icon(
+                    iconConfig.icon,
+                    size: 24.r,
+                    color: Theme.of(context).colorScheme.onSurface,
+                  ),
                 ),
               ),
-            ),
-            SizedBox(width: 12.w),
-            // Content
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          notification.title,
-                          style: AppStyles.f16w600.copyWith(
-                            color: notification.read
-                                ? Theme.of(
-                                    context,
-                                  ).colorScheme.onSurface.withValues(alpha: 0.5)
-                                : Theme.of(context).colorScheme.onSurface,
+              SizedBox(width: 12.w),
+              // Content
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            notification.title,
+                            style: AppStyles.f16w600.copyWith(
+                              color: notification.read
+                                  ? Theme.of(context).colorScheme.onSurface
+                                        .withValues(alpha: 0.5)
+                                  : Theme.of(context).colorScheme.onSurface,
+                            ),
                           ),
                         ),
+                        if (!notification.read)
+                          Container(
+                            width: 8.r,
+                            height: 8.r,
+                            decoration: const BoxDecoration(
+                              color: Color(0xFF00C300),
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                      ],
+                    ),
+                    SizedBox(height: 4.h),
+                    Text(
+                      notification.body,
+                      style: AppStyles.f14w400.copyWith(
+                        color: Theme.of(
+                          context,
+                        ).colorScheme.onSurface.withValues(alpha: 0.5),
                       ),
-                      if (!notification.read)
-                        Container(
-                          width: 8.r,
-                          height: 8.r,
-                          decoration: const BoxDecoration(
-                            color: Color(0xFF00C300),
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                    ],
-                  ),
-                  SizedBox(height: 4.h),
-                  Text(
-                    notification.body,
-                    style: AppStyles.f14w400.copyWith(
-                      color: Theme.of(
-                        context,
-                      ).colorScheme.onSurface.withValues(alpha: 0.5),
                     ),
-                  ),
-                  SizedBox(height: 4.h),
-                  Text(
-                    timeAgo,
-                    style: AppStyles.f12w400.copyWith(
-                      color: Theme.of(
-                        context,
-                      ).colorScheme.onSurface.withValues(alpha: 0.5),
+                    SizedBox(height: 4.h),
+                    Text(
+                      timeAgo,
+                      style: AppStyles.f12w400.copyWith(
+                        color: Theme.of(
+                          context,
+                        ).colorScheme.onSurface.withValues(alpha: 0.5),
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
