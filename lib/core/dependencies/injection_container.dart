@@ -11,10 +11,18 @@ import '../network/auth_interceptor.dart';
 import '../services/api_service.dart';
 import '../services/notifications_service.dart';
 import '../../features/auth/auth.dart';
+import '../../features/notifications/data/datasources/notifications_local_datasource.dart';
+import '../../features/notifications/data/repositories/notifications_repository_impl.dart';
+import '../../features/notifications/domain/repositories/notifications_repository.dart';
+import '../../features/notifications/domain/usecases/delete_notification.dart';
+import '../../features/notifications/domain/usecases/get_all_notifications.dart';
+import '../../features/notifications/domain/usecases/insert_notification.dart';
+import '../../features/notifications/domain/usecases/mark_notification_as_read.dart';
 import '../../shared/presentation/cubit/theme/theme_cubit.dart';
 
 part 'auth_dependencies.dart';
 part 'core_dependencies.dart';
+part 'notifications_dependencies.dart';
 
 /// global getIt
 final getIt = GetIt.instance;
@@ -62,4 +70,7 @@ Future<void> resetInjectionContainer() async {
 Future<void> init() async {
   // Core Dependencies
   await initCoreDependencies();
+
+  // Notifications Dependencies
+  await initNotificationsDependencies();
 }

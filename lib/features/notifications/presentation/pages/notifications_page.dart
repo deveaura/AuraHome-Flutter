@@ -3,11 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/constants/app_strings.dart';
-import '../../../../core/database/app_database.dart';
 import '../../../../core/dependencies/injection_container.dart';
 import '../../../../core/theme/app_styles.dart';
 import '../../../../core/utilities/notification_icon_mapper.dart';
 import '../../../../core/utilities/timeago_formatter.dart';
+import '../../domain/entities/app_notification.dart';
+import '../../domain/repositories/notifications_repository.dart';
 import '../cubit/notifications_cubit.dart';
 
 part '../widgets/filter_chip.dart';
@@ -19,7 +20,7 @@ class NotificationsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => NotificationsCubit(getIt<AppDatabase>()),
+      create: (context) => NotificationsCubit(getIt<NotificationsRepository>()),
       child: const _NotificationsPageContent(),
     );
   }

@@ -3,11 +3,11 @@ part of '../pages/notifications_page.dart';
 class _NotificationItem extends StatelessWidget {
   const _NotificationItem({required this.notification});
 
-  final NotificationRow notification;
+  final AppNotification notification;
 
   @override
   Widget build(BuildContext context) {
-    final iconConfig = getNotificationIcon(notification.deviceType);
+    final iconConfig = getNotificationIcon(notification.data.deviceType);
     final timeAgo = formatTimeAgo(notification.timestamp);
 
     return Container(

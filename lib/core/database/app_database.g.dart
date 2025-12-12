@@ -454,9 +454,9 @@ class $NotificationsTableTable extends NotificationsTable
   late final GeneratedColumn<String> threshold = GeneratedColumn<String>(
     'threshold',
     aliasedName,
-    false,
+    true,
     type: DriftSqlType.string,
-    requiredDuringInsert: true,
+    requiredDuringInsert: false,
   );
   static const VerificationMeta _timestampMeta = const VerificationMeta(
     'timestamp',
@@ -566,8 +566,6 @@ class $NotificationsTableTable extends NotificationsTable
         _thresholdMeta,
         threshold.isAcceptableOrUnknown(data['threshold']!, _thresholdMeta),
       );
-    } else if (isInserting) {
-      context.missing(_thresholdMeta);
     }
     if (data.containsKey('timestamp')) {
       context.handle(
@@ -623,7 +621,7 @@ class $NotificationsTableTable extends NotificationsTable
       threshold: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}threshold'],
-      )!,
+      ),
       timestamp: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}timestamp'],
@@ -649,7 +647,7 @@ class NotificationRow extends DataClass implements Insertable<NotificationRow> {
   final String deviceType;
   final String alertType;
   final String value;
-  final String threshold;
+  final String? threshold;
   final DateTime timestamp;
   final bool read;
   const NotificationRow({
@@ -660,7 +658,7 @@ class NotificationRow extends DataClass implements Insertable<NotificationRow> {
     required this.deviceType,
     required this.alertType,
     required this.value,
-    required this.threshold,
+    this.threshold,
     required this.timestamp,
     required this.read,
   });
@@ -674,7 +672,9 @@ class NotificationRow extends DataClass implements Insertable<NotificationRow> {
     map['device_type'] = Variable<String>(deviceType);
     map['alert_type'] = Variable<String>(alertType);
     map['value'] = Variable<String>(value);
-    map['threshold'] = Variable<String>(threshold);
+    if (!nullToAbsent || threshold != null) {
+      map['threshold'] = Variable<String>(threshold);
+    }
     map['timestamp'] = Variable<DateTime>(timestamp);
     map['read'] = Variable<bool>(read);
     return map;
@@ -689,7 +689,9 @@ class NotificationRow extends DataClass implements Insertable<NotificationRow> {
       deviceType: Value(deviceType),
       alertType: Value(alertType),
       value: Value(value),
-      threshold: Value(threshold),
+      threshold: threshold == null && nullToAbsent
+          ? const Value.absent()
+          : Value(threshold),
       timestamp: Value(timestamp),
       read: Value(read),
     );
@@ -708,7 +710,7 @@ class NotificationRow extends DataClass implements Insertable<NotificationRow> {
       deviceType: serializer.fromJson<String>(json['deviceType']),
       alertType: serializer.fromJson<String>(json['alertType']),
       value: serializer.fromJson<String>(json['value']),
-      threshold: serializer.fromJson<String>(json['threshold']),
+      threshold: serializer.fromJson<String?>(json['threshold']),
       timestamp: serializer.fromJson<DateTime>(json['timestamp']),
       read: serializer.fromJson<bool>(json['read']),
     );
@@ -724,7 +726,7 @@ class NotificationRow extends DataClass implements Insertable<NotificationRow> {
       'deviceType': serializer.toJson<String>(deviceType),
       'alertType': serializer.toJson<String>(alertType),
       'value': serializer.toJson<String>(value),
-      'threshold': serializer.toJson<String>(threshold),
+      'threshold': serializer.toJson<String?>(threshold),
       'timestamp': serializer.toJson<DateTime>(timestamp),
       'read': serializer.toJson<bool>(read),
     };
@@ -738,7 +740,7 @@ class NotificationRow extends DataClass implements Insertable<NotificationRow> {
     String? deviceType,
     String? alertType,
     String? value,
-    String? threshold,
+    Value<String?> threshold = const Value.absent(),
     DateTime? timestamp,
     bool? read,
   }) => NotificationRow(
@@ -749,7 +751,7 @@ class NotificationRow extends DataClass implements Insertable<NotificationRow> {
     deviceType: deviceType ?? this.deviceType,
     alertType: alertType ?? this.alertType,
     value: value ?? this.value,
-    threshold: threshold ?? this.threshold,
+    threshold: threshold.present ? threshold.value : this.threshold,
     timestamp: timestamp ?? this.timestamp,
     read: read ?? this.read,
   );
@@ -826,7 +828,7 @@ class NotificationsTableCompanion extends UpdateCompanion<NotificationRow> {
   final Value<String> deviceType;
   final Value<String> alertType;
   final Value<String> value;
-  final Value<String> threshold;
+  final Value<String?> threshold;
   final Value<DateTime> timestamp;
   final Value<bool> read;
   const NotificationsTableCompanion({
@@ -849,7 +851,7 @@ class NotificationsTableCompanion extends UpdateCompanion<NotificationRow> {
     required String deviceType,
     required String alertType,
     required String value,
-    required String threshold,
+    this.threshold = const Value.absent(),
     required DateTime timestamp,
     this.read = const Value.absent(),
   }) : title = Value(title),
@@ -858,7 +860,6 @@ class NotificationsTableCompanion extends UpdateCompanion<NotificationRow> {
        deviceType = Value(deviceType),
        alertType = Value(alertType),
        value = Value(value),
-       threshold = Value(threshold),
        timestamp = Value(timestamp);
   static Insertable<NotificationRow> custom({
     Expression<int>? id,
@@ -894,7 +895,7 @@ class NotificationsTableCompanion extends UpdateCompanion<NotificationRow> {
     Value<String>? deviceType,
     Value<String>? alertType,
     Value<String>? value,
-    Value<String>? threshold,
+    Value<String?>? threshold,
     Value<DateTime>? timestamp,
     Value<bool>? read,
   }) {
@@ -1201,7 +1202,7 @@ typedef $$NotificationsTableTableCreateCompanionBuilder =
       required String deviceType,
       required String alertType,
       required String value,
-      required String threshold,
+      Value<String?> threshold,
       required DateTime timestamp,
       Value<bool> read,
     });
@@ -1214,7 +1215,7 @@ typedef $$NotificationsTableTableUpdateCompanionBuilder =
       Value<String> deviceType,
       Value<String> alertType,
       Value<String> value,
-      Value<String> threshold,
+      Value<String?> threshold,
       Value<DateTime> timestamp,
       Value<bool> read,
     });
@@ -1430,7 +1431,7 @@ class $$NotificationsTableTableTableManager
                 Value<String> deviceType = const Value.absent(),
                 Value<String> alertType = const Value.absent(),
                 Value<String> value = const Value.absent(),
-                Value<String> threshold = const Value.absent(),
+                Value<String?> threshold = const Value.absent(),
                 Value<DateTime> timestamp = const Value.absent(),
                 Value<bool> read = const Value.absent(),
               }) => NotificationsTableCompanion(
@@ -1454,7 +1455,7 @@ class $$NotificationsTableTableTableManager
                 required String deviceType,
                 required String alertType,
                 required String value,
-                required String threshold,
+                Value<String?> threshold = const Value.absent(),
                 required DateTime timestamp,
                 Value<bool> read = const Value.absent(),
               }) => NotificationsTableCompanion.insert(

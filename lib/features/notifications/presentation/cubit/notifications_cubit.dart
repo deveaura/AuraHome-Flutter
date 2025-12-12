@@ -3,37 +3,36 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import '../../../../core/database/app_database.dart';
+import '../../domain/entities/app_notification.dart';
+import '../../domain/repositories/notifications_repository.dart';
 
 part 'notifications_state.dart';
 part 'notifications_cubit.freezed.dart';
 
 class NotificationsCubit extends Cubit<NotificationsState> {
-  NotificationsCubit(this._database)
+  NotificationsCubit(this._repository)
     : super(const NotificationsState.loading()) {
     _init();
   }
 
-  final AppDatabase _database;
-  StreamSubscription<List<NotificationRow>>? _notificationsSubscription;
+  final NotificationsRepository _repository;
+  StreamSubscription<List<AppNotification>>? _notificationsSubscription;
   NotificationFilter _activeFilter = NotificationFilter.all;
-  List<NotificationRow> _allNotifications = [];
+  List<AppNotification> _allNotifications = [];
 
   void _init() {
-    // Watch all notifications from database reactively
-    _notificationsSubscription = _database.notificationsDao
-        .watchAllNotifications()
-        .listen(
-          (notifications) {
-            _allNotifications = notifications;
-            _applyFilter();
-          },
-          onError: (error) {
-            if (!isClosed) {
-              emit(NotificationsState.error(error.toString()));
-            }
-          },
-        );
+    // Watch all notifications from repository reactively
+    _notificationsSubscription = _repository.watchAllNotifications().listen(
+      (notifications) {
+        _allNotifications = notifications;
+        _applyFilter();
+      },
+      onError: (error) {
+        if (!isClosed) {
+          emit(NotificationsState.error(error.toString()));
+        }
+      },
+    );
   }
 
   void setFilter(NotificationFilter filter) {
@@ -44,18 +43,18 @@ class NotificationsCubit extends Cubit<NotificationsState> {
   void _applyFilter() {
     if (isClosed) return;
 
-    List<NotificationRow> filteredNotifications;
+    List<AppNotification> filteredNotifications;
 
     switch (_activeFilter) {
       case NotificationFilter.security:
         filteredNotifications = _allNotifications
             .where(
               (n) =>
-                  n.alertType.toLowerCase().contains('security') ||
-                  n.alertType.toLowerCase().contains('door') ||
-                  n.alertType.toLowerCase().contains('lock') ||
-                  n.alertType.toLowerCase().contains('guard') ||
-                  n.alertType.toLowerCase().contains('emergency'),
+                  n.data.alertType.toLowerCase().contains('security') ||
+                  n.data.alertType.toLowerCase().contains('door') ||
+                  n.data.alertType.toLowerCase().contains('lock') ||
+                  n.data.alertType.toLowerCase().contains('guard') ||
+                  n.data.alertType.toLowerCase().contains('emergency'),
             )
             .toList();
         break;
@@ -63,11 +62,11 @@ class NotificationsCubit extends Cubit<NotificationsState> {
         filteredNotifications = _allNotifications
             .where(
               (n) =>
-                  n.alertType.toLowerCase().contains('sensor') ||
-                  n.alertType.toLowerCase().contains('temperature') ||
-                  n.alertType.toLowerCase().contains('gas') ||
-                  n.alertType.toLowerCase().contains('smoke') ||
-                  n.alertType.toLowerCase().contains('motion'),
+                  n.data.alertType.toLowerCase().contains('sensor') ||
+                  n.data.alertType.toLowerCase().contains('temperature') ||
+                  n.data.alertType.toLowerCase().contains('gas') ||
+                  n.data.alertType.toLowerCase().contains('smoke') ||
+                  n.data.alertType.toLowerCase().contains('motion'),
             )
             .toList();
         break;
@@ -75,9 +74,9 @@ class NotificationsCubit extends Cubit<NotificationsState> {
         filteredNotifications = _allNotifications
             .where(
               (n) =>
-                  n.alertType.toLowerCase().contains('system') ||
-                  n.alertType.toLowerCase().contains('update') ||
-                  n.alertType.toLowerCase().contains('maintenance'),
+                  n.data.alertType.toLowerCase().contains('system') ||
+                  n.data.alertType.toLowerCase().contains('update') ||
+                  n.data.alertType.toLowerCase().contains('maintenance'),
             )
             .toList();
         break;

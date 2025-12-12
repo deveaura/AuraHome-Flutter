@@ -9,7 +9,7 @@ class NotificationsTable extends Table {
   TextColumn get deviceType => text()();
   TextColumn get alertType => text()();
   TextColumn get value => text()();
-  TextColumn get threshold => text()();
+  TextColumn get threshold => text().nullable()();
   DateTimeColumn get timestamp => dateTime()();
   BoolColumn get read => boolean().withDefault(const Constant(false))();
 

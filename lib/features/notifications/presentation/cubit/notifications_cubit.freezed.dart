@@ -125,7 +125,7 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( List<NotificationRow> notifications,  NotificationFilter activeFilter)?  success,TResult Function( String message)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( List<AppNotification> notifications,  NotificationFilter activeFilter)?  success,TResult Function( String message)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Loading() when loading != null:
 return loading();case _Success() when success != null:
@@ -148,7 +148,7 @@ return error(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( List<NotificationRow> notifications,  NotificationFilter activeFilter)  success,required TResult Function( String message)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( List<AppNotification> notifications,  NotificationFilter activeFilter)  success,required TResult Function( String message)  error,}) {final _that = this;
 switch (_that) {
 case _Loading():
 return loading();case _Success():
@@ -170,7 +170,7 @@ return error(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( List<NotificationRow> notifications,  NotificationFilter activeFilter)?  success,TResult? Function( String message)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( List<AppNotification> notifications,  NotificationFilter activeFilter)?  success,TResult? Function( String message)?  error,}) {final _that = this;
 switch (_that) {
 case _Loading() when loading != null:
 return loading();case _Success() when success != null:
@@ -219,11 +219,11 @@ String toString() {
 
 
 class _Success implements NotificationsState {
-  const _Success({required final  List<NotificationRow> notifications, required this.activeFilter}): _notifications = notifications;
+  const _Success({required final  List<AppNotification> notifications, required this.activeFilter}): _notifications = notifications;
   
 
- final  List<NotificationRow> _notifications;
- List<NotificationRow> get notifications {
+ final  List<AppNotification> _notifications;
+ List<AppNotification> get notifications {
   if (_notifications is EqualUnmodifiableListView) return _notifications;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_notifications);
@@ -261,7 +261,7 @@ abstract mixin class _$SuccessCopyWith<$Res> implements $NotificationsStateCopyW
   factory _$SuccessCopyWith(_Success value, $Res Function(_Success) _then) = __$SuccessCopyWithImpl;
 @useResult
 $Res call({
- List<NotificationRow> notifications, NotificationFilter activeFilter
+ List<AppNotification> notifications, NotificationFilter activeFilter
 });
 
 
@@ -281,7 +281,7 @@ class __$SuccessCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') $Res call({Object? notifications = null,Object? activeFilter = null,}) {
   return _then(_Success(
 notifications: null == notifications ? _self._notifications : notifications // ignore: cast_nullable_to_non_nullable
-as List<NotificationRow>,activeFilter: null == activeFilter ? _self.activeFilter : activeFilter // ignore: cast_nullable_to_non_nullable
+as List<AppNotification>,activeFilter: null == activeFilter ? _self.activeFilter : activeFilter // ignore: cast_nullable_to_non_nullable
 as NotificationFilter,
   ));
 }

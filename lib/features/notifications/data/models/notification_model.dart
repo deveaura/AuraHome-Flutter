@@ -2,8 +2,8 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import '../../../core/database/app_database.dart';
-import '../../../core/dependencies/injection_container.dart';
+import '../../../../core/dependencies/injection_container.dart';
+import '../../domain/repositories/notifications_repository.dart';
 
 part 'notification_model.freezed.dart';
 part 'notification_model.g.dart';
@@ -38,19 +38,18 @@ abstract class NotificationModel with _$NotificationModel {
   }
 
   Future<void> insertToDatabase() async {
-    final db = getIt<AppDatabase>();
-    final notificationsCompanion = NotificationsTableCompanion.insert(
-      title: title,
-      body: body,
-      deviceToken: data.deviceToken,
-      deviceType: data.deviceType,
-      alertType: data.alertType,
-      value: data.value,
-      threshold: data.threshold,
-      timestamp: DateTime.now(),
-    );
-
-    await db.notificationsDao.insertNotification(notificationsCompanion);
+    final repository = getIt<NotificationsRepository>();
+    await repository
+        .insertNotification(
+          title: title,
+          body: body,
+          deviceToken: data.deviceToken,
+          deviceType: data.deviceType,
+          alertType: data.alertType,
+          value: data.value,
+          threshold: data.threshold,
+        )
+        .run();
   }
 }
 
@@ -61,7 +60,7 @@ abstract class DataModel with _$DataModel {
     required String deviceType,
     required String alertType,
     required String value,
-    required String threshold,
+    String? threshold,
   }) = _DataModel;
 
   const DataModel._();

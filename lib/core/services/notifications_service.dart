@@ -10,11 +10,11 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../features/notifications/data/models/notification_model.dart';
 import '../dependencies/injection_container.dart' as di;
 import '../constants/app_preferences.dart';
 import '../utilities/logger.dart';
 import '../../features/auth/auth.dart';
-import '../../shared/data/models/notification_model.dart';
 import '../database/app_database.dart';
 
 /// IMPORTANT: How to send notifications from backend

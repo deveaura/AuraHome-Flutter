@@ -314,7 +314,7 @@ $DataModelCopyWith<$Res> get data {
 /// @nodoc
 mixin _$DataModel implements DiagnosticableTreeMixin {
 
- String get deviceToken; String get deviceType; String get alertType; String get value; String get threshold;
+ String get deviceToken; String get deviceType; String get alertType; String get value; String? get threshold;
 /// Create a copy of DataModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -353,7 +353,7 @@ abstract mixin class $DataModelCopyWith<$Res>  {
   factory $DataModelCopyWith(DataModel value, $Res Function(DataModel) _then) = _$DataModelCopyWithImpl;
 @useResult
 $Res call({
- String deviceToken, String deviceType, String alertType, String value, String threshold
+ String deviceToken, String deviceType, String alertType, String value, String? threshold
 });
 
 
@@ -370,14 +370,14 @@ class _$DataModelCopyWithImpl<$Res>
 
 /// Create a copy of DataModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? deviceToken = null,Object? deviceType = null,Object? alertType = null,Object? value = null,Object? threshold = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? deviceToken = null,Object? deviceType = null,Object? alertType = null,Object? value = null,Object? threshold = freezed,}) {
   return _then(_self.copyWith(
 deviceToken: null == deviceToken ? _self.deviceToken : deviceToken // ignore: cast_nullable_to_non_nullable
 as String,deviceType: null == deviceType ? _self.deviceType : deviceType // ignore: cast_nullable_to_non_nullable
 as String,alertType: null == alertType ? _self.alertType : alertType // ignore: cast_nullable_to_non_nullable
 as String,value: null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
-as String,threshold: null == threshold ? _self.threshold : threshold // ignore: cast_nullable_to_non_nullable
-as String,
+as String,threshold: freezed == threshold ? _self.threshold : threshold // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -462,7 +462,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String deviceToken,  String deviceType,  String alertType,  String value,  String threshold)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String deviceToken,  String deviceType,  String alertType,  String value,  String? threshold)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _DataModel() when $default != null:
 return $default(_that.deviceToken,_that.deviceType,_that.alertType,_that.value,_that.threshold);case _:
@@ -483,7 +483,7 @@ return $default(_that.deviceToken,_that.deviceType,_that.alertType,_that.value,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String deviceToken,  String deviceType,  String alertType,  String value,  String threshold)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String deviceToken,  String deviceType,  String alertType,  String value,  String? threshold)  $default,) {final _that = this;
 switch (_that) {
 case _DataModel():
 return $default(_that.deviceToken,_that.deviceType,_that.alertType,_that.value,_that.threshold);case _:
@@ -503,7 +503,7 @@ return $default(_that.deviceToken,_that.deviceType,_that.alertType,_that.value,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String deviceToken,  String deviceType,  String alertType,  String value,  String threshold)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String deviceToken,  String deviceType,  String alertType,  String value,  String? threshold)?  $default,) {final _that = this;
 switch (_that) {
 case _DataModel() when $default != null:
 return $default(_that.deviceToken,_that.deviceType,_that.alertType,_that.value,_that.threshold);case _:
@@ -518,14 +518,14 @@ return $default(_that.deviceToken,_that.deviceType,_that.alertType,_that.value,_
 @JsonSerializable()
 
 class _DataModel extends DataModel with DiagnosticableTreeMixin {
-  const _DataModel({required this.deviceToken, required this.deviceType, required this.alertType, required this.value, required this.threshold}): super._();
+  const _DataModel({required this.deviceToken, required this.deviceType, required this.alertType, required this.value, this.threshold}): super._();
   factory _DataModel.fromJson(Map<String, dynamic> json) => _$DataModelFromJson(json);
 
 @override final  String deviceToken;
 @override final  String deviceType;
 @override final  String alertType;
 @override final  String value;
-@override final  String threshold;
+@override final  String? threshold;
 
 /// Create a copy of DataModel
 /// with the given fields replaced by the non-null parameter values.
@@ -566,7 +566,7 @@ abstract mixin class _$DataModelCopyWith<$Res> implements $DataModelCopyWith<$Re
   factory _$DataModelCopyWith(_DataModel value, $Res Function(_DataModel) _then) = __$DataModelCopyWithImpl;
 @override @useResult
 $Res call({
- String deviceToken, String deviceType, String alertType, String value, String threshold
+ String deviceToken, String deviceType, String alertType, String value, String? threshold
 });
 
 
@@ -583,14 +583,14 @@ class __$DataModelCopyWithImpl<$Res>
 
 /// Create a copy of DataModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? deviceToken = null,Object? deviceType = null,Object? alertType = null,Object? value = null,Object? threshold = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? deviceToken = null,Object? deviceType = null,Object? alertType = null,Object? value = null,Object? threshold = freezed,}) {
   return _then(_DataModel(
 deviceToken: null == deviceToken ? _self.deviceToken : deviceToken // ignore: cast_nullable_to_non_nullable
 as String,deviceType: null == deviceType ? _self.deviceType : deviceType // ignore: cast_nullable_to_non_nullable
 as String,alertType: null == alertType ? _self.alertType : alertType // ignore: cast_nullable_to_non_nullable
 as String,value: null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
-as String,threshold: null == threshold ? _self.threshold : threshold // ignore: cast_nullable_to_non_nullable
-as String,
+as String,threshold: freezed == threshold ? _self.threshold : threshold // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

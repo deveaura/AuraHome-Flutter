@@ -13,6 +13,7 @@ import 'daos/firebase_topics_dao.dart';
 import 'tables/notifications_table.dart';
 import 'daos/notifications_dao.dart';
 import 'migrations/migration_v1_to_v2.dart';
+import 'migrations/migration_v2_to_v3.dart';
 
 part 'app_database.g.dart';
 
@@ -36,7 +37,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration {
@@ -46,9 +47,9 @@ class AppDatabase extends _$AppDatabase {
         if (from == 1) {
           await MigrationV1ToV2.migrate(migrator, this);
         }
-        // if (from <= 2) {
-        //   await MigrationV2ToV3.migrate(migrator, this);
-        // }
+        if (from <= 2) {
+          await MigrationV2ToV3.migrate(migrator, this);
+        }
       },
       beforeOpen: (details) async {
         // Validate migrations in debug mode
