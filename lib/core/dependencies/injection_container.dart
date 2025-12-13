@@ -18,17 +18,23 @@ import '../../features/notifications/domain/usecases/delete_notification.dart';
 import '../../features/notifications/domain/usecases/get_all_notifications.dart';
 import '../../features/notifications/domain/usecases/insert_notification.dart';
 import '../../features/notifications/domain/usecases/mark_notification_as_read.dart';
+// Home feature
+import '../../features/home/data/datasources/devices_remote_datasource.dart';
+import '../../features/home/data/repositories/devices_repository_impl.dart';
+import '../../features/home/domain/repositories/devices_repository.dart';
+import '../../features/home/domain/usecases/get_devices.dart';
 import '../../shared/presentation/cubit/theme/theme_cubit.dart';
 
 part 'auth_dependencies.dart';
 part 'core_dependencies.dart';
 part 'notifications_dependencies.dart';
+part 'home_dependencies.dart';
 
 /// global getIt
 final getIt = GetIt.instance;
 
 /// Helper registration functions to centralize idempotent guards.
-void registerSingletonIfAbsent<T extends Object>(T instance) {
+void _registerSingletonIfAbsent<T extends Object>(T instance) {
   if (!getIt.isRegistered<T>()) {
     getIt.registerSingleton<T>(instance);
   }
@@ -73,4 +79,7 @@ Future<void> init() async {
 
   // Notifications Dependencies
   await initNotificationsDependencies();
+
+  // Home feature dependencies
+  await initHomeDependencies();
 }

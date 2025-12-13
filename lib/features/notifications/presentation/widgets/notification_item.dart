@@ -7,8 +7,10 @@ class _NotificationItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final iconConfig = getNotificationIcon(notification.data.deviceType);
+    final deviceType = DeviceType.fromString(notification.data.deviceType);
     final timeAgo = formatTimeAgo(notification.timestamp);
+    final icon = deviceType?.icon ?? LucideIcons.bell;
+    final backgroundColor = deviceType?.color ?? const Color(0xFFE5E5E5);
 
     return InkWell(
       onTap: () {
@@ -47,12 +49,12 @@ class _NotificationItem extends StatelessWidget {
                 width: 48.r,
                 height: 48.r,
                 decoration: BoxDecoration(
-                  color: iconConfig.backgroundColor.withValues(alpha: 0.5),
+                  color: backgroundColor.withValues(alpha: 0.5),
                   borderRadius: BorderRadius.circular(10.r),
                 ),
                 child: Center(
                   child: Icon(
-                    iconConfig.icon,
+                    icon,
                     size: 24.r,
                     color: Theme.of(context).colorScheme.onSurface,
                   ),

@@ -22,7 +22,7 @@ class ApiUrls {
   static const disable2fa = "/api/auth/disable-2fa";
 
   // Home
-  static const ipGeolocationUrl = "https://api.ipgeolocation.io/v2/ipgeo";
+  static const devices = "/api/devices";
   static const weatherUrl =
       "https://api.openweathermap.org/data/2.5/weather?lat=44.34&lon=10.99&appid={API key}";
 }

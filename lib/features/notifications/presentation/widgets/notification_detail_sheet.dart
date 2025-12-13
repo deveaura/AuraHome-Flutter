@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart' hide DeviceType;
 import 'package:intl/intl.dart' as intl;
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../core/theme/app_styles.dart';
 import '../../../../core/utilities/notification_formatter.dart';
-import '../../../../core/utilities/notification_icon_mapper.dart';
+import '../../../../shared/domain/values/device_type.dart';
 import '../../domain/entities/app_notification.dart';
 
 /// Beautiful bottom sheet showing notification details
@@ -15,7 +16,9 @@ class NotificationDetailSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final iconConfig = getNotificationIcon(notification.data.deviceType);
+    final deviceType = DeviceType.fromString(notification.data.deviceType);
+    final icon = deviceType?.icon ?? LucideIcons.bell;
+    final backgroundColor = deviceType?.color ?? const Color(0xFFE5E5E5);
     final alertConfig = getAlertTypeConfig(notification.data.alertType);
     final formattedValue = formatNotificationValue(
       notification.data.value,
@@ -64,16 +67,10 @@ class NotificationDetailSheet extends StatelessWidget {
                       width: 64.r,
                       height: 64.r,
                       decoration: BoxDecoration(
-                        color: iconConfig.backgroundColor.withValues(
-                          alpha: 0.15,
-                        ),
+                        color: backgroundColor.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(16.r),
                       ),
-                      child: Icon(
-                        iconConfig.icon,
-                        size: 32.r,
-                        color: iconConfig.backgroundColor,
-                      ),
+                      child: Icon(icon, size: 32.r, color: backgroundColor),
                     ),
                     SizedBox(width: 16.w),
                     Expanded(

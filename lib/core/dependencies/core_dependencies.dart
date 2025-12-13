@@ -2,7 +2,7 @@ part of 'injection_container.dart';
 
 /// Core Dependencies Initialization
 Future<void> initCoreDependencies() async {
-  registerSingletonIfAbsent<FlutterSecureStorage>(
+  _registerSingletonIfAbsent<FlutterSecureStorage>(
     const FlutterSecureStorage(
       aOptions: AndroidOptions(encryptedSharedPreferences: true),
     ),
@@ -18,13 +18,13 @@ Future<void> initCoreDependencies() async {
 
   await _registerSingletonAsyncIfAbsent<ThemeCubit>(ThemeCubit.init());
 
-  await _initAuthDependencies();
+  _initAuthDependencies();
 
-  registerSingletonIfAbsent<SessionCubit>(
+  _registerSingletonIfAbsent<SessionCubit>(
     SessionCubit(getTokens: getIt(), getUser: getIt(), logoutUser: getIt()),
   );
 
-  registerSingletonIfAbsent<Dio>(ApiService.initDio());
+  _registerSingletonIfAbsent<Dio>(ApiService.initDio());
   getIt<Dio>().interceptors.add(AuthInterceptor.fromGetIt());
   getIt<Dio>().addSentry();
 

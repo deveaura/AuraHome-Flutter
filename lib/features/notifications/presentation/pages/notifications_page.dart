@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart' hide DeviceType;
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/dependencies/injection_container.dart';
 import '../../../../core/theme/app_styles.dart';
-import '../../../../core/utilities/notification_icon_mapper.dart';
 import '../../../../core/utilities/timeago_formatter.dart';
+import '../../../../shared/domain/values/device_type.dart';
 import '../../domain/entities/app_notification.dart';
 import '../../domain/repositories/notifications_repository.dart';
 import '../cubit/notifications_cubit.dart';

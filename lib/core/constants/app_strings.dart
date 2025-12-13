@@ -184,6 +184,11 @@ class AppStrings {
   static const allSecure = "All Secure";
   static const devicesOnline = "devices online";
   static const devices = "Devices";
+  static const noDevicesRegistered = "No Devices Registered";
+  static const deviceTypeDLP = "Door Lock";
+  static const deviceTypeDGP = "Door Guard";
+  static const deviceTypeTEP = "Trigger Emergency";
+  static const deviceTypeGTP = "Gas & Temperature";
 
   // Settings strings
   static const settings = "Settings";

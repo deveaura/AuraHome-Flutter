@@ -1,9 +1,7 @@
 part of '../pages/home_page.dart';
 
 class _HomeHeader extends StatelessWidget {
-  final int onlineDevicesCount;
-
-  const _HomeHeader({required this.onlineDevicesCount});
+  const _HomeHeader();
 
   @override
   Widget build(BuildContext context) {
@@ -53,12 +51,23 @@ class _HomeHeader extends StatelessWidget {
     );
   }
 
-  Text _buildOnlineDevicesCountText(BuildContext context) {
-    return Text(
-      "$onlineDevicesCount ${AppStrings.devicesOnline}",
-      style: AppStyles.f14w400.copyWith(
-        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
-      ),
+  Widget _buildOnlineDevicesCountText(BuildContext context) {
+    return BlocBuilder<HomeCubit, HomeState>(
+      builder: (context, state) {
+        final onlineDevicesCount = state.maybeWhen(
+          fetchedDevices: (devices) => devices.length,
+          orElse: () => 0,
+        );
+
+        return Text(
+          "$onlineDevicesCount ${AppStrings.devicesOnline}",
+          style: AppStyles.f14w400.copyWith(
+            color: Theme.of(
+              context,
+            ).colorScheme.onSurface.withValues(alpha: 0.5),
+          ),
+        );
+      },
     );
   }
 }

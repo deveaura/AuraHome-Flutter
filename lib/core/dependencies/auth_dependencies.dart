@@ -1,7 +1,7 @@
 part of 'injection_container.dart';
 
 /// Initializes authentication feature dependencies.
-Future<void> _initAuthDependencies() async {
+void _initAuthDependencies() {
   // Data Sources
   _registerLazySingletonIfAbsent<AuthLocalDataSource>(
     () => AuthLocalDataSourceImpl(getIt()),

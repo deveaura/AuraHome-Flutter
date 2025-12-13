@@ -55,17 +55,17 @@ extension HomeStatePatterns on HomeState {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Initial value)?  initial,TResult Function( _FetchingGeolocation value)?  fetchingGeolocation,TResult Function( _FetchedIpGeolocation value)?  fetchedGeolocation,TResult Function( _GeolocationError value)?  geolocationError,TResult Function( _FetchingWeather value)?  fetchingWeather,TResult Function( _FetchedWeather value)?  fetchedWeather,TResult Function( _WeatherError value)?  weatherError,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Initial value)?  initial,TResult Function( _FetchingWeather value)?  fetchingWeather,TResult Function( _FetchedWeather value)?  fetchedWeather,TResult Function( _WeatherError value)?  weatherError,TResult Function( _FetchingDevices value)?  fetchingDevices,TResult Function( _FetchedDevices value)?  fetchedDevices,TResult Function( _DevicesError value)?  devicesError,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
-return initial(_that);case _FetchingGeolocation() when fetchingGeolocation != null:
-return fetchingGeolocation(_that);case _FetchedIpGeolocation() when fetchedGeolocation != null:
-return fetchedGeolocation(_that);case _GeolocationError() when geolocationError != null:
-return geolocationError(_that);case _FetchingWeather() when fetchingWeather != null:
+return initial(_that);case _FetchingWeather() when fetchingWeather != null:
 return fetchingWeather(_that);case _FetchedWeather() when fetchedWeather != null:
 return fetchedWeather(_that);case _WeatherError() when weatherError != null:
-return weatherError(_that);case _:
+return weatherError(_that);case _FetchingDevices() when fetchingDevices != null:
+return fetchingDevices(_that);case _FetchedDevices() when fetchedDevices != null:
+return fetchedDevices(_that);case _DevicesError() when devicesError != null:
+return devicesError(_that);case _:
   return orElse();
 
 }
@@ -83,17 +83,17 @@ return weatherError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Initial value)  initial,required TResult Function( _FetchingGeolocation value)  fetchingGeolocation,required TResult Function( _FetchedIpGeolocation value)  fetchedGeolocation,required TResult Function( _GeolocationError value)  geolocationError,required TResult Function( _FetchingWeather value)  fetchingWeather,required TResult Function( _FetchedWeather value)  fetchedWeather,required TResult Function( _WeatherError value)  weatherError,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Initial value)  initial,required TResult Function( _FetchingWeather value)  fetchingWeather,required TResult Function( _FetchedWeather value)  fetchedWeather,required TResult Function( _WeatherError value)  weatherError,required TResult Function( _FetchingDevices value)  fetchingDevices,required TResult Function( _FetchedDevices value)  fetchedDevices,required TResult Function( _DevicesError value)  devicesError,}){
 final _that = this;
 switch (_that) {
 case _Initial():
-return initial(_that);case _FetchingGeolocation():
-return fetchingGeolocation(_that);case _FetchedIpGeolocation():
-return fetchedGeolocation(_that);case _GeolocationError():
-return geolocationError(_that);case _FetchingWeather():
+return initial(_that);case _FetchingWeather():
 return fetchingWeather(_that);case _FetchedWeather():
 return fetchedWeather(_that);case _WeatherError():
-return weatherError(_that);case _:
+return weatherError(_that);case _FetchingDevices():
+return fetchingDevices(_that);case _FetchedDevices():
+return fetchedDevices(_that);case _DevicesError():
+return devicesError(_that);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -110,17 +110,17 @@ return weatherError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Initial value)?  initial,TResult? Function( _FetchingGeolocation value)?  fetchingGeolocation,TResult? Function( _FetchedIpGeolocation value)?  fetchedGeolocation,TResult? Function( _GeolocationError value)?  geolocationError,TResult? Function( _FetchingWeather value)?  fetchingWeather,TResult? Function( _FetchedWeather value)?  fetchedWeather,TResult? Function( _WeatherError value)?  weatherError,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Initial value)?  initial,TResult? Function( _FetchingWeather value)?  fetchingWeather,TResult? Function( _FetchedWeather value)?  fetchedWeather,TResult? Function( _WeatherError value)?  weatherError,TResult? Function( _FetchingDevices value)?  fetchingDevices,TResult? Function( _FetchedDevices value)?  fetchedDevices,TResult? Function( _DevicesError value)?  devicesError,}){
 final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
-return initial(_that);case _FetchingGeolocation() when fetchingGeolocation != null:
-return fetchingGeolocation(_that);case _FetchedIpGeolocation() when fetchedGeolocation != null:
-return fetchedGeolocation(_that);case _GeolocationError() when geolocationError != null:
-return geolocationError(_that);case _FetchingWeather() when fetchingWeather != null:
+return initial(_that);case _FetchingWeather() when fetchingWeather != null:
 return fetchingWeather(_that);case _FetchedWeather() when fetchedWeather != null:
 return fetchedWeather(_that);case _WeatherError() when weatherError != null:
-return weatherError(_that);case _:
+return weatherError(_that);case _FetchingDevices() when fetchingDevices != null:
+return fetchingDevices(_that);case _FetchedDevices() when fetchedDevices != null:
+return fetchedDevices(_that);case _DevicesError() when devicesError != null:
+return devicesError(_that);case _:
   return null;
 
 }
@@ -137,16 +137,16 @@ return weatherError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  fetchingGeolocation,TResult Function( Position position)?  fetchedGeolocation,TResult Function( String message)?  geolocationError,TResult Function()?  fetchingWeather,TResult Function( GeolocationWeather weather)?  fetchedWeather,TResult Function( String message)?  weatherError,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  fetchingWeather,TResult Function( GeolocationWeather weather)?  fetchedWeather,TResult Function( String message)?  weatherError,TResult Function()?  fetchingDevices,TResult Function( List<Device> devices)?  fetchedDevices,TResult Function( String message)?  devicesError,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
-return initial();case _FetchingGeolocation() when fetchingGeolocation != null:
-return fetchingGeolocation();case _FetchedIpGeolocation() when fetchedGeolocation != null:
-return fetchedGeolocation(_that.position);case _GeolocationError() when geolocationError != null:
-return geolocationError(_that.message);case _FetchingWeather() when fetchingWeather != null:
+return initial();case _FetchingWeather() when fetchingWeather != null:
 return fetchingWeather();case _FetchedWeather() when fetchedWeather != null:
 return fetchedWeather(_that.weather);case _WeatherError() when weatherError != null:
-return weatherError(_that.message);case _:
+return weatherError(_that.message);case _FetchingDevices() when fetchingDevices != null:
+return fetchingDevices();case _FetchedDevices() when fetchedDevices != null:
+return fetchedDevices(_that.devices);case _DevicesError() when devicesError != null:
+return devicesError(_that.message);case _:
   return orElse();
 
 }
@@ -164,16 +164,16 @@ return weatherError(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  fetchingGeolocation,required TResult Function( Position position)  fetchedGeolocation,required TResult Function( String message)  geolocationError,required TResult Function()  fetchingWeather,required TResult Function( GeolocationWeather weather)  fetchedWeather,required TResult Function( String message)  weatherError,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  fetchingWeather,required TResult Function( GeolocationWeather weather)  fetchedWeather,required TResult Function( String message)  weatherError,required TResult Function()  fetchingDevices,required TResult Function( List<Device> devices)  fetchedDevices,required TResult Function( String message)  devicesError,}) {final _that = this;
 switch (_that) {
 case _Initial():
-return initial();case _FetchingGeolocation():
-return fetchingGeolocation();case _FetchedIpGeolocation():
-return fetchedGeolocation(_that.position);case _GeolocationError():
-return geolocationError(_that.message);case _FetchingWeather():
+return initial();case _FetchingWeather():
 return fetchingWeather();case _FetchedWeather():
 return fetchedWeather(_that.weather);case _WeatherError():
-return weatherError(_that.message);case _:
+return weatherError(_that.message);case _FetchingDevices():
+return fetchingDevices();case _FetchedDevices():
+return fetchedDevices(_that.devices);case _DevicesError():
+return devicesError(_that.message);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -190,16 +190,16 @@ return weatherError(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  fetchingGeolocation,TResult? Function( Position position)?  fetchedGeolocation,TResult? Function( String message)?  geolocationError,TResult? Function()?  fetchingWeather,TResult? Function( GeolocationWeather weather)?  fetchedWeather,TResult? Function( String message)?  weatherError,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  fetchingWeather,TResult? Function( GeolocationWeather weather)?  fetchedWeather,TResult? Function( String message)?  weatherError,TResult? Function()?  fetchingDevices,TResult? Function( List<Device> devices)?  fetchedDevices,TResult? Function( String message)?  devicesError,}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
-return initial();case _FetchingGeolocation() when fetchingGeolocation != null:
-return fetchingGeolocation();case _FetchedIpGeolocation() when fetchedGeolocation != null:
-return fetchedGeolocation(_that.position);case _GeolocationError() when geolocationError != null:
-return geolocationError(_that.message);case _FetchingWeather() when fetchingWeather != null:
+return initial();case _FetchingWeather() when fetchingWeather != null:
 return fetchingWeather();case _FetchedWeather() when fetchedWeather != null:
 return fetchedWeather(_that.weather);case _WeatherError() when weatherError != null:
-return weatherError(_that.message);case _:
+return weatherError(_that.message);case _FetchingDevices() when fetchingDevices != null:
+return fetchingDevices();case _FetchedDevices() when fetchedDevices != null:
+return fetchedDevices(_that.devices);case _DevicesError() when devicesError != null:
+return devicesError(_that.message);case _:
   return null;
 
 }
@@ -238,170 +238,6 @@ String toString() {
 
 
 
-
-/// @nodoc
-
-
-class _FetchingGeolocation implements HomeState {
-  const _FetchingGeolocation();
-  
-
-
-
-
-
-
-@override
-bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FetchingGeolocation);
-}
-
-
-@override
-int get hashCode => runtimeType.hashCode;
-
-@override
-String toString() {
-  return 'HomeState.fetchingGeolocation()';
-}
-
-
-}
-
-
-
-
-/// @nodoc
-
-
-class _FetchedIpGeolocation implements HomeState {
-  const _FetchedIpGeolocation({required this.position});
-  
-
- final  Position position;
-
-/// Create a copy of HomeState
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-_$FetchedIpGeolocationCopyWith<_FetchedIpGeolocation> get copyWith => __$FetchedIpGeolocationCopyWithImpl<_FetchedIpGeolocation>(this, _$identity);
-
-
-
-@override
-bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FetchedIpGeolocation&&(identical(other.position, position) || other.position == position));
-}
-
-
-@override
-int get hashCode => Object.hash(runtimeType,position);
-
-@override
-String toString() {
-  return 'HomeState.fetchedGeolocation(position: $position)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class _$FetchedIpGeolocationCopyWith<$Res> implements $HomeStateCopyWith<$Res> {
-  factory _$FetchedIpGeolocationCopyWith(_FetchedIpGeolocation value, $Res Function(_FetchedIpGeolocation) _then) = __$FetchedIpGeolocationCopyWithImpl;
-@useResult
-$Res call({
- Position position
-});
-
-
-
-
-}
-/// @nodoc
-class __$FetchedIpGeolocationCopyWithImpl<$Res>
-    implements _$FetchedIpGeolocationCopyWith<$Res> {
-  __$FetchedIpGeolocationCopyWithImpl(this._self, this._then);
-
-  final _FetchedIpGeolocation _self;
-  final $Res Function(_FetchedIpGeolocation) _then;
-
-/// Create a copy of HomeState
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? position = null,}) {
-  return _then(_FetchedIpGeolocation(
-position: null == position ? _self.position : position // ignore: cast_nullable_to_non_nullable
-as Position,
-  ));
-}
-
-
-}
-
-/// @nodoc
-
-
-class _GeolocationError implements HomeState {
-  const _GeolocationError(this.message);
-  
-
- final  String message;
-
-/// Create a copy of HomeState
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-_$GeolocationErrorCopyWith<_GeolocationError> get copyWith => __$GeolocationErrorCopyWithImpl<_GeolocationError>(this, _$identity);
-
-
-
-@override
-bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GeolocationError&&(identical(other.message, message) || other.message == message));
-}
-
-
-@override
-int get hashCode => Object.hash(runtimeType,message);
-
-@override
-String toString() {
-  return 'HomeState.geolocationError(message: $message)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class _$GeolocationErrorCopyWith<$Res> implements $HomeStateCopyWith<$Res> {
-  factory _$GeolocationErrorCopyWith(_GeolocationError value, $Res Function(_GeolocationError) _then) = __$GeolocationErrorCopyWithImpl;
-@useResult
-$Res call({
- String message
-});
-
-
-
-
-}
-/// @nodoc
-class __$GeolocationErrorCopyWithImpl<$Res>
-    implements _$GeolocationErrorCopyWith<$Res> {
-  __$GeolocationErrorCopyWithImpl(this._self, this._then);
-
-  final _GeolocationError _self;
-  final $Res Function(_GeolocationError) _then;
-
-/// Create a copy of HomeState
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
-  return _then(_GeolocationError(
-null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
-as String,
-  ));
-}
-
-
-}
 
 /// @nodoc
 
@@ -559,6 +395,176 @@ class __$WeatherErrorCopyWithImpl<$Res>
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
   return _then(_WeatherError(
+null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _FetchingDevices implements HomeState {
+  const _FetchingDevices();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FetchingDevices);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'HomeState.fetchingDevices()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _FetchedDevices implements HomeState {
+  const _FetchedDevices({required final  List<Device> devices}): _devices = devices;
+  
+
+ final  List<Device> _devices;
+ List<Device> get devices {
+  if (_devices is EqualUnmodifiableListView) return _devices;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_devices);
+}
+
+
+/// Create a copy of HomeState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$FetchedDevicesCopyWith<_FetchedDevices> get copyWith => __$FetchedDevicesCopyWithImpl<_FetchedDevices>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FetchedDevices&&const DeepCollectionEquality().equals(other._devices, _devices));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_devices));
+
+@override
+String toString() {
+  return 'HomeState.fetchedDevices(devices: $devices)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$FetchedDevicesCopyWith<$Res> implements $HomeStateCopyWith<$Res> {
+  factory _$FetchedDevicesCopyWith(_FetchedDevices value, $Res Function(_FetchedDevices) _then) = __$FetchedDevicesCopyWithImpl;
+@useResult
+$Res call({
+ List<Device> devices
+});
+
+
+
+
+}
+/// @nodoc
+class __$FetchedDevicesCopyWithImpl<$Res>
+    implements _$FetchedDevicesCopyWith<$Res> {
+  __$FetchedDevicesCopyWithImpl(this._self, this._then);
+
+  final _FetchedDevices _self;
+  final $Res Function(_FetchedDevices) _then;
+
+/// Create a copy of HomeState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? devices = null,}) {
+  return _then(_FetchedDevices(
+devices: null == devices ? _self._devices : devices // ignore: cast_nullable_to_non_nullable
+as List<Device>,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _DevicesError implements HomeState {
+  const _DevicesError(this.message);
+  
+
+ final  String message;
+
+/// Create a copy of HomeState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$DevicesErrorCopyWith<_DevicesError> get copyWith => __$DevicesErrorCopyWithImpl<_DevicesError>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DevicesError&&(identical(other.message, message) || other.message == message));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,message);
+
+@override
+String toString() {
+  return 'HomeState.devicesError(message: $message)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$DevicesErrorCopyWith<$Res> implements $HomeStateCopyWith<$Res> {
+  factory _$DevicesErrorCopyWith(_DevicesError value, $Res Function(_DevicesError) _then) = __$DevicesErrorCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
+
+
+
+
+}
+/// @nodoc
+class __$DevicesErrorCopyWithImpl<$Res>
+    implements _$DevicesErrorCopyWith<$Res> {
+  __$DevicesErrorCopyWithImpl(this._self, this._then);
+
+  final _DevicesError _self;
+  final $Res Function(_DevicesError) _then;
+
+/// Create a copy of HomeState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(_DevicesError(
 null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String,
   ));

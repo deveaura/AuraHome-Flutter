@@ -1,18 +1,36 @@
+import 'package:aurahome/core/utilities/animations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../core/constants/app_routes.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_styles.dart';
+import '../../domain/entities/device.dart';
+import '../cubit/home_cubit.dart';
+import '../mocks/mock_devices.dart';
 
+part '../widgets/device_card.dart';
 part '../widgets/devices_section.dart';
 part '../widgets/home_app_bar.dart';
 part '../widgets/home_header.dart';
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<HomeCubit>().initialize();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,12 +42,14 @@ class HomePage extends StatelessWidget {
               padding: EdgeInsets.all(24.r).copyWith(bottom: 16.r),
               child: Column(
                 spacing: 16.h,
-                children: [_HomeAppBar(), _HomeHeader(onlineDevicesCount: 4)],
+                children: [_HomeAppBar(), _HomeHeader()],
               ),
             ),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 24.w),
-              child: _DevicesSection(),
+            Expanded(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 24.w),
+                child: _DevicesSection(),
+              ),
             ),
           ],
         ),

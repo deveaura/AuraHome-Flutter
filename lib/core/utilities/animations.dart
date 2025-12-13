@@ -5,13 +5,14 @@ import 'package:flutter_animate/flutter_animate.dart';
 extension EntranceAnimations on Widget {
   /// Basic entrance animation: fade + move.
   Widget animateEntrance({
+    Key? key,
     Duration fadeDuration = const Duration(milliseconds: 300),
     Duration moveDuration = const Duration(milliseconds: 200),
     Offset begin = const Offset(0, 15),
     Curve curve = Curves.easeIn,
     Duration delay = const Duration(milliseconds: 200),
   }) {
-    return animate(delay: delay)
+    return animate(key: key, delay: delay)
         .fade(duration: fadeDuration, curve: curve)
         .move(duration: moveDuration, begin: begin, curve: curve);
   }
