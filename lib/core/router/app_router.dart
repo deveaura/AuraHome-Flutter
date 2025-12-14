@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../features/auth/auth.dart';
+import '../../features/device/device.dart';
+import '../../features/home/domain/entities/device.dart';
 import '../../features/home/home.dart';
 import '../../features/home/presentation/cubit/home_cubit.dart';
 import '../../features/notifications/presentation/pages/notifications_page.dart';

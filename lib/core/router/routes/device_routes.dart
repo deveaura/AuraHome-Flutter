@@ -6,7 +6,19 @@ RouteBase _deviceRoutes() => ShellRoute(
     GoRoute(
       path: AppRoutes.deviceDetails,
       name: AppRoutes.deviceDetails,
-      pageBuilder: TransitionFactory.slidingPageBuilder(child: Placeholder()),
+      pageBuilder: (context, state) {
+        return TransitionFactory.slideTransitionPage(
+          state: state,
+          child: DevicePage(device: state.extra as Device),
+        );
+      },
+      redirect: (context, state) {
+        final device = state.extra as Device?;
+        if (device == null) {
+          return '/${AppRoutes.home}';
+        }
+        return null;
+      },
     ),
   ],
 );

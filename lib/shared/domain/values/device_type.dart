@@ -54,4 +54,22 @@ enum DeviceType {
     }
     return null;
   }
+
+  T when<T>({
+    required T Function() dlp,
+    required T Function() dgp,
+    required T Function() tep,
+    required T Function() gtp,
+  }) {
+    switch (this) {
+      case DeviceType.dlp:
+        return dlp();
+      case DeviceType.dgp:
+        return dgp();
+      case DeviceType.tep:
+        return tep();
+      case DeviceType.gtp:
+        return gtp();
+    }
+  }
 }

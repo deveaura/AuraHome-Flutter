@@ -101,6 +101,29 @@ class ApiService {
     );
   }
 
+  static Future<Response> patch({
+    required String url,
+    dynamic data,
+    Map<String, dynamic>? queryParameters,
+    Options? options,
+  }) async {
+    return await _dio.patch(
+      url,
+      queryParameters: queryParameters,
+      options:
+          options ??
+          Options(
+            contentType: (data == null)
+                ? null
+                : (data is FormData)
+                ? 'multipart/form-data'
+                : 'application/json',
+            headers: {'Accept': 'application/json'},
+          ),
+      data: data,
+    );
+  }
+
   static Future<Response> delete({
     required String url,
     Map<String, dynamic>? queryParameters,

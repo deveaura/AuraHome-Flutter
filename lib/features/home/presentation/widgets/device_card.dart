@@ -15,6 +15,10 @@ class _DeviceCard extends StatelessWidget {
     }
   }
 
+  void onTap(BuildContext context) {
+    context.goNamed(AppRoutes.deviceDetails, extra: device);
+  }
+
   GridTile _buildGridTile(BuildContext context) {
     return GridTile(
       child: Material(
@@ -31,7 +35,7 @@ class _DeviceCard extends StatelessWidget {
           ),
         ),
         child: InkWell(
-          onTap: () {},
+          onTap: () => onTap(context),
           child: Padding(
             padding: EdgeInsets.all(16.r),
             child: Column(
@@ -53,7 +57,7 @@ class _DeviceCard extends StatelessWidget {
 
   ListTile _buildListTile(BuildContext context) {
     return ListTile(
-      onTap: () {},
+      onTap: () => onTap(context),
       contentPadding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 16.w),
       dense: true,
       shape: RoundedRectangleBorder(
