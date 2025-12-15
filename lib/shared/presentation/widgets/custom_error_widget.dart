@@ -1,22 +1,29 @@
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/theme/app_styles.dart';
 
 class CustomErrorWidget extends StatelessWidget {
+  final double maxHeight;
+  final double maxWidth;
   final String title, description;
-  final String svgIcon;
+  final IconData icon;
+  final Color? color;
+  final Color? backgroundColor;
   final VoidCallback? onRetry;
 
   const CustomErrorWidget({
     super.key,
-    this.svgIcon = VectorAsset.sadFace,
+    this.maxHeight = 200,
+    this.maxWidth = 280,
+    this.icon = LucideIcons.memoryStick,
     this.title = AppStrings.errorOccurred,
     this.description = AppStrings.unexpectedError,
+    this.color,
+    this.backgroundColor,
     this.onRetry,
   });
 
@@ -24,58 +31,90 @@ class CustomErrorWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Container(
-        constraints: BoxConstraints(maxWidth: 280.w),
+        constraints: BoxConstraints(maxWidth: maxWidth, maxHeight: maxHeight),
         padding: EdgeInsets.all(2.5.r),
         clipBehavior: Clip.hardEdge,
         decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.surface,
+          color: backgroundColor ?? Theme.of(context).colorScheme.surface,
           borderRadius: BorderRadius.circular(12.r),
         ),
-        child: DottedBorder(
-          options: RoundedRectDottedBorderOptions(
-            radius: Radius.circular(12.r),
-            color: Theme.of(context).colorScheme.onSurface,
-            dashPattern: [6, 3],
-          ),
-          child: Padding(
-            padding: EdgeInsets.all(20.r),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                SvgPicture.asset(
-                  VectorAsset.sadFace,
-                  height: 36.sp,
-                  width: 36.sp,
-                  colorFilter: ColorFilter.mode(
-                    Theme.of(
-                      context,
-                    ).colorScheme.onSurface.withValues(alpha: 0.5),
-                    BlendMode.srcIn,
-                  ),
-                ),
-                6.verticalSpace,
-                Text(
-                  title,
-                  style: AppStyles.f18w700.copyWith(
-                    color: Theme.of(context).colorScheme.primary,
-                  ),
-                ),
-                if (description.isNotEmpty) ...[
-                  3.verticalSpace,
-                  Text(
-                    description,
-                    textAlign: TextAlign.center,
-                    style: AppStyles.f16w400.copyWith(
-                      color: Theme.of(
-                        context,
-                      ).colorScheme.onSurface.withValues(alpha: 0.7),
-                    ),
-                  ),
-                ],
+        child: _buildDottedBorder(context),
+      ),
+    );
+  }
+
+  DottedBorder _buildDottedBorder(BuildContext context) {
+    return DottedBorder(
+      options: RoundedRectDottedBorderOptions(
+        radius: Radius.circular(12.r),
+        color: color ?? Theme.of(context).colorScheme.onSurface,
+        dashPattern: [6, 3],
+      ),
+      child: Padding(
+        padding: EdgeInsets.all(20.r),
+        child: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _buildIcon(context),
+              6.verticalSpace,
+              _buildTitleText(context),
+              if (description.isNotEmpty) ...[
+                3.verticalSpace,
+                _buildDescriptionText(context),
               ],
-            ),
+              if (onRetry != null) ...[
+                16.verticalSpace,
+                _buildRetryButton(context),
+              ],
+            ],
           ),
         ),
+      ),
+    );
+  }
+
+  Icon _buildIcon(BuildContext context) {
+    return Icon(
+      icon,
+      size: 36.sp,
+      color:
+          color?.withValues(alpha: 0.5) ??
+          Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
+    );
+  }
+
+  Text _buildTitleText(BuildContext context) {
+    return Text(
+      title,
+      style: AppStyles.f18w700.copyWith(
+        color: color ?? Theme.of(context).colorScheme.onSurface,
+      ),
+    );
+  }
+
+  Text _buildDescriptionText(BuildContext context) {
+    return Text(
+      description,
+      textAlign: TextAlign.center,
+      style: AppStyles.f16w400.copyWith(
+        color:
+            color?.withValues(alpha: 0.7) ??
+            Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
+      ),
+    );
+  }
+
+  Widget _buildRetryButton(BuildContext context) {
+    return ElevatedButton.icon(
+      onPressed: onRetry,
+      icon: Icon(Icons.refresh, size: 18.sp),
+      label: Text(AppStrings.retry),
+      style: ElevatedButton.styleFrom(
+        backgroundColor: Theme.of(context).colorScheme.primary,
+        foregroundColor: Theme.of(context).colorScheme.onPrimary,
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
       ),
     );
   }

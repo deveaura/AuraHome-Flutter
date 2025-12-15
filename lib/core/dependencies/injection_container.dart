@@ -9,6 +9,7 @@ import '../constants/app_preferences.dart';
 import '../database/app_database.dart';
 import '../network/auth_interceptor.dart';
 import '../services/api_service.dart';
+import '../services/mqtt_service.dart';
 import '../services/notifications_service.dart';
 import '../../features/auth/auth.dart';
 import '../../features/notifications/data/datasources/notifications_local_datasource.dart';
@@ -23,12 +24,24 @@ import '../../features/home/data/datasources/devices_remote_datasource.dart';
 import '../../features/home/data/repositories/devices_repository_impl.dart';
 import '../../features/home/domain/repositories/devices_repository.dart';
 import '../../features/home/domain/usecases/get_devices.dart';
+// Device feature
+import '../../features/device/data/datasources/device_mqtt_datasource.dart';
+import '../../features/device/data/datasources/device_remote_datasource.dart';
+import '../../features/device/data/repositories/device_repository_impl.dart';
+import '../../features/device/domain/repositories/device_repository.dart';
+import '../../features/device/domain/usecases/connect_to_mqtt.dart';
+import '../../features/device/domain/usecases/disconnect_from_mqtt.dart';
+import '../../features/device/domain/usecases/publish_control_command.dart';
+import '../../features/device/domain/usecases/subscribe_to_sensor.dart';
+import '../../features/device/domain/usecases/update_device_location.dart';
+import '../../features/device/presentation/cubit/device_cubit.dart';
 import '../../shared/presentation/cubit/theme/theme_cubit.dart';
 
 part 'auth_dependencies.dart';
 part 'core_dependencies.dart';
 part 'notifications_dependencies.dart';
 part 'home_dependencies.dart';
+part 'device_dependencies.dart';
 
 /// global getIt
 final getIt = GetIt.instance;
@@ -82,4 +95,7 @@ Future<void> init() async {
 
   // Home feature dependencies
   await initHomeDependencies();
+
+  // Device feature dependencies
+  await initDeviceDependencies();
 }

@@ -302,4 +302,56 @@ class AppStrings {
   static const minutesAgo = "minutes ago";
   static const minuteAgo = "minute ago";
   static const justNow = "Just now";
+
+  // Device Details strings
+  static const currentReading = "Current Reading";
+  static const temperatureReading = "Temperature Reading";
+  static const deviceLocation = "Device Location";
+  static const customizeDeviceLocationDescription =
+      "Customize the name and location of this device";
+  static const sensorStatusNormal = "normal";
+  static const sensorStatusWarning = "warning";
+  static const sensorStatusCritical = "critical";
+  static const update = "Update";
+  static const ppm = "ppm";
+  static const celsiusDegree = "°C";
+  static const doorLock = "Door Lock";
+  static const locked = "Locked";
+  static const unlocked = "Unlocked";
+  static const unlockDoor = "Unlock Door";
+  static const lockDoor = "Lock Door";
+  static const errorSendingCommand = "Error sending command";
+  static const voiceDetection = "Voice Detection";
+  static const listeningForWakeWord = "Listening for wake word";
+  static const detectionActive = "Detection Active";
+  static const wakeWordConfiguration = "Wake Word Configuration";
+  static const wakeWord = "Wake Word";
+  static const emergency = "Emergency";
+  static const chooseEasyWakeWord =
+      "Choose a word that's easy to say in an emergency";
+  static const testWakeWordDescription =
+      "Test your wake word by speaking clearly into your device";
+  static const testWakeWord = "Test Wake Word";
+  static const detectionSensitivity = "Detection Sensitivity";
+  static const microphoneSensitivity = "Microphone Sensitivity";
+  static const lessSensitive = "Less sensitive";
+  static const moreSensitive = "More sensitive";
+  static const sensitivityWarning =
+      "Higher sensitivity may increase false positives. Test your settings regularly.";
+  static const manualEmergencyAlert = "Manual Emergency Alert";
+  static const sendEmergencyAlertDescription =
+      "Send an immediate emergency notification to all administrators and emergency contacts";
+  static const sendEmergencyAlert = "Send Emergency Alert";
+  static const aiDetection = "AI Detection";
+  static const faceAndThreatRecognition = "Face & threat recognition";
+  static const faceRecognition = "Face Recognition";
+  static const weaponDetection = "Weapon Detection";
+  static const maskDetection = "Mask Detection";
+  static const active = "Active";
+  static const detectionSchedule = "Detection Schedule";
+  static const setActiveHoursForAI = "Set active hours for AI modules";
+  static const startTime = "Start Time";
+  static const endTime = "End Time";
+  static const aiModulesAutoActivate =
+      "AI modules will automatically activate during scheduled hours. Processing happens locally on your Raspberry Pi 5.";
 }

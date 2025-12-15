@@ -192,13 +192,8 @@ class _DevicesSection extends StatelessWidget {
     );
   }
 
-  Text _buildErrorWidget(String errorMessage, BuildContext context) {
-    return Text(
-      errorMessage,
-      style: AppStyles.f14w400.copyWith(
-        color: Theme.of(context).colorScheme.error,
-      ),
-    );
+  Widget _buildErrorWidget(String errorMessage, BuildContext context) {
+    return CustomErrorWidget(description: errorMessage);
   }
 }
 

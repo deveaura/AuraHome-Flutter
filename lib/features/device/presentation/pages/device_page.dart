@@ -1,33 +1,81 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../../../core/constants/app_strings.dart';
+import '../../../../core/dependencies/injection_container.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_styles.dart';
 import '../../../home/domain/entities/device.dart';
+import '../cubit/device_cubit.dart';
 
+part 'device_location_widget.dart';
 part 'dgp_view.dart';
 part 'dlp_view.dart';
 part 'gtp_view.dart';
+part 'sensor_status.dart';
 part 'tep_view.dart';
 
-class DevicePage extends StatelessWidget {
+class DevicePage extends StatefulWidget {
   final Device device;
 
   const DevicePage({super.key, required this.device});
 
   @override
+  State<DevicePage> createState() => _DevicePageState();
+}
+
+class _DevicePageState extends State<DevicePage> {
+  late String _currentLocation;
+
+  @override
+  void initState() {
+    super.initState();
+    _currentLocation = widget.device.location;
+  }
+
+  /// Updates the current location and rebuilds the AppBar
+  void _updateLocation(String newLocation) {
+    setState(() {
+      _currentLocation = newLocation;
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: _buildAppBar(context),
-      body: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
-          child: device.type.when(
-            dgp: () => DGPView(),
-            dlp: () => DLPView(),
-            gtp: () => GTPView(),
-            tep: () => TEPView(),
+    return BlocProvider(
+      create: (context) {
+        final cubit = getIt<DeviceCubit>();
+        // Connect to MQTT with device token as client ID
+        cubit.connectMqtt(widget.device.deviceToken);
+        return cubit;
+      },
+      child: Scaffold(
+        appBar: _buildAppBar(context),
+        body: SafeArea(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            child: widget.device.type.when(
+              dgp: () => DGPView(
+                device: widget.device,
+                onLocationUpdated: _updateLocation,
+              ),
+              dlp: () => DLPView(
+                device: widget.device,
+                onLocationUpdated: _updateLocation,
+              ),
+              gtp: () => GTPView(
+                device: widget.device,
+                onLocationUpdated: _updateLocation,
+              ),
+              tep: () => TEPView(
+                device: widget.device,
+                onLocationUpdated: _updateLocation,
+              ),
+            ),
           ),
         ),
       ),
@@ -39,7 +87,7 @@ class DevicePage extends StatelessWidget {
       centerTitle: true,
       actionsPadding: EdgeInsetsDirectional.only(end: 16.w),
       title: Text(
-        device.location,
+        _currentLocation,
         style: AppStyles.f20w600.copyWith(
           color: Theme.of(context).colorScheme.onSurface,
         ),

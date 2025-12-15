@@ -9,6 +9,7 @@ import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../core/constants/app_routes.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_styles.dart';
+import '../../../../shared/presentation/widgets/custom_error_widget.dart';
 import '../../domain/entities/device.dart';
 import '../cubit/home_cubit.dart';
 import '../mocks/mock_devices.dart';

@@ -16,6 +16,7 @@ dependencies:
 
   # Networking & API Related
   dio: ^5.9.0
+  mqtt_client: ^10.11.3
 
   # Storage & Preferences
   flutter_secure_storage: ^9.2.4
