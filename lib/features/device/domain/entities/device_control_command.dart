@@ -1,7 +1,7 @@
 class DeviceControlCommand {
   final String controlId;
   final String type;
-  final Map<String, dynamic> command;
+  final String command;
 
   DeviceControlCommand({
     required this.controlId,

@@ -38,10 +38,14 @@ class DeviceRepositoryImpl implements DeviceRepository {
   }
 
   @override
-  TaskEither<Failure, bool> connectToMqtt(String clientId) {
+  TaskEither<Failure, bool> connectToMqtt(
+    String clientId,
+    String username,
+    String password,
+  ) {
     return TaskEither.tryCatch(
       () async {
-        return await _mqttDataSource.connect(clientId);
+        return await _mqttDataSource.connect(clientId, username, password);
       },
       (error, stackTrace) {
         logger.severe('[MQTT] Failed to connect to MQTT', error, stackTrace);

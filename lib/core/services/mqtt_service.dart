@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'dart:convert';
+import 'dart:io';
 
 import 'package:mqtt_client/mqtt_client.dart';
 import 'package:mqtt_client/mqtt_server_client.dart';
@@ -9,8 +9,10 @@ import '../utilities/logger.dart';
 /// MQTT service for managing connection, subscriptions, and publishing
 class MqttService {
   late MqttServerClient _client;
-  final String _serverUrl = 'dev.aurahome.deveaura.com';
-  final int _port = 1883;
+  final String _serverUrl = 'mqtt.deveaura.com';
+  final int _port = 8883;
+  final String _username;
+  final String _password;
   final String _clientId;
 
   bool _isConnected = false;
@@ -24,7 +26,13 @@ class MqttService {
   Stream<MqttReceivedMessage<MqttMessage>> get messageStream =>
       _messageController.stream;
 
-  MqttService({required String clientId}) : _clientId = clientId {
+  MqttService({
+    required String clientId,
+    required String username,
+    required String password,
+  }) : _clientId = clientId,
+       _username = username,
+       _password = password {
     _initializeClient();
   }
 
@@ -33,7 +41,15 @@ class MqttService {
     _client.logging(on: false);
     _client.setProtocolV311();
     _client.keepAlivePeriod = 20;
-    _client.connectTimeoutPeriod = 5000;
+    _client.connectTimeoutPeriod = 10000;
+    _client.autoReconnect = true; // Enable auto-reconnect for production
+
+    // Enable secure connection for port 8883
+    _client.secure = true;
+    _client.securityContext = SecurityContext.defaultContext;
+
+    // Accept self-signed certificates (for testing)
+    _client.onBadCertificate = (dynamic certificate) => true;
 
     _client.onDisconnected = _onDisconnected;
     _client.onConnected = _onConnected;
@@ -43,15 +59,17 @@ class MqttService {
   /// Connect to the MQTT broker
   Future<bool> connect() async {
     final connMessage = MqttConnectMessage()
+        .authenticateAs(_username, _password)
         .withClientIdentifier(_clientId)
-        .startClean()
-        .withWillQos(MqttQos.atLeastOnce);
+        .keepAliveFor(20)
+        .startClean();
 
     _client.connectionMessage = connMessage;
 
     try {
       logger.info('MqttService: Connecting to $_serverUrl:$_port...');
-      await _client.connect();
+      logger.info('MqttService: ClientId: $_clientId, Username: $_username');
+      await _client.connect(_username, _password);
 
       if (_client.connectionStatus!.state == MqttConnectionState.connected) {
         logger.info('MqttService: Connected successfully');
@@ -122,7 +140,7 @@ class MqttService {
   /// Publish a message to a topic
   void publish(
     String topic,
-    Map<String, dynamic> payload, {
+    String payload, {
     MqttQos qos = MqttQos.atLeastOnce,
   }) {
     if (!_isConnected) {
@@ -131,14 +149,14 @@ class MqttService {
     }
 
     final builder = MqttClientPayloadBuilder();
-    builder.addString(jsonEncode(payload));
+    builder.addString(payload);
 
     logger.info('MqttService: Publishing to topic: $topic, payload: $payload');
     _client.publishMessage(topic, qos, builder.payload!);
   }
 
   /// Get messages for a specific topic
-  Stream<Map<String, dynamic>> getMessagesForTopic(String topic) {
+  Stream<String> getMessagesForTopic(String topic) {
     return messageStream.where((message) => message.topic == topic).map((
       message,
     ) {
@@ -146,13 +164,7 @@ class MqttService {
       final payloadString = MqttPublishPayload.bytesToStringAsString(
         payload.payload.message,
       );
-
-      try {
-        return jsonDecode(payloadString) as Map<String, dynamic>;
-      } catch (e) {
-        logger.severe('MqttService: Error decoding payload - $e');
-        return <String, dynamic>{};
-      }
+      return payloadString;
     });
   }
 

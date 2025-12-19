@@ -420,6 +420,10 @@ class NotificationsService with WidgetsBindingObserver {
       ),
     );
 
+    // Disable automatic analytics collection to prevent "analytics library is missing" warning
+    await instance.messaging.setAutoInitEnabled(false);
+    await instance.messaging.setDeliveryMetricsExportToBigQuery(false);
+
     await instance._requestPermission();
     // Disable automatic foreground notification display by Firebase
     // We'll handle all notifications manually via flutter_local_notifications

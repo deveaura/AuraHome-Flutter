@@ -13,7 +13,7 @@ import '../../../../../core/dependencies/injection_container.dart';
 import '../../../../../core/theme/app_styles.dart';
 import '../../../../../shared/presentation/widgets/app_toast.dart';
 import '../../../domain/entities/login_result/login_result.dart';
-import '../../cubit/auth_cubit.dart';
+import '../../cubit/auth/auth_cubit.dart';
 import '../../widgets/auth_elevated_button.dart';
 
 class _BackupCodeFormatter extends TextInputFormatter {

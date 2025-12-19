@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../../../../core/utilities/logger.dart';
 import '../../domain/entities/device_control_command.dart';
 import '../../domain/entities/sensor_reading.dart';
 import '../../domain/usecases/connect_to_mqtt.dart';
@@ -53,21 +54,32 @@ class DeviceCubit extends Cubit<DeviceState> {
   }
 
   /// Connect to MQTT broker
-  Future<void> connectMqtt(String clientId) async {
+  Future<void> connectMqtt(
+    String clientId,
+    String username,
+    String password,
+  ) async {
+    logger.info('[DeviceCubit] Connecting to MQTT...');
     emit(const DeviceState.mqttConnecting());
-    final result = await _connectToMqtt(clientId).run();
+    final result = await _connectToMqtt(clientId, username, password).run();
 
     if (isClosed) return;
 
-    result.fold((failure) => emit(DeviceState.mqttError(failure.toString())), (
-      connected,
-    ) {
-      if (connected) {
-        emit(const DeviceState.mqttConnected());
-      } else {
-        emit(const DeviceState.mqttError('Failed to connect to MQTT'));
-      }
-    });
+    result.fold(
+      (failure) {
+        logger.severe('[DeviceCubit] MQTT connection failed: $failure');
+        emit(DeviceState.mqttError(failure.toString()));
+      },
+      (connected) {
+        if (connected) {
+          logger.info('[DeviceCubit] MQTT connected successfully');
+          emit(const DeviceState.mqttConnected());
+        } else {
+          logger.warning('[DeviceCubit] MQTT connection returned false');
+          emit(const DeviceState.mqttError('Failed to connect to MQTT'));
+        }
+      },
+    );
   }
 
   /// Disconnect from MQTT broker
@@ -96,6 +108,9 @@ class DeviceCubit extends Cubit<DeviceState> {
     required String sensorType,
     required String unit,
   }) async {
+    logger.info(
+      '[DeviceCubit] Subscribing to sensor: $sensorId, topic: $mqttTopic',
+    );
     final result = await _subscribeToSensor(
       mqttTopic: mqttTopic,
       sensorId: sensorId,
@@ -105,32 +120,43 @@ class DeviceCubit extends Cubit<DeviceState> {
 
     if (isClosed) return;
 
-    result.fold((failure) => emit(DeviceState.mqttError(failure.toString())), (
-      stream,
-    ) {
-      // Cancel existing subscription if any
-      _sensorSubscriptions[sensorId]?.cancel();
+    result.fold(
+      (failure) {
+        logger.severe(
+          '[DeviceCubit] Subscription failed for $sensorId: $failure',
+        );
+        emit(DeviceState.mqttError(failure.toString()));
+      },
+      (stream) {
+        logger.info('[DeviceCubit] Successfully subscribed to $sensorId');
+        // Cancel existing subscription if any
+        _sensorSubscriptions[sensorId]?.cancel();
 
-      // Subscribe to the sensor reading stream
-      _sensorSubscriptions[sensorId] = stream.listen(
-        (reading) {
-          _latestReadings[sensorId] = reading;
-          if (!isClosed) {
-            emit(
-              DeviceState.sensorReadingReceived(
-                sensorId: sensorId,
-                reading: reading,
-              ),
+        // Subscribe to the sensor reading stream
+        _sensorSubscriptions[sensorId] = stream.listen(
+          (reading) {
+            logger.fine(
+              '[DeviceCubit] Received reading for $sensorId: ${reading.value}',
             );
-          }
-        },
-        onError: (error) {
-          if (!isClosed) {
-            emit(DeviceState.mqttError('Sensor error: $error'));
-          }
-        },
-      );
-    });
+            _latestReadings[sensorId] = reading;
+            if (!isClosed) {
+              emit(
+                DeviceState.sensorReadingReceived(
+                  sensorId: sensorId,
+                  reading: reading,
+                ),
+              );
+            }
+          },
+          onError: (error) {
+            logger.warning('[DeviceCubit] Sensor error for $sensorId: $error');
+            if (!isClosed) {
+              emit(DeviceState.mqttError('Sensor error: $error'));
+            }
+          },
+        );
+      },
+    );
   }
 
   /// Publish a control command to a device
@@ -138,7 +164,7 @@ class DeviceCubit extends Cubit<DeviceState> {
     required String mqttTopic,
     required String controlId,
     required String controlType,
-    required Map<String, dynamic> command,
+    required String command,
   }) async {
     final controlCommand = DeviceControlCommand(
       controlId: controlId,

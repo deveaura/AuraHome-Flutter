@@ -8,7 +8,11 @@ class ConnectToMqtt {
 
   ConnectToMqtt(this._repository);
 
-  TaskEither<Failure, bool> call(String clientId) {
-    return _repository.connectToMqtt(clientId);
+  TaskEither<Failure, bool> call(
+    String clientId,
+    String username,
+    String password,
+  ) {
+    return _repository.connectToMqtt(clientId, username, password);
   }
 }

@@ -1,11 +1,12 @@
 import '../../../../core/services/mqtt_service.dart';
+import '../../../../core/utilities/logger.dart';
 import '../../domain/entities/device_control_command.dart';
 import '../../domain/entities/sensor_reading.dart';
 import '../models/device_control_command_model/device_control_command_model.dart';
 
 abstract class DeviceMqttDataSource {
   /// Connect to MQTT broker
-  Future<bool> connect(String clientId);
+  Future<bool> connect(String clientId, String username, String password);
 
   /// Disconnect from MQTT broker
   void disconnect();
@@ -32,18 +33,27 @@ abstract class DeviceMqttDataSource {
 }
 
 class DeviceMqttDataSourceImpl implements DeviceMqttDataSource {
-  final MqttService _mqttService;
+  MqttService? _mqttService;
 
-  DeviceMqttDataSourceImpl(this._mqttService);
+  DeviceMqttDataSourceImpl();
 
   @override
-  Future<bool> connect(String clientId) async {
-    return await _mqttService.connect();
+  Future<bool> connect(
+    String clientId,
+    String username,
+    String password,
+  ) async {
+    _mqttService = MqttService(
+      clientId: clientId,
+      username: username,
+      password: password,
+    );
+    return await _mqttService!.connect();
   }
 
   @override
   void disconnect() {
-    _mqttService.disconnect();
+    _mqttService?.disconnect();
   }
 
   @override
@@ -53,31 +63,34 @@ class DeviceMqttDataSourceImpl implements DeviceMqttDataSource {
     required String sensorType,
     required String unit,
   }) {
-    _mqttService.subscribe(mqttTopic);
+    logger.info(
+      '[DeviceMqttDataSource] Subscribing to topic: $mqttTopic for sensor: $sensorId',
+    );
+    _mqttService!.subscribe(mqttTopic);
 
-    return _mqttService.getMessagesForTopic(mqttTopic).map((payload) {
-      // Expected payload format: {"value": 12.5, "timestamp": "2025-12-15T10:30:00Z"}
-      // Or simplified: {"value": 12.5}
-      final value = payload['value'] as num? ?? 0.0;
-      final timestampStr = payload['timestamp'] as String?;
-
-      DateTime timestamp;
-      if (timestampStr != null) {
-        try {
-          timestamp = DateTime.parse(timestampStr);
-        } catch (_) {
-          timestamp = DateTime.now();
-        }
-      } else {
-        timestamp = DateTime.now();
+    return _mqttService!.getMessagesForTopic(mqttTopic).map((payloadString) {
+      logger.fine(
+        '[DeviceMqttDataSource] Received message on $mqttTopic: $payloadString',
+      );
+      // Expected payload format: raw number string like "470" or "23.5"
+      double value;
+      try {
+        value = double.parse(payloadString.trim());
+        logger.fine('[DeviceMqttDataSource] Parsed value: $value');
+      } catch (e) {
+        logger.warning(
+          '[DeviceMqttDataSource] Failed to parse "$payloadString": $e',
+        );
+        // If parsing fails, default to 0.0
+        value = 0.0;
       }
 
       return SensorReading(
         sensorId: sensorId,
         type: sensorType,
-        value: value.toDouble(),
+        value: value,
         unit: unit,
-        timestamp: timestamp,
+        timestamp: DateTime.now(),
       );
     });
   }
@@ -88,16 +101,16 @@ class DeviceMqttDataSourceImpl implements DeviceMqttDataSource {
     required DeviceControlCommand command,
   }) {
     final model = DeviceControlCommandModel.fromEntity(command);
-    _mqttService.publish(mqttTopic, model.toJson());
+    _mqttService!.publish(mqttTopic, model.toPayload());
   }
 
   @override
   void unsubscribeFromTopic(String mqttTopic) {
-    _mqttService.unsubscribe(mqttTopic);
+    _mqttService?.unsubscribe(mqttTopic);
   }
 
   @override
   Stream<bool> getConnectionStatus() {
-    return _mqttService.connectionStream;
+    return _mqttService?.connectionStream ?? Stream.value(false);
   }
 }

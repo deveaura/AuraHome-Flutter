@@ -9,16 +9,19 @@ import 'package:flutter_svg/svg.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../../core/constants/app_assets.dart';
+import '../../../../../core/constants/app_preferences.dart';
 import '../../../../../core/constants/app_routes.dart';
 import '../../../../../core/constants/app_strings.dart';
 import '../../../../../core/theme/app_styles.dart';
 import '../../../../../core/dependencies/injection_container.dart';
+import '../../../../../shared/presentation/cubit/session/session_cubit.dart';
 import '../../../../../shared/presentation/cubit/theme/theme_cubit.dart';
 import '../../../../../shared/presentation/widgets/app_toast.dart';
 import '../../../domain/entities/login_result/login_result.dart';
-import '../../cubit/auth_cubit.dart';
+import '../../cubit/auth/auth_cubit.dart';
 import '../../widgets/auth_elevated_button.dart';
 import '../../widgets/auth_text_form_field.dart';
 
@@ -88,7 +91,7 @@ class _LoginPageState extends State<LoginPage> {
                     },
                   );
                 },
-                authenticated: (user, tokens) {
+                authenticated: (user, tokens) async {
                   // Check if user requires password change
                   if (user.requiresPasswordChange &&
                       _lastUsedPassword != null) {
@@ -98,7 +101,17 @@ class _LoginPageState extends State<LoginPage> {
                     );
                     return;
                   }
-                  context.goNamed(AppRoutes.home);
+
+                  await context.read<SessionCubit>().init();
+
+                  // Only set redirect flag if user doesn't require password change
+                  // If they need to change password, they should stay in login flow
+                  await getIt<SharedPreferencesWithCache>().setBool(
+                    AppPreferences.shouldRedirectToHome,
+                    true,
+                  );
+
+                  if (context.mounted) context.goNamed(AppRoutes.home);
                 },
                 orElse: () {},
               );

@@ -3,7 +3,7 @@ import '../../../domain/entities/device_control_command.dart';
 class DeviceControlCommandModel {
   final String controlId;
   final String type;
-  final Map<String, dynamic> command;
+  final String command;
 
   DeviceControlCommandModel({
     required this.controlId,
@@ -11,7 +11,7 @@ class DeviceControlCommandModel {
     required this.command,
   });
 
-  Map<String, dynamic> toJson() {
+  String toPayload() {
     return command;
   }
 

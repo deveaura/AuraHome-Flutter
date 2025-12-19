@@ -22,7 +22,7 @@ export 'domain/usecases/update_fcm_token.dart';
 export 'domain/entities/login_result/login_result.dart';
 export 'domain/entities/otp_result/otp_result.dart';
 export 'domain/entities/enable_2fa_result/enable_2fa_result.dart';
-export 'presentation/cubit/auth_cubit.dart';
+export 'presentation/cubit/auth/auth_cubit.dart';
 export 'presentation/cubit/forgot_password/forgot_password_cubit.dart';
 export 'presentation/cubit/change_password/change_password_cubit.dart';
 export 'presentation/pages/login/login_page.dart';

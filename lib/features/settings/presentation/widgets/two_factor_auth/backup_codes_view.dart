@@ -632,8 +632,12 @@ class _CodeItem extends StatelessWidget {
       height: 56.h,
       padding: EdgeInsets.symmetric(horizontal: 12.w),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.2),
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(10.r),
+        border: Border.all(
+          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.1),
+          width: 1.r,
+        ),
       ),
       child: Row(
         children: [
@@ -645,7 +649,7 @@ class _CodeItem extends StatelessWidget {
                 color: Theme.of(
                   context,
                 ).colorScheme.onSurface.withValues(alpha: 0.1),
-                width: 0.8.r,
+                width: 1.r,
               ),
               borderRadius: BorderRadius.circular(6.8.r),
             ),
@@ -697,7 +701,7 @@ class _HowToStep extends StatelessWidget {
             child: Text(
               number.toString(),
               style: AppStyles.f14w400.copyWith(
-                color: Theme.of(context).colorScheme.surface,
+                color: Theme.of(context).colorScheme.onSurface,
               ),
             ),
           ),

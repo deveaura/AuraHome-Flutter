@@ -5,19 +5,19 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../../../core/constants/app_preferences.dart';
-import '../../../../core/dependencies/injection_container.dart';
-import '../../../../core/error/failure.dart';
-import '../../../../core/services/notifications_service.dart';
-import '../../../../core/utilities/logger.dart';
-import '../../domain/entities/auth_tokens/auth_tokens.dart';
-import '../../domain/entities/login_result/login_result.dart';
-import '../../domain/entities/user/user.dart';
-import '../../domain/usecases/login_user.dart';
-import '../../domain/usecases/send_email_otp.dart';
-import '../../domain/usecases/update_fcm_token.dart';
-import '../../domain/usecases/verify_email.dart';
-import '../../domain/usecases/verify_2fa.dart';
+import '../../../../../core/constants/app_preferences.dart';
+import '../../../../../core/dependencies/injection_container.dart';
+import '../../../../../core/error/failure.dart';
+import '../../../../../core/services/notifications_service.dart';
+import '../../../../../core/utilities/logger.dart';
+import '../../../domain/entities/auth_tokens/auth_tokens.dart';
+import '../../../domain/entities/login_result/login_result.dart';
+import '../../../domain/entities/user/user.dart';
+import '../../../domain/usecases/login_user.dart';
+import '../../../domain/usecases/send_email_otp.dart';
+import '../../../domain/usecases/update_fcm_token.dart';
+import '../../../domain/usecases/verify_email.dart';
+import '../../../domain/usecases/verify_2fa.dart';
 
 part 'auth_state.dart';
 part 'auth_cubit.freezed.dart';
@@ -113,14 +113,6 @@ class AuthCubit extends Cubit<AuthState> {
             // Subscribe to user-specific FCM topic
             await _subscribeToUserTopic(user);
 
-            // Only set redirect flag if user doesn't require password change
-            // If they need to change password, they should stay in login flow
-            if (!user.requiresPasswordChange) {
-              await getIt<SharedPreferencesWithCache>().setBool(
-                AppPreferences.shouldRedirectToHome,
-                true,
-              );
-            }
             emit(AuthState.authenticated(user: user, tokens: tokens));
           },
           twoFactorRequired: (userId, twoFactorMethod, message) {

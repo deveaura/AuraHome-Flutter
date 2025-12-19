@@ -1,14 +1,18 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/dependencies/injection_container.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_styles.dart';
+import '../../../../shared/presentation/cubit/session/session_cubit.dart';
 import '../../../home/domain/entities/device.dart';
 import '../cubit/device_cubit.dart';
 
@@ -49,8 +53,17 @@ class _DevicePageState extends State<DevicePage> {
     return BlocProvider(
       create: (context) {
         final cubit = getIt<DeviceCubit>();
-        // Connect to MQTT with device token as client ID
-        cubit.connectMqtt(widget.device.deviceToken);
+        // Get authenticated user from SessionCubit
+        final sessionState = context.read<SessionCubit>().state;
+        sessionState.maybeWhen(
+          authenticated: (user) {
+            // Connect to MQTT with user's credentials
+            final clientId =
+                'flutter_client_${DateTime.now().millisecondsSinceEpoch}';
+            cubit.connectMqtt(clientId, user.mqttUsername, user.mqttPassword);
+          },
+          orElse: () {},
+        );
         return cubit;
       },
       child: Scaffold(

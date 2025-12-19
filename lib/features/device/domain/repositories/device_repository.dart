@@ -11,7 +11,11 @@ abstract class DeviceRepository {
   );
 
   /// Connect to MQTT broker
-  TaskEither<Failure, bool> connectToMqtt(String clientId);
+  TaskEither<Failure, bool> connectToMqtt(
+    String clientId,
+    String username,
+    String password,
+  );
 
   /// Disconnect from MQTT broker
   TaskEither<Failure, void> disconnectFromMqtt();

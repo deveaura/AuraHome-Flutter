@@ -14,9 +14,10 @@ import '../../../../../core/constants/app_strings.dart';
 import '../../../../../core/dependencies/injection_container.dart';
 import '../../../../../core/theme/app_styles.dart';
 import '../../../../../core/utilities/globals.dart';
+import '../../../../../shared/presentation/cubit/session/session_cubit.dart';
 import '../../../../../shared/presentation/widgets/app_toast.dart';
 import '../../../domain/entities/login_result/login_result.dart';
-import '../../cubit/auth_cubit.dart';
+import '../../cubit/auth/auth_cubit.dart';
 import '../../widgets/auth_elevated_button.dart';
 
 part '../../widgets/otp/cool_down_timer.dart';
@@ -107,6 +108,7 @@ class OtpVerificationPage extends StatelessWidget {
                     AppPreferences.shouldRedirectToHome,
                     true,
                   );
+
                   if (!context.mounted) return;
 
                   // Check if user requires password change
@@ -117,7 +119,17 @@ class OtpVerificationPage extends StatelessWidget {
                     );
                     return;
                   }
-                  context.goNamed(AppRoutes.home);
+
+                  await context.read<SessionCubit>().init();
+
+                  // Only set redirect flag if user doesn't require password change
+                  // If they need to change password, they should stay in login flow
+                  await getIt<SharedPreferencesWithCache>().setBool(
+                    AppPreferences.shouldRedirectToHome,
+                    true,
+                  );
+
+                  if (context.mounted) context.goNamed(AppRoutes.home);
                 },
                 orElse: () {},
               );

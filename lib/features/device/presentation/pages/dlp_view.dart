@@ -11,18 +11,49 @@ class DLPView extends StatefulWidget {
 }
 
 class _DLPViewState extends State<DLPView> {
-  bool _isLocked = true;
+  final ValueNotifier<int> _coolDownSeconds = ValueNotifier<int>(0);
+  Timer? _coolDownTimer;
+
+  @override
+  void dispose() {
+    _coolDownTimer?.cancel();
+    _coolDownSeconds.dispose();
+    super.dispose();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+  }
+
+  void _startCoolDown() {
+    _coolDownSeconds.value = 10;
+    _coolDownTimer?.cancel();
+    _coolDownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (_coolDownSeconds.value > 0) {
+        _coolDownSeconds.value--;
+      } else {
+        timer.cancel();
+        _coolDownTimer = null;
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<DeviceCubit, DeviceState>(
+    return BlocConsumer<DeviceCubit, DeviceState>(
+      buildWhen: (previous, current) => current.maybeWhen(
+        mqttConnecting: () => true,
+        mqttConnected: () => true,
+        controlCommandSent: () =>
+            false, // Don't rebuild on command sent, just listen
+        orElse: () => false,
+      ),
       listener: (context, state) {
         state.maybeWhen(
           controlCommandSent: () {
-            // Toggle lock state after successful command
-            setState(() {
-              _isLocked = !_isLocked;
-            });
+            // Start coolDown after successful command
+            _startCoolDown();
           },
           controlCommandError: (message) {
             ScaffoldMessenger.of(context).showSnackBar(
@@ -35,21 +66,32 @@ class _DLPViewState extends State<DLPView> {
           orElse: () {},
         );
       },
-      child: SingleChildScrollView(
-        child: Column(
-          children: [
-            SizedBox(height: 24.h),
-            _buildDoorLockCard(context),
-            SizedBox(height: 16.h),
-            _DeviceLocationWidget(
-              deviceId: widget.device.id,
-              initialLocation: widget.device.location,
-              onLocationUpdated: widget.onLocationUpdated,
+      builder: (context, state) {
+        // Show skeleton while connecting
+        final isLoading = state.maybeWhen(
+          mqttConnecting: () => true,
+          orElse: () => false,
+        );
+
+        return Skeletonizer(
+          enabled: isLoading,
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                SizedBox(height: 24.h),
+                _buildDoorLockCard(context),
+                SizedBox(height: 16.h),
+                _DeviceLocationWidget(
+                  deviceId: widget.device.id,
+                  initialLocation: widget.device.location,
+                  onLocationUpdated: widget.onLocationUpdated,
+                ),
+                SizedBox(height: 24.h),
+              ],
             ),
-            SizedBox(height: 24.h),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 
@@ -61,27 +103,24 @@ class _DLPViewState extends State<DLPView> {
       decoration: _buildCardDecoration(context),
       child: Column(
         children: [
-          _buildDoorLockStatus(context, _isLocked),
+          _buildDoorLockStatus(context),
           SizedBox(height: 40.h),
-          _buildDoorLockButton(context, _isLocked),
+          _buildDoorLockButton(context),
         ],
       ),
     );
   }
 
   /// Builds the door lock status section with title, status text and icon
-  Widget _buildDoorLockStatus(BuildContext context, bool isLocked) {
+  Widget _buildDoorLockStatus(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        _buildStatusText(context, isLocked),
-        _buildLockIcon(context, isLocked),
-      ],
+      children: [_buildStatusText(context), _buildLockIcon(context)],
     );
   }
 
-  /// Builds the status text section showing door lock title and locked/unlocked state
-  Widget _buildStatusText(BuildContext context, bool isLocked) {
+  /// Builds the status text section showing door lock title and locked state
+  Widget _buildStatusText(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -93,7 +132,7 @@ class _DLPViewState extends State<DLPView> {
         ),
         SizedBox(height: 4.h),
         Text(
-          isLocked ? AppStrings.locked : AppStrings.unlocked,
+          AppStrings.locked,
           style: AppStyles.f14w400.copyWith(
             color: Theme.of(
               context,
@@ -105,24 +144,26 @@ class _DLPViewState extends State<DLPView> {
   }
 
   /// Builds the circular lock icon with green background
-  Widget _buildLockIcon(BuildContext context, bool isLocked) {
-    return Container(
-      width: 64.w,
-      height: 64.w,
-      decoration: BoxDecoration(
-        color: AppColors.safeGreenColor.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(100.r),
-      ),
-      child: Icon(
-        isLocked ? LucideIcons.lock : LucideIcons.lockOpen,
-        color: AppColors.safeGreenColor,
-        size: 32.sp,
+  Widget _buildLockIcon(BuildContext context) {
+    return Skeleton.leaf(
+      child: Container(
+        width: 64.r,
+        height: 64.r,
+        decoration: BoxDecoration(
+          color: AppColors.safeGreenColor.withValues(alpha: 0.1),
+          borderRadius: BorderRadius.circular(100.r),
+        ),
+        child: Icon(
+          LucideIcons.lock,
+          color: AppColors.safeGreenColor,
+          size: 32.sp,
+        ),
       ),
     );
   }
 
-  /// Builds the unlock/lock door button
-  Widget _buildDoorLockButton(BuildContext context, bool isLocked) {
+  /// Builds the unlock door button with coolDown timer
+  Widget _buildDoorLockButton(BuildContext context) {
     // Find the door lock control
     final doorLockControl = widget.device.controls.firstWhere(
       (control) => control.type == 'lock',
@@ -132,36 +173,51 @@ class _DLPViewState extends State<DLPView> {
     return SizedBox(
       width: double.infinity,
       height: 48.h,
-      child: OutlinedButton(
-        onPressed: () {
-          final cubit = context.read<DeviceCubit>();
-          cubit.sendControlCommand(
-            mqttTopic: doorLockControl.mqttTopic,
-            controlId: doorLockControl.controlId,
-            controlType: doorLockControl.type,
-            command: {'action': isLocked ? 'unlock' : 'lock'},
+      child: ValueListenableBuilder<int>(
+        valueListenable: _coolDownSeconds,
+        builder: (context, coolDown, child) {
+          final isOnCoolDown = coolDown > 0;
+
+          return OutlinedButton(
+            onPressed: isOnCoolDown
+                ? null
+                : () {
+                    final cubit = context.read<DeviceCubit>();
+                    cubit.sendControlCommand(
+                      mqttTopic: doorLockControl.mqttTopic,
+                      controlId: doorLockControl.controlId,
+                      controlType: doorLockControl.type,
+                      command: 'on',
+                    );
+                  },
+            style: OutlinedButton.styleFrom(
+              backgroundColor: Theme.of(
+                context,
+              ).colorScheme.onSurface.withValues(alpha: 0.05),
+              side: BorderSide(
+                color: Theme.of(
+                  context,
+                ).colorScheme.onSurface.withValues(alpha: 0.1),
+                width: 0.8.r,
+              ),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(6.r),
+              ),
+            ),
+            child: Text(
+              isOnCoolDown
+                  ? '${AppStrings.unlockDoor} (${coolDown}s)'
+                  : AppStrings.unlockDoor,
+              style: AppStyles.f14w500.copyWith(
+                color: isOnCoolDown
+                    ? Theme.of(
+                        context,
+                      ).colorScheme.onSurface.withValues(alpha: 0.5)
+                    : Theme.of(context).colorScheme.onSurface,
+              ),
+            ),
           );
         },
-        style: OutlinedButton.styleFrom(
-          backgroundColor: Theme.of(
-            context,
-          ).colorScheme.onSurface.withValues(alpha: 0.05),
-          side: BorderSide(
-            color: Theme.of(
-              context,
-            ).colorScheme.onSurface.withValues(alpha: 0.1),
-            width: 0.8.r,
-          ),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(6.r),
-          ),
-        ),
-        child: Text(
-          isLocked ? AppStrings.unlockDoor : AppStrings.lockDoor,
-          style: AppStyles.f14w500.copyWith(
-            color: Theme.of(context).colorScheme.onSurface,
-          ),
-        ),
       ),
     );
   }

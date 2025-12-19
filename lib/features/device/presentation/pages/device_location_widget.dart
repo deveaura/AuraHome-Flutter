@@ -171,17 +171,19 @@ class _DeviceLocationWidgetState extends State<_DeviceLocationWidget> {
 
   /// Builds the text field for editing device location
   Widget _buildTextField(BuildContext context, bool isUpdating) {
-    return TextField(
-      controller: _locationController,
-      focusNode: _focusNode,
-      enabled: !isUpdating,
-      onChanged: (_) => setState(() {}),
-      onSubmitted: (_) => _updateLocation(),
-      style: AppStyles.f14w400.copyWith(
-        color: Theme.of(context).colorScheme.onSurface,
+    return Skeleton.leaf(
+      child: TextField(
+        controller: _locationController,
+        focusNode: _focusNode,
+        enabled: !isUpdating,
+        onChanged: (_) => setState(() {}),
+        onSubmitted: (_) => _updateLocation(),
+        style: AppStyles.f14w400.copyWith(
+          color: Theme.of(context).colorScheme.onSurface,
+        ),
+        cursorColor: Theme.of(context).colorScheme.secondary,
+        decoration: _buildTextFieldDecoration(context),
       ),
-      cursorColor: Theme.of(context).colorScheme.secondary,
-      decoration: _buildTextFieldDecoration(context),
     );
   }
 
@@ -228,22 +230,24 @@ class _DeviceLocationWidgetState extends State<_DeviceLocationWidget> {
   Widget _buildUpdateButton(BuildContext context, bool isUpdating) {
     final isEnabled = _hasChanges && !isUpdating;
 
-    return GestureDetector(
-      onTap: isEnabled ? _updateLocation : null,
-      child: Container(
-        height: 36.h,
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-        decoration: _buildButtonDecoration(context, isEnabled),
-        child: Center(
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              Opacity(
-                opacity: isUpdating ? 0.0 : 1.0,
-                child: _buildButtonText(context),
-              ),
-              if (isUpdating) _buildLoadingIndicator(context),
-            ],
+    return Skeleton.leaf(
+      child: GestureDetector(
+        onTap: isEnabled ? _updateLocation : null,
+        child: Container(
+          height: 36.h,
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+          decoration: _buildButtonDecoration(context, isEnabled),
+          child: Center(
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                Opacity(
+                  opacity: isUpdating ? 0.0 : 1.0,
+                  child: _buildButtonText(context),
+                ),
+                if (isUpdating) _buildLoadingIndicator(context),
+              ],
+            ),
           ),
         ),
       ),

@@ -9,7 +9,6 @@ import '../constants/app_preferences.dart';
 import '../database/app_database.dart';
 import '../network/auth_interceptor.dart';
 import '../services/api_service.dart';
-import '../services/mqtt_service.dart';
 import '../services/notifications_service.dart';
 import '../../features/auth/auth.dart';
 import '../../features/notifications/data/datasources/notifications_local_datasource.dart';

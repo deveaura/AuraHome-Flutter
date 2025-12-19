@@ -11,13 +11,18 @@ class GTPView extends StatefulWidget {
 }
 
 class _GTPViewState extends State<GTPView> {
+  bool _hasSubscribed = false;
+
   @override
   void initState() {
     super.initState();
-    _subscribeToSensors();
+    // Don't subscribe immediately - wait for MQTT connection
   }
 
   void _subscribeToSensors() {
+    if (_hasSubscribed) return; // Prevent duplicate subscriptions
+    _hasSubscribed = true;
+
     final cubit = context.read<DeviceCubit>();
 
     // Subscribe to all sensors for this device
@@ -33,22 +38,50 @@ class _GTPViewState extends State<GTPView> {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          SizedBox(height: 24.h),
-          _buildCurrentReadingCard(context),
-          SizedBox(height: 16.h),
-          _buildTemperatureReadingCard(context),
-          SizedBox(height: 16.h),
-          _DeviceLocationWidget(
-            deviceId: widget.device.id,
-            initialLocation: widget.device.location,
-            onLocationUpdated: widget.onLocationUpdated,
-          ),
-          SizedBox(height: 24.h),
-        ],
+    return BlocBuilder<DeviceCubit, DeviceState>(
+      buildWhen: (previous, current) => current.maybeWhen(
+        mqttConnecting: () => true,
+        mqttConnected: () => true,
+        sensorReadingReceived: (_, __) => true,
+        orElse: () => false,
       ),
+      builder: (context, state) {
+        // Check if MQTT is connected and we have readings
+        final isLoading = state.maybeWhen(
+          mqttConnecting: () => true,
+          mqttConnected: () {
+            // Subscribe once MQTT is connected
+            if (!_hasSubscribed) {
+              _subscribeToSensors();
+            }
+            // Still loading if no readings yet
+            final cubit = context.read<DeviceCubit>();
+            return cubit.latestReadings.isEmpty;
+          },
+          orElse: () => false,
+        );
+
+        return Skeletonizer(
+          enabled: isLoading,
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                SizedBox(height: 24.h),
+                _buildCurrentReadingCard(context),
+                SizedBox(height: 16.h),
+                _buildTemperatureReadingCard(context),
+                SizedBox(height: 16.h),
+                _DeviceLocationWidget(
+                  deviceId: widget.device.id,
+                  initialLocation: widget.device.location,
+                  onLocationUpdated: widget.onLocationUpdated,
+                ),
+                SizedBox(height: 24.h),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 
@@ -146,29 +179,31 @@ class _GTPViewState extends State<GTPView> {
 
   /// Builds the value and unit display with proper alignment
   Widget _buildValueWithUnit(BuildContext context, String value, String unit) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.end,
-      children: [
-        Text(
-          value,
-          style: AppStyles.f32w700.copyWith(
-            color: Theme.of(context).colorScheme.onSurface,
-            height: 1.25,
-          ),
-        ),
-        SizedBox(width: 8.w),
-        Padding(
-          padding: EdgeInsets.only(bottom: 6.h),
-          child: Text(
-            unit,
-            style: AppStyles.f16w400.copyWith(
-              color: Theme.of(
-                context,
-              ).colorScheme.onSurface.withValues(alpha: 0.6),
+    return Skeleton.unite(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Text(
+            value,
+            style: AppStyles.f32w700.copyWith(
+              color: Theme.of(context).colorScheme.onSurface,
+              height: 1.25,
             ),
           ),
-        ),
-      ],
+          SizedBox(width: 8.w),
+          Padding(
+            padding: EdgeInsets.only(bottom: 6.h),
+            child: Text(
+              unit,
+              style: AppStyles.f16w400.copyWith(
+                color: Theme.of(
+                  context,
+                ).colorScheme.onSurface.withValues(alpha: 0.6),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -181,9 +216,9 @@ class _GTPViewState extends State<GTPView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        _buildStatusBadge(context, status),
+        Skeleton.leaf(child: _buildStatusBadge(context, status)),
         SizedBox(height: 8.h),
-        _buildIconContainer(context, icon, status),
+        Skeleton.leaf(child: _buildIconContainer(context, icon, status)),
       ],
     );
   }

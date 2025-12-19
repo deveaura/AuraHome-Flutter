@@ -2,20 +2,13 @@ part of 'injection_container.dart';
 
 /// Initializes device feature dependencies.
 Future<void> initDeviceDependencies() async {
-  // MQTT Service
-  _registerLazySingletonIfAbsent<MqttService>(
-    () => MqttService(
-      clientId: 'aurahome_${DateTime.now().millisecondsSinceEpoch}',
-    ),
-  );
-
   // Data Sources
   _registerLazySingletonIfAbsent<DeviceRemoteDataSource>(
     () => DeviceRemoteDataSourceImpl(),
   );
 
   _registerLazySingletonIfAbsent<DeviceMqttDataSource>(
-    () => DeviceMqttDataSourceImpl(getIt()),
+    () => DeviceMqttDataSourceImpl(),
   );
 
   // Repositories
