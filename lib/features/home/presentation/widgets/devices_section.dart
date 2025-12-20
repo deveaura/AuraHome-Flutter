@@ -1,11 +1,9 @@
 part of '../pages/home_page.dart';
 
-enum _ViewMode { list, grid }
-
 class _DevicesSection extends StatelessWidget {
-  _DevicesSection();
+  final ValueNotifier<_ViewMode> viewMode;
 
-  final _viewMode = ValueNotifier<_ViewMode>(_ViewMode.list);
+  const _DevicesSection({required this.viewMode});
 
   @override
   Widget build(BuildContext context) {
@@ -67,15 +65,15 @@ class _DevicesSection extends StatelessWidget {
     );
 
     return ListenableBuilder(
-      listenable: _viewMode,
+      listenable: viewMode,
       builder: (context, child) {
         if (errorMessage != null) {
           return _buildErrorWidget(errorMessage, context);
         } else if (devices.isEmpty) {
           return _buildNoDevicesWidget(context);
-        } else if (_viewMode.value == _ViewMode.grid) {
+        } else if (viewMode.value == _ViewMode.grid) {
           return _buildGridView(devices, isLoading);
-        } else if (_viewMode.value == _ViewMode.list) {
+        } else if (viewMode.value == _ViewMode.list) {
           return _buildListView(devices, isLoading);
         } else {
           return SizedBox.shrink();
@@ -95,7 +93,7 @@ class _DevicesSection extends StatelessWidget {
 
   Widget _buildViewModeToggle() {
     return ListenableBuilder(
-      listenable: _viewMode,
+      listenable: viewMode,
       builder: (context, child) => Container(
         padding: EdgeInsets.all(4.r),
         decoration: BoxDecoration(
@@ -116,16 +114,16 @@ class _DevicesSection extends StatelessWidget {
   _ViewModeIconButton _buildGridViewButton(BuildContext context) {
     return _ViewModeIconButton(
       icon: LucideIcons.grid3x3,
-      isSelected: _viewMode.value == _ViewMode.grid,
-      onPressed: () => _viewMode.value = _ViewMode.grid,
+      isSelected: viewMode.value == _ViewMode.grid,
+      onPressed: () => viewMode.value = _ViewMode.grid,
     );
   }
 
   _ViewModeIconButton _buildListViewButton(BuildContext context) {
     return _ViewModeIconButton(
       icon: LucideIcons.list,
-      isSelected: _viewMode.value == _ViewMode.list,
-      onPressed: () => _viewMode.value = _ViewMode.list,
+      isSelected: viewMode.value == _ViewMode.list,
+      onPressed: () => viewMode.value = _ViewMode.list,
     );
   }
 
@@ -135,14 +133,9 @@ class _DevicesSection extends StatelessWidget {
       itemBuilder: (context, index) {
         final widget = _DeviceCard(
           device: devices[index],
-          viewMode: _viewMode.value,
+          viewMode: viewMode.value,
         );
-        if (isLoading) {
-          return widget;
-        }
-        return widget.animateEntrance(
-          delay: Duration(milliseconds: index * 100),
-        );
+        return widget;
       },
       separatorBuilder: (context, index) {
         return SizedBox(height: 16.h);
@@ -162,14 +155,9 @@ class _DevicesSection extends StatelessWidget {
       itemBuilder: (context, index) {
         final widget = _DeviceCard(
           device: devices[index],
-          viewMode: _viewMode.value,
+          viewMode: viewMode.value,
         );
-        if (isLoading) {
-          return widget;
-        }
-        return widget.animateEntrance(
-          delay: Duration(milliseconds: index * 100),
-        );
+        return widget;
       },
     );
   }

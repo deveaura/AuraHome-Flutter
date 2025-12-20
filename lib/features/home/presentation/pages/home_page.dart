@@ -1,4 +1,3 @@
-import 'package:aurahome/core/utilities/animations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -19,6 +18,8 @@ part '../widgets/devices_section.dart';
 part '../widgets/home_app_bar.dart';
 part '../widgets/home_header.dart';
 
+enum _ViewMode { list, grid }
+
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
@@ -27,10 +28,13 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  late final ValueNotifier<_ViewMode> viewMode;
+
   @override
   void initState() {
     super.initState();
     context.read<HomeCubit>().initialize();
+    viewMode = ValueNotifier<_ViewMode>(_ViewMode.list);
   }
 
   @override
@@ -49,7 +53,7 @@ class _HomePageState extends State<HomePage> {
             Expanded(
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 24.w),
-                child: _DevicesSection(),
+                child: _DevicesSection(viewMode: viewMode),
               ),
             ),
           ],

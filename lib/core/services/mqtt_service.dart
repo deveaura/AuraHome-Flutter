@@ -61,7 +61,6 @@ class MqttService {
     final connMessage = MqttConnectMessage()
         .authenticateAs(_username, _password)
         .withClientIdentifier(_clientId)
-        .keepAliveFor(20)
         .startClean();
 
     _client.connectionMessage = connMessage;
@@ -69,7 +68,7 @@ class MqttService {
     try {
       logger.info('MqttService: Connecting to $_serverUrl:$_port...');
       logger.info('MqttService: ClientId: $_clientId, Username: $_username');
-      await _client.connect(_username, _password);
+      await _client.connect();
 
       if (_client.connectionStatus!.state == MqttConnectionState.connected) {
         logger.info('MqttService: Connected successfully');
