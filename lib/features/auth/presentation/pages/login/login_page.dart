@@ -17,7 +17,6 @@ import '../../../../../core/constants/app_routes.dart';
 import '../../../../../core/constants/app_strings.dart';
 import '../../../../../core/theme/app_styles.dart';
 import '../../../../../core/dependencies/injection_container.dart';
-import '../../../../../shared/presentation/cubit/session/session_cubit.dart';
 import '../../../../../shared/presentation/cubit/theme/theme_cubit.dart';
 import '../../../../../shared/presentation/widgets/app_toast.dart';
 import '../../../domain/entities/login_result/login_result.dart';
@@ -101,8 +100,6 @@ class _LoginPageState extends State<LoginPage> {
                     );
                     return;
                   }
-
-                  await context.read<SessionCubit>().init();
 
                   // Only set redirect flag if user doesn't require password change
                   // If they need to change password, they should stay in login flow

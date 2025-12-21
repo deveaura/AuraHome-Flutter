@@ -33,32 +33,25 @@ class AppRouter {
     navigatorKey: rootNavKey,
     initialLocation: '/${AppRoutes.splashScreen}',
     routes: <RouteBase>[
+      _authRoutes(),
       ShellRoute(
-        builder: (context, state, child) =>
-            BlocProvider.value(value: getIt<SessionCubit>(), child: child),
-        routes: <RouteBase>[
-          _authRoutes(),
-          ShellRoute(
-            builder: (context, state, child) => QuitOnDoubleBack(
-              child: BlocProvider(
-                create: (context) => HomeCubit(getDevices: getIt()),
-                child: child,
-              ),
-            ),
-            routes: [
-              GoRoute(
-                path: '/',
-                name: AppRoutes.home,
-                pageBuilder: TransitionFactory.slidingPageBuilder(
-                  child: HomePage(),
-                ),
-                routes: [
-                  _settingsRoutes(),
-                  _notificationRoutes(),
-                  _deviceRoutes(),
-                ],
-              ),
+        builder: (context, state, child) => QuitOnDoubleBack(
+          child: MultiBlocProvider(
+            providers: [
+              BlocProvider(create: (context) => HomeCubit(getDevices: getIt())),
+              BlocProvider.value(value: getIt<SessionCubit>()..init()),
             ],
+            child: child,
+          ),
+        ),
+        routes: [
+          GoRoute(
+            path: '/',
+            name: AppRoutes.home,
+            pageBuilder: TransitionFactory.slidingPageBuilder(
+              child: HomePage(),
+            ),
+            routes: [_settingsRoutes(), _notificationRoutes(), _deviceRoutes()],
           ),
         ],
       ),
@@ -102,6 +95,6 @@ class AppRouter {
 
       return null;
     },
-    onException: (context, state, router) => '/',
+    // onException: (context, state, router) => '/',
   );
 }

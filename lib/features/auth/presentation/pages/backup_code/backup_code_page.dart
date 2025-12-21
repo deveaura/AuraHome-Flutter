@@ -105,6 +105,7 @@ class _BackupCodePageState extends State<BackupCodePage> {
                     AppPreferences.shouldRedirectToHome,
                     true,
                   );
+
                   if (!context.mounted) return;
 
                   // Check if user requires password change
@@ -113,9 +114,9 @@ class _BackupCodePageState extends State<BackupCodePage> {
                       AppRoutes.changePassword,
                       extra: {'old_password': widget.password},
                     );
-                    return;
+                  } else {
+                    context.goNamed(AppRoutes.home);
                   }
-                  context.goNamed(AppRoutes.home);
                 },
                 orElse: () {},
               );

@@ -165,7 +165,7 @@ class _TEPViewState extends State<TEPView> {
           _isDetectionActive = value;
         });
       },
-      activeColor: Theme.of(context).colorScheme.surface,
+      activeThumbColor: Theme.of(context).colorScheme.surface,
       activeTrackColor: Theme.of(context).colorScheme.onSurface,
       inactiveThumbColor: Theme.of(context).colorScheme.surface,
       inactiveTrackColor: Theme.of(

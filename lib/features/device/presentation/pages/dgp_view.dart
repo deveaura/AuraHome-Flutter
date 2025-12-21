@@ -108,6 +108,8 @@ class _DGPViewState extends State<DGPView> {
     // Save times to SharedPreferences
     await _saveTimes(startHour, endHour);
 
+    if (!mounted) return;
+
     // Send command via MQTT
     context.read<DeviceCubit>().sendControlCommand(
       mqttTopic: timeControl.mqttTopic,
@@ -229,7 +231,7 @@ class _DGPViewState extends State<DGPView> {
           _isAiDetectionEnabled = value;
         });
       },
-      activeColor: Theme.of(context).colorScheme.surface,
+      activeThumbColor: Theme.of(context).colorScheme.surface,
       activeTrackColor: Theme.of(context).colorScheme.onSurface,
       inactiveThumbColor: Theme.of(context).colorScheme.surface,
       inactiveTrackColor: Theme.of(

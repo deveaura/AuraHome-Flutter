@@ -42,17 +42,20 @@ class ChangePasswordPage extends StatelessWidget {
                   description: message,
                 ),
                 success: () async {
-                  AppToast.show(
-                    context: context,
-                    type: AppToastType.success,
-                    description: AppStrings.passwordChangedSuccessMessage,
-                  );
                   // Set redirect flag now that password is changed
                   await getIt<SharedPreferencesWithCache>().setBool(
                     AppPreferences.shouldRedirectToHome,
                     true,
                   );
+
                   if (!context.mounted) return;
+
+                  AppToast.show(
+                    context: context,
+                    type: AppToastType.success,
+                    description: AppStrings.passwordChangedSuccessMessage,
+                  );
+
                   // Navigate to home page
                   context.goNamed(AppRoutes.home);
                 },

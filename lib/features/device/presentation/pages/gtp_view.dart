@@ -42,7 +42,7 @@ class _GTPViewState extends State<GTPView> {
       buildWhen: (previous, current) => current.maybeWhen(
         mqttConnecting: () => true,
         mqttConnected: () => true,
-        sensorReadingReceived: (_, __) => true,
+        sensorReadingReceived: (_, _) => true,
         orElse: () => false,
       ),
       builder: (context, state) {
