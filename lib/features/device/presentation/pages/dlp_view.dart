@@ -182,6 +182,8 @@ class _DLPViewState extends State<DLPView> {
             onPressed: isOnCoolDown
                 ? null
                 : () {
+                    // Start cooldown immediately when button is pressed
+                    _startCoolDown();
                     final cubit = context.read<DeviceCubit>();
                     cubit.sendControlCommand(
                       mqttTopic: doorLockControl.mqttTopic,
