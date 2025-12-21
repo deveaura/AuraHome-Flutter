@@ -164,7 +164,7 @@ class DeviceCubit extends Cubit<DeviceState> {
     required String mqttTopic,
     required String controlId,
     required String controlType,
-    required String command,
+    required dynamic command,
   }) async {
     final controlCommand = DeviceControlCommand(
       controlId: controlId,

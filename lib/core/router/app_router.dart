@@ -102,5 +102,6 @@ class AppRouter {
 
       return null;
     },
+    onException: (context, state, router) => '/',
   );
 }

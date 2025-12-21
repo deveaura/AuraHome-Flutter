@@ -3,7 +3,7 @@ import '../../../domain/entities/device_control_command.dart';
 class DeviceControlCommandModel {
   final String controlId;
   final String type;
-  final String command;
+  final dynamic command;
 
   DeviceControlCommandModel({
     required this.controlId,

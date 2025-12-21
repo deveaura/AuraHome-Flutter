@@ -10,9 +10,7 @@ Future<void> initCoreDependencies() async {
 
   await _registerSingletonAsyncIfAbsent<SharedPreferencesWithCache>(
     SharedPreferencesWithCache.create(
-      cacheOptions: SharedPreferencesWithCacheOptions(
-        allowList: AppPreferences.allowedList.toSet(),
-      ),
+      cacheOptions: const SharedPreferencesWithCacheOptions(),
     ),
   );
 

@@ -12,31 +12,118 @@ class DGPView extends StatefulWidget {
 
 class _DGPViewState extends State<DGPView> {
   bool _isAiDetectionEnabled = true;
-  bool _isScheduleEnabled = true;
-  bool _isFaceRecognitionScheduleEnabled = true;
-  bool _isWeaponDetectionScheduleEnabled = true;
-  bool _isMaskDetectionScheduleEnabled = true;
+  // bool _isScheduleEnabled = true;
+  // bool _isFaceRecognitionScheduleEnabled = true;
+  // bool _isWeaponDetectionScheduleEnabled = true;
+  // bool _isMaskDetectionScheduleEnabled = true;
 
-  final TextEditingController _faceStartTimeController =
-      TextEditingController();
-  final TextEditingController _faceEndTimeController = TextEditingController();
-  final TextEditingController _weaponStartTimeController =
-      TextEditingController();
-  final TextEditingController _weaponEndTimeController =
-      TextEditingController();
-  final TextEditingController _maskStartTimeController =
-      TextEditingController();
-  final TextEditingController _maskEndTimeController = TextEditingController();
+  final _startTimeController = TextEditingController();
+  final _endTimeController = TextEditingController();
+  final _pref = getIt.get<SharedPreferencesWithCache>();
+
+  @override
+  void initState() {
+    super.initState();
+    _loadSavedTimes();
+  }
 
   @override
   void dispose() {
-    _faceStartTimeController.dispose();
-    _faceEndTimeController.dispose();
-    _weaponStartTimeController.dispose();
-    _weaponEndTimeController.dispose();
-    _maskStartTimeController.dispose();
-    _maskEndTimeController.dispose();
+    _startTimeController.dispose();
+    _endTimeController.dispose();
     super.dispose();
+  }
+
+  /// Loads saved time values from SharedPreferences
+  void _loadSavedTimes() {
+    final startTime = _pref.getInt(
+      AppPreferences.dgpStartTime(widget.device.id),
+    );
+    final endTime = _pref.getInt(AppPreferences.dgpEndTime(widget.device.id));
+
+    if (startTime != null) {
+      _startTimeController.text = startTime.toString().padLeft(2, '0');
+    }
+    if (endTime != null) {
+      _endTimeController.text = endTime.toString().padLeft(2, '0');
+    }
+  }
+
+  /// Saves time values to SharedPreferences
+  Future<void> _saveTimes(int startHour, int endHour) async {
+    await _pref.setInt(
+      AppPreferences.dgpStartTime(widget.device.id),
+      startHour,
+    );
+    await _pref.setInt(AppPreferences.dgpEndTime(widget.device.id), endHour);
+  }
+
+  /// Sends time control command to MQTT
+  void _sendTimeControl() async {
+    final startText = _startTimeController.text.trim();
+    final endText = _endTimeController.text.trim();
+
+    // Validate inputs
+    if (startText.isEmpty || endText.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Please set both start and end time'),
+          backgroundColor: AppColors.signalRedColor,
+        ),
+      );
+      return;
+    }
+
+    final startHour = int.tryParse(startText);
+    final endHour = int.tryParse(endText);
+
+    if (startHour == null || endHour == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Invalid time format'),
+          backgroundColor: AppColors.signalRedColor,
+        ),
+      );
+      return;
+    }
+
+    // Calculate hours duration
+    int hours;
+    if (endHour >= startHour) {
+      hours = endHour - startHour;
+    } else {
+      // Handle wrap around midnight (e.g., 22:00 to 06:00 = 8 hours)
+      hours = (24 - startHour) + endHour;
+    }
+
+    // Find the time control
+    final timeControl = widget.device.controls.firstWhere(
+      (control) => control.type == 'time',
+      orElse: () => widget.device.controls.first,
+    );
+
+    // Build JSON command
+    final command = '{"start": $startHour, "hours": $hours}';
+
+    // Save times to SharedPreferences
+    await _saveTimes(startHour, endHour);
+
+    // Send command via MQTT
+    context.read<DeviceCubit>().sendControlCommand(
+      mqttTopic: timeControl.mqttTopic,
+      controlId: timeControl.controlId,
+      controlType: timeControl.type,
+      command: command,
+    );
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          'Time schedule set: Start ${startHour}h, Duration ${hours}h',
+        ),
+        backgroundColor: AppColors.safeGreenColor,
+      ),
+    );
   }
 
   @override
@@ -47,7 +134,7 @@ class _DGPViewState extends State<DGPView> {
           SizedBox(height: 24.h),
           _buildAiDetectionCard(context),
           SizedBox(height: 16.h),
-          _buildDetectionScheduleCard(context),
+          // _buildDetectionScheduleCard(context),
           SizedBox(height: 16.h),
           _DeviceLocationWidget(
             deviceId: widget.device.id,
@@ -69,13 +156,30 @@ class _DGPViewState extends State<DGPView> {
       child: Column(
         children: [
           _buildAiDetectionHeader(context),
-          if (_isAiDetectionEnabled) ...[
-            SizedBox(height: 40.h),
-            _buildDetectionStatusList(context)
-                .animate()
-                .fadeIn(duration: 300.ms, curve: Curves.easeOut)
-                .slideY(begin: -0.2, end: 0, curve: Curves.easeOut),
-          ],
+          AnimatedSize(
+            duration: const Duration(milliseconds: 300),
+            curve: Curves.easeOut,
+            child: Column(
+              children: [
+                if (_isAiDetectionEnabled) ...[
+                  SizedBox(height: 40.h),
+                  _buildDetectionStatusList(context)
+                      .animate()
+                      .fadeIn(duration: 300.ms, curve: Curves.easeOut)
+                      .slideY(begin: -0.2, end: 0, curve: Curves.easeOut),
+                  SizedBox(height: 24.h),
+                  _buildTimeInputs(
+                        context,
+                        _startTimeController,
+                        _endTimeController,
+                      )
+                      .animate()
+                      .fadeIn(duration: 300.ms, curve: Curves.easeOut)
+                      .slideY(begin: -0.3, end: 0, curve: Curves.easeOut),
+                ],
+              ],
+            ),
+          ),
         ],
       ),
     );
@@ -152,12 +256,6 @@ class _DGPViewState extends State<DGPView> {
         children: [
           _buildDetectionStatusItem(
             context,
-            icon: LucideIcons.users,
-            label: AppStrings.faceRecognition,
-          ),
-          SizedBox(height: 12.h),
-          _buildDetectionStatusItem(
-            context,
             icon: LucideIcons.triangleAlert,
             label: AppStrings.weaponDetection,
           ),
@@ -221,242 +319,105 @@ class _DGPViewState extends State<DGPView> {
     );
   }
 
-  /// Builds the Detection Schedule card with time inputs for each module
-  Widget _buildDetectionScheduleCard(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.all(24.w),
-      decoration: _buildCardDecoration(context),
-      child: Column(
-        children: [
-          _buildDetectionScheduleHeader(context),
-          AnimatedSize(
-            duration: const Duration(milliseconds: 300),
-            curve: Curves.easeOut,
-            child: Column(
-              children: [
-                if (_isScheduleEnabled) ...[
-                  SizedBox(height: 40.h),
-                  _buildScheduleContent(context)
-                      .animate()
-                      .fadeIn(duration: 300.ms, curve: Curves.easeOut)
-                      .slideY(begin: -0.2, end: 0, curve: Curves.easeOut),
-                ],
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  /// Builds the Detection Schedule header with title and toggle
-  Widget _buildDetectionScheduleHeader(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [_buildScheduleTitle(context), _buildScheduleToggle(context)],
-    );
-  }
-
-  /// Builds the schedule title and subtitle
-  Widget _buildScheduleTitle(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          AppStrings.detectionSchedule,
-          style: AppStyles.f18w600.copyWith(
-            color: Theme.of(context).colorScheme.onSurface,
-          ),
-        ),
-        SizedBox(height: 4.h),
-        Text(
-          AppStrings.setActiveHoursForAI,
-          style: AppStyles.f14w400.copyWith(
-            color: Theme.of(
-              context,
-            ).colorScheme.onSurface.withValues(alpha: 0.6),
-          ),
-        ),
-      ],
-    );
-  }
-
-  /// Builds the schedule toggle switch
-  Widget _buildScheduleToggle(BuildContext context) {
-    return Switch(
-      value: _isScheduleEnabled,
-      onChanged: (value) {
-        setState(() {
-          _isScheduleEnabled = value;
-        });
-      },
-      activeColor: Theme.of(context).colorScheme.surface,
-      activeTrackColor: Theme.of(context).colorScheme.onSurface,
-      inactiveThumbColor: Theme.of(context).colorScheme.surface,
-      inactiveTrackColor: Theme.of(
-        context,
-      ).colorScheme.onSurface.withValues(alpha: 0.3),
-    );
-  }
-
-  /// Builds the schedule content with all modules and info box
-  Widget _buildScheduleContent(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.only(top: 16.h),
-      decoration: BoxDecoration(
-        border: Border(
-          top: BorderSide(
-            color: Theme.of(
-              context,
-            ).colorScheme.onSurface.withValues(alpha: 0.1),
-            width: 0.8.r,
-          ),
-        ),
-      ),
-      child: Column(
-        children: [
-          _buildScheduleModule(
-            context,
-            icon: LucideIcons.users,
-            label: AppStrings.faceRecognition,
-            isEnabled: _isFaceRecognitionScheduleEnabled,
-            startTimeController: _faceStartTimeController,
-            endTimeController: _faceEndTimeController,
-            onToggle: (value) {
-              setState(() {
-                _isFaceRecognitionScheduleEnabled = value;
-              });
-            },
-          ),
-          _buildScheduleDivider(context),
-          _buildScheduleModule(
-            context,
-            icon: LucideIcons.triangleAlert,
-            label: AppStrings.weaponDetection,
-            isEnabled: _isWeaponDetectionScheduleEnabled,
-            startTimeController: _weaponStartTimeController,
-            endTimeController: _weaponEndTimeController,
-            onToggle: (value) {
-              setState(() {
-                _isWeaponDetectionScheduleEnabled = value;
-              });
-            },
-          ),
-          _buildScheduleDivider(context),
-          _buildScheduleModule(
-            context,
-            icon: LucideIcons.shield,
-            label: AppStrings.maskDetection,
-            isEnabled: _isMaskDetectionScheduleEnabled,
-            startTimeController: _maskStartTimeController,
-            endTimeController: _maskEndTimeController,
-            onToggle: (value) {
-              setState(() {
-                _isMaskDetectionScheduleEnabled = value;
-              });
-            },
-          ),
-          SizedBox(height: 16.h),
-          _buildScheduleInfoBox(context),
-        ],
-      ),
-    );
-  }
-
-  /// Builds a single schedule module with icon, label, toggle and time inputs
-  Widget _buildScheduleModule(
-    BuildContext context, {
-    required IconData icon,
-    required String label,
-    required bool isEnabled,
-    required TextEditingController startTimeController,
-    required TextEditingController endTimeController,
-    required ValueChanged<bool> onToggle,
-  }) {
-    return Column(
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Row(
-              children: [
-                Icon(
-                  icon,
-                  size: 16.sp,
-                  color: Theme.of(context).colorScheme.onSurface,
-                ),
-                SizedBox(width: 8.w),
-                Text(
-                  label,
-                  style: AppStyles.f12w400.copyWith(
-                    color: Theme.of(context).colorScheme.onSurface,
-                  ),
-                ),
-              ],
-            ),
-            Switch(
-              value: isEnabled,
-              onChanged: onToggle,
-              activeColor: Theme.of(context).colorScheme.surface,
-              activeTrackColor: Theme.of(context).colorScheme.onSurface,
-              inactiveThumbColor: Theme.of(context).colorScheme.surface,
-              inactiveTrackColor: Theme.of(
-                context,
-              ).colorScheme.onSurface.withValues(alpha: 0.3),
-            ),
-          ],
-        ),
-        AnimatedSize(
-          duration: const Duration(milliseconds: 300),
-          curve: Curves.easeOut,
-          child: Column(
-            children: [
-              if (isEnabled) ...[
-                SizedBox(height: 12.h),
-                _buildTimeInputs(
-                      context,
-                      startTimeController,
-                      endTimeController,
-                    )
-                    .animate()
-                    .fadeIn(duration: 300.ms, curve: Curves.easeOut)
-                    .slideY(begin: -0.3, end: 0, curve: Curves.easeOut),
-              ],
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-
   /// Builds the start time and end time input fields
   Widget _buildTimeInputs(
     BuildContext context,
     TextEditingController startTimeController,
     TextEditingController endTimeController,
   ) {
-    return Padding(
-      padding: EdgeInsets.only(left: 24.w),
-      child: Row(
-        children: [
-          Expanded(
-            child: _buildTimeInput(
-              context,
-              AppStrings.startTime,
-              startTimeController,
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        Expanded(
+          child: _buildTimeInput(
+            context,
+            AppStrings.startTime,
+            _startTimeController,
+          ),
+        ),
+        SizedBox(width: 12.w),
+        Expanded(
+          child: _buildTimeInput(
+            context,
+            AppStrings.endTime,
+            _endTimeController,
+          ),
+        ),
+        SizedBox(width: 12.w),
+        ElevatedButton(
+          onPressed: _sendTimeControl,
+          style: ElevatedButton.styleFrom(
+            backgroundColor: Theme.of(context).colorScheme.onSurface,
+            foregroundColor: Theme.of(context).colorScheme.surface,
+            padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(6.r),
             ),
           ),
-          SizedBox(width: 12.w),
-          Expanded(
-            child: _buildTimeInput(
-              context,
-              AppStrings.endTime,
-              endTimeController,
-            ),
+          child: Text('Set', style: AppStyles.f14w500),
+        ),
+      ],
+    );
+  }
+
+  /// Shows a dialog to pick hour (0-23) and returns the selected hour
+  Future<int?> _showHourPicker(BuildContext context) async {
+    final hourController = TextEditingController();
+
+    return showDialog<int>(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          title: Text('Select Hour', style: AppStyles.f18w600),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Enter hour in 24-hour format (0-23)',
+                style: AppStyles.f14w400.copyWith(
+                  color: Theme.of(
+                    context,
+                  ).colorScheme.onSurface.withValues(alpha: 0.6),
+                ),
+              ),
+              SizedBox(height: 16.h),
+              TextField(
+                controller: hourController,
+                keyboardType: TextInputType.number,
+                autofocus: true,
+                decoration: InputDecoration(
+                  hintText: '0-23',
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8.r),
+                  ),
+                ),
+                onSubmitted: (value) {
+                  final hour = int.tryParse(value);
+                  if (hour != null && hour >= 0 && hour <= 23) {
+                    Navigator.of(dialogContext).pop(hour);
+                  }
+                },
+              ),
+            ],
           ),
-        ],
-      ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: Text(AppStrings.cancel),
+            ),
+            TextButton(
+              onPressed: () {
+                final hour = int.tryParse(hourController.text);
+                if (hour != null && hour >= 0 && hour <= 23) {
+                  Navigator.of(dialogContext).pop(hour);
+                }
+              },
+              child: const Text('OK'),
+            ),
+          ],
+        );
+      },
     );
   }
 
@@ -479,14 +440,31 @@ class _DGPViewState extends State<DGPView> {
         TextField(
           controller: controller,
           readOnly: true,
-          onTap: () {
-            // TODO: Implement time picker
+          onTap: () async {
+            final pickedHour = await _showHourPicker(context);
+
+            if (pickedHour != null) {
+              controller.text = pickedHour.toString().padLeft(2, '0');
+            }
           },
           decoration: InputDecoration(
             filled: true,
             fillColor: Theme.of(
               context,
             ).colorScheme.onSurface.withValues(alpha: 0.05),
+            hintText: 'HH',
+            hintStyle: AppStyles.f14w400.copyWith(
+              color: Theme.of(
+                context,
+              ).colorScheme.onSurface.withValues(alpha: 0.4),
+            ),
+            suffixIcon: Icon(
+              LucideIcons.clock,
+              size: 16.sp,
+              color: Theme.of(
+                context,
+              ).colorScheme.onSurface.withValues(alpha: 0.6),
+            ),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(6.r),
               borderSide: BorderSide(
@@ -525,55 +503,6 @@ class _DGPViewState extends State<DGPView> {
           ),
         ),
       ],
-    );
-  }
-
-  /// Builds the divider between schedule modules
-  Widget _buildScheduleDivider(BuildContext context) {
-    return Container(
-      margin: EdgeInsets.symmetric(vertical: 12.h),
-      height: 0.8.h,
-      color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.1),
-    );
-  }
-
-  /// Builds the information box at the bottom of schedule card
-  Widget _buildScheduleInfoBox(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.only(top: 12.h, left: 12.w, right: 12.w),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.5),
-        borderRadius: BorderRadius.circular(10.r),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: EdgeInsets.only(top: 5.h),
-            child: Icon(
-              LucideIcons.info,
-              size: 12.sp,
-              color: Theme.of(
-                context,
-              ).colorScheme.onSurface.withValues(alpha: 0.6),
-            ),
-          ),
-          SizedBox(width: 8.w),
-          Expanded(
-            child: Padding(
-              padding: EdgeInsets.only(bottom: 12.h),
-              child: Text(
-                AppStrings.aiModulesAutoActivate,
-                style: AppStyles.f14w400.copyWith(
-                  color: Theme.of(
-                    context,
-                  ).colorScheme.onSurface.withValues(alpha: 0.6),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
     );
   }
 
