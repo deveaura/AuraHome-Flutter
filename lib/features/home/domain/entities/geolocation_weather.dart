@@ -106,7 +106,7 @@ class Weather {
 class Wind {
   final double speed;
   final int deg;
-  final double gust;
+  final double? gust;
 
-  Wind({required this.speed, required this.deg, required this.gust});
+  Wind({required this.speed, required this.deg, this.gust});
 }

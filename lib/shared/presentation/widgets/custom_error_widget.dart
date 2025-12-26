@@ -17,8 +17,8 @@ class CustomErrorWidget extends StatelessWidget {
 
   const CustomErrorWidget({
     super.key,
-    this.maxHeight = 200,
-    this.maxWidth = 280,
+    this.maxHeight = 250,
+    this.maxWidth = 320,
     this.icon = LucideIcons.memoryStick,
     this.title = AppStrings.errorOccurred,
     this.description = AppStrings.unexpectedError,

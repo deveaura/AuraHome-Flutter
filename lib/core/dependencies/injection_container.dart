@@ -19,9 +19,13 @@ import '../../features/notifications/domain/usecases/insert_notification.dart';
 import '../../features/notifications/domain/usecases/mark_notification_as_read.dart';
 // Home feature
 import '../../features/home/data/datasources/devices_remote_datasource.dart';
+import '../../features/home/data/datasources/weather_remote_datasource.dart';
 import '../../features/home/data/repositories/devices_repository_impl.dart';
+import '../../features/home/data/repositories/home_repository_impl.dart';
 import '../../features/home/domain/repositories/devices_repository.dart';
+import '../../features/home/domain/repositories/home_repository.dart';
 import '../../features/home/domain/usecases/get_devices.dart';
+import '../../features/home/domain/usecases/get_weather.dart';
 // Device feature
 import '../../features/device/data/datasources/device_mqtt_datasource.dart';
 import '../../features/device/data/datasources/device_remote_datasource.dart';

@@ -4,6 +4,7 @@ import 'package:fpdart/fpdart.dart';
 
 import '../../../../core/error/failure.dart';
 import '../../../../core/utilities/logger.dart';
+import '../../domain/entities/weather_summary.dart';
 import '../../domain/repositories/home_repository.dart';
 import '../datasources/weather_remote_datasource.dart';
 
@@ -31,6 +32,32 @@ class HomeRepositoryImpl implements HomeRepository {
         if (error is! DioException) {
           logger.severe(
             "[Get Weather] Failed to get weather information",
+            error,
+            stackTrace,
+          );
+        }
+        return Failure.handleError(error);
+      },
+    );
+  }
+
+  @override
+  TaskEither<Failure, WeatherSummary> getWeatherSummary({
+    required double latitude,
+    required double longitude,
+  }) {
+    return TaskEither.tryCatch(
+      () async {
+        final weatherModel = await _weatherRemote.getWeatherDataByGeolocation(
+          latitude: latitude,
+          longitude: longitude,
+        );
+        return weatherModel.toSummary();
+      },
+      (error, stackTrace) {
+        if (error is! DioException) {
+          logger.severe(
+            "[Get Weather Summary] Failed to get weather summary",
             error,
             stackTrace,
           );

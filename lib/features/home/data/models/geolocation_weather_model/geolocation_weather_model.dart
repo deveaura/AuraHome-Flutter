@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../../domain/entities/geolocation_weather.dart';
+import '../../../domain/entities/weather_summary.dart';
 
 part 'geolocation_weather_model.freezed.dart';
 part 'geolocation_weather_model.g.dart';
@@ -16,7 +17,7 @@ abstract class GeolocationWeatherModel with _$GeolocationWeatherModel {
     required MainModel main,
     required int visibility,
     required WindModel wind,
-    required RainModel rain,
+    RainModel? rain,
     required CloudsModel clouds,
     required int dt,
     required SysModel sys,
@@ -39,7 +40,7 @@ abstract class GeolocationWeatherModel with _$GeolocationWeatherModel {
       main: main.toEntity(),
       visibility: visibility,
       wind: wind.toEntity(),
-      rain: rain.toEntity(),
+      rain: rain?.toEntity() ?? Rain(the1H: 0.0),
       clouds: clouds.toEntity(),
       dt: dt,
       sys: sys.toEntity(),
@@ -47,6 +48,24 @@ abstract class GeolocationWeatherModel with _$GeolocationWeatherModel {
       id: id,
       name: name,
       cod: cod,
+    );
+  }
+
+  /// Convert to lightweight WeatherSummary for UI consumption
+  WeatherSummary toSummary() {
+    return WeatherSummary(
+      tempC: main.temp,
+      feelsLikeC: main.feelsLike,
+      conditionId: weather.first.id,
+      main: weather.first.main,
+      description: weather.first.description,
+      iconCode: weather.first.icon,
+      locationName: name,
+      timestamp: dt,
+      windSpeed: wind.speed,
+      humidity: main.humidity,
+      rain1h: rain?.oneHour,
+      clouds: clouds.all,
     );
   }
 }
@@ -171,7 +190,7 @@ abstract class WindModel with _$WindModel {
   const factory WindModel({
     required double speed,
     required int deg,
-    required double gust,
+    double? gust,
   }) = _WindModel;
 
   const WindModel._();

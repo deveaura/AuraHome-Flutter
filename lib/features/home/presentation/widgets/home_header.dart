@@ -53,6 +53,8 @@ class _HomeHeader extends StatelessWidget {
 
   Widget _buildOnlineDevicesCountText(BuildContext context) {
     return BlocBuilder<HomeCubit, HomeState>(
+      buildWhen: (_, current) =>
+          current.maybeWhen(fetchedDevices: (_) => true, orElse: () => false),
       builder: (context, state) {
         final onlineDevicesCount = state.maybeWhen(
           fetchedDevices: (devices) => devices.length,

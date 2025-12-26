@@ -181,7 +181,10 @@ class _DevicesSection extends StatelessWidget {
   }
 
   Widget _buildErrorWidget(String errorMessage, BuildContext context) {
-    return CustomErrorWidget(description: errorMessage);
+    return CustomErrorWidget(
+      description: errorMessage,
+      onRetry: () => context.read<HomeCubit>().fetchDevices(),
+    );
   }
 }
 

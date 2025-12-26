@@ -306,6 +306,7 @@ class AppStrings {
   // Device Details strings
   static const currentReading = "Current Reading";
   static const temperatureReading = "Temperature Reading";
+  static const recentEvents = "Recent Events";
   static const deviceLocation = "Device Location";
   static const customizeDeviceLocationDescription =
       "Customize the name and location of this device";
@@ -354,4 +355,19 @@ class AppStrings {
   static const endTime = "End Time";
   static const aiModulesAutoActivate =
       "AI modules will automatically activate during scheduled hours. Processing happens locally on your Raspberry Pi 5.";
+
+  // Weather strings
+  static const weatherLoadingError = "Unable to load weather";
+  static const weatherLocationPermissionDenied =
+      "Location permission denied. Enable location access in settings to view local weather.";
+  static const weatherLocationPermissionDeniedForever =
+      "Location permission permanently denied. Go to app settings to enable location access.";
+  static const weatherServiceDisabled =
+      "Location services are disabled. Enable location services to view weather.";
+  static const weatherUnknownError = "Failed to fetch weather data";
+  static const weatherRetry = "Retry";
+  static const openSettings = "Open Settings";
+  static const feelsLike = "Feels like";
+  static const humidity = "Humidity";
+  static const wind = "Wind";
 }

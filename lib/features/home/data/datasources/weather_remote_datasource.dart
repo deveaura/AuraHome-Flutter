@@ -15,15 +15,24 @@ class WeatherRemoteDataSourceImpl implements WeatherRemoteDataSource {
     required double latitude,
     required double longitude,
   }) async {
-    final url = ApiUrls.weatherUrl;
+    const apiKey = String.fromEnvironment('OPENWEATHER_API_KEY');
+    if (apiKey.isEmpty) {
+      throw Exception(
+        'OPENWEATHER_API_KEY not set. '
+        'Run with: flutter run --dart-define=OPENWEATHER_API_KEY=your_key',
+      );
+    }
+
     final queryParameters = {
       'lat': latitude.toString(),
       'lon': longitude.toString(),
-      'appid': '697220dd9d7305188eda627cf4ed10bb',
+      'appid': apiKey,
+      'units': 'metric', // Get temperatures in Celsius
+      'lang': 'en', // TODO: Support dynamic locale from app settings
     };
 
     final response = await ApiService.get(
-      url: url,
+      url: ApiUrls.weatherBase,
       queryParameters: queryParameters,
     );
     return GeolocationWeatherModel.fromJson(response.data);

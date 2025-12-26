@@ -23,8 +23,7 @@ class ApiUrls {
 
   // Home
   static const devices = "/api/devices";
-  static const weatherUrl =
-      "https://api.openweathermap.org/data/2.5/weather?lat=44.34&lon=10.99&appid={API key}";
+  static const weatherBase = "https://api.openweathermap.org/data/2.5/weather";
 
   // Device
   static String deviceLocation(int deviceId) =>

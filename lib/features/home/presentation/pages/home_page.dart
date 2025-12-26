@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -7,9 +8,12 @@ import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../core/constants/app_routes.dart';
 import '../../../../core/constants/app_strings.dart';
+import '../../../../core/error/failure.dart';
 import '../../../../core/theme/app_styles.dart';
+import '../../../../core/utilities/weather_icon_mapper.dart';
 import '../../../../shared/presentation/widgets/custom_error_widget.dart';
 import '../../domain/entities/device.dart';
+import '../../domain/entities/weather_summary.dart';
 import '../cubit/home_cubit.dart';
 import '../mocks/mock_devices.dart';
 

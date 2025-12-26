@@ -6,12 +6,19 @@ Future<void> initHomeDependencies() async {
   _registerLazySingletonIfAbsent<DevicesRemoteDataSource>(
     () => DevicesRemoteDataSourceImpl(),
   );
+  _registerLazySingletonIfAbsent<WeatherRemoteDataSource>(
+    () => WeatherRemoteDataSourceImpl(),
+  );
 
   // Repositories
   _registerLazySingletonIfAbsent<DevicesRepository>(
     () => DevicesRepositoryImpl(devicesRemote: getIt()),
   );
+  _registerLazySingletonIfAbsent<HomeRepository>(
+    () => HomeRepositoryImpl(weatherRemoteDataSource: getIt()),
+  );
 
   // Use Cases
   _registerFactoryIfAbsent<GetDevices>(() => GetDevices(getIt()));
+  _registerFactoryIfAbsent<GetWeather>(() => GetWeather(getIt()));
 }

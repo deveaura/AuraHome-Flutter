@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$GeolocationWeatherModel implements DiagnosticableTreeMixin {
 
- CoordModel get coord; List<WeatherModel> get weather; String get base; MainModel get main; int get visibility; WindModel get wind; RainModel get rain; CloudsModel get clouds; int get dt; SysModel get sys; int get timezone; int get id; String get name; int get cod;
+ CoordModel get coord; List<WeatherModel> get weather; String get base; MainModel get main; int get visibility; WindModel get wind; RainModel? get rain; CloudsModel get clouds; int get dt; SysModel get sys; int get timezone; int get id; String get name; int get cod;
 /// Create a copy of GeolocationWeatherModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -54,11 +54,11 @@ abstract mixin class $GeolocationWeatherModelCopyWith<$Res>  {
   factory $GeolocationWeatherModelCopyWith(GeolocationWeatherModel value, $Res Function(GeolocationWeatherModel) _then) = _$GeolocationWeatherModelCopyWithImpl;
 @useResult
 $Res call({
- CoordModel coord, List<WeatherModel> weather, String base, MainModel main, int visibility, WindModel wind, RainModel rain, CloudsModel clouds, int dt, SysModel sys, int timezone, int id, String name, int cod
+ CoordModel coord, List<WeatherModel> weather, String base, MainModel main, int visibility, WindModel wind, RainModel? rain, CloudsModel clouds, int dt, SysModel sys, int timezone, int id, String name, int cod
 });
 
 
-$CoordModelCopyWith<$Res> get coord;$MainModelCopyWith<$Res> get main;$WindModelCopyWith<$Res> get wind;$RainModelCopyWith<$Res> get rain;$CloudsModelCopyWith<$Res> get clouds;$SysModelCopyWith<$Res> get sys;
+$CoordModelCopyWith<$Res> get coord;$MainModelCopyWith<$Res> get main;$WindModelCopyWith<$Res> get wind;$RainModelCopyWith<$Res>? get rain;$CloudsModelCopyWith<$Res> get clouds;$SysModelCopyWith<$Res> get sys;
 
 }
 /// @nodoc
@@ -71,7 +71,7 @@ class _$GeolocationWeatherModelCopyWithImpl<$Res>
 
 /// Create a copy of GeolocationWeatherModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? coord = null,Object? weather = null,Object? base = null,Object? main = null,Object? visibility = null,Object? wind = null,Object? rain = null,Object? clouds = null,Object? dt = null,Object? sys = null,Object? timezone = null,Object? id = null,Object? name = null,Object? cod = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? coord = null,Object? weather = null,Object? base = null,Object? main = null,Object? visibility = null,Object? wind = null,Object? rain = freezed,Object? clouds = null,Object? dt = null,Object? sys = null,Object? timezone = null,Object? id = null,Object? name = null,Object? cod = null,}) {
   return _then(_self.copyWith(
 coord: null == coord ? _self.coord : coord // ignore: cast_nullable_to_non_nullable
 as CoordModel,weather: null == weather ? _self.weather : weather // ignore: cast_nullable_to_non_nullable
@@ -79,8 +79,8 @@ as List<WeatherModel>,base: null == base ? _self.base : base // ignore: cast_nul
 as String,main: null == main ? _self.main : main // ignore: cast_nullable_to_non_nullable
 as MainModel,visibility: null == visibility ? _self.visibility : visibility // ignore: cast_nullable_to_non_nullable
 as int,wind: null == wind ? _self.wind : wind // ignore: cast_nullable_to_non_nullable
-as WindModel,rain: null == rain ? _self.rain : rain // ignore: cast_nullable_to_non_nullable
-as RainModel,clouds: null == clouds ? _self.clouds : clouds // ignore: cast_nullable_to_non_nullable
+as WindModel,rain: freezed == rain ? _self.rain : rain // ignore: cast_nullable_to_non_nullable
+as RainModel?,clouds: null == clouds ? _self.clouds : clouds // ignore: cast_nullable_to_non_nullable
 as CloudsModel,dt: null == dt ? _self.dt : dt // ignore: cast_nullable_to_non_nullable
 as int,sys: null == sys ? _self.sys : sys // ignore: cast_nullable_to_non_nullable
 as SysModel,timezone: null == timezone ? _self.timezone : timezone // ignore: cast_nullable_to_non_nullable
@@ -121,9 +121,12 @@ $WindModelCopyWith<$Res> get wind {
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$RainModelCopyWith<$Res> get rain {
-  
-  return $RainModelCopyWith<$Res>(_self.rain, (value) {
+$RainModelCopyWith<$Res>? get rain {
+    if (_self.rain == null) {
+    return null;
+  }
+
+  return $RainModelCopyWith<$Res>(_self.rain!, (value) {
     return _then(_self.copyWith(rain: value));
   });
 }/// Create a copy of GeolocationWeatherModel
@@ -226,7 +229,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( CoordModel coord,  List<WeatherModel> weather,  String base,  MainModel main,  int visibility,  WindModel wind,  RainModel rain,  CloudsModel clouds,  int dt,  SysModel sys,  int timezone,  int id,  String name,  int cod)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( CoordModel coord,  List<WeatherModel> weather,  String base,  MainModel main,  int visibility,  WindModel wind,  RainModel? rain,  CloudsModel clouds,  int dt,  SysModel sys,  int timezone,  int id,  String name,  int cod)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _GeolocationWeatherModel() when $default != null:
 return $default(_that.coord,_that.weather,_that.base,_that.main,_that.visibility,_that.wind,_that.rain,_that.clouds,_that.dt,_that.sys,_that.timezone,_that.id,_that.name,_that.cod);case _:
@@ -247,7 +250,7 @@ return $default(_that.coord,_that.weather,_that.base,_that.main,_that.visibility
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( CoordModel coord,  List<WeatherModel> weather,  String base,  MainModel main,  int visibility,  WindModel wind,  RainModel rain,  CloudsModel clouds,  int dt,  SysModel sys,  int timezone,  int id,  String name,  int cod)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( CoordModel coord,  List<WeatherModel> weather,  String base,  MainModel main,  int visibility,  WindModel wind,  RainModel? rain,  CloudsModel clouds,  int dt,  SysModel sys,  int timezone,  int id,  String name,  int cod)  $default,) {final _that = this;
 switch (_that) {
 case _GeolocationWeatherModel():
 return $default(_that.coord,_that.weather,_that.base,_that.main,_that.visibility,_that.wind,_that.rain,_that.clouds,_that.dt,_that.sys,_that.timezone,_that.id,_that.name,_that.cod);case _:
@@ -267,7 +270,7 @@ return $default(_that.coord,_that.weather,_that.base,_that.main,_that.visibility
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( CoordModel coord,  List<WeatherModel> weather,  String base,  MainModel main,  int visibility,  WindModel wind,  RainModel rain,  CloudsModel clouds,  int dt,  SysModel sys,  int timezone,  int id,  String name,  int cod)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( CoordModel coord,  List<WeatherModel> weather,  String base,  MainModel main,  int visibility,  WindModel wind,  RainModel? rain,  CloudsModel clouds,  int dt,  SysModel sys,  int timezone,  int id,  String name,  int cod)?  $default,) {final _that = this;
 switch (_that) {
 case _GeolocationWeatherModel() when $default != null:
 return $default(_that.coord,_that.weather,_that.base,_that.main,_that.visibility,_that.wind,_that.rain,_that.clouds,_that.dt,_that.sys,_that.timezone,_that.id,_that.name,_that.cod);case _:
@@ -282,7 +285,7 @@ return $default(_that.coord,_that.weather,_that.base,_that.main,_that.visibility
 
 @JsonSerializable(explicitToJson: true)
 class _GeolocationWeatherModel extends GeolocationWeatherModel with DiagnosticableTreeMixin {
-  const _GeolocationWeatherModel({required this.coord, required final  List<WeatherModel> weather, required this.base, required this.main, required this.visibility, required this.wind, required this.rain, required this.clouds, required this.dt, required this.sys, required this.timezone, required this.id, required this.name, required this.cod}): _weather = weather,super._();
+  const _GeolocationWeatherModel({required this.coord, required final  List<WeatherModel> weather, required this.base, required this.main, required this.visibility, required this.wind, this.rain, required this.clouds, required this.dt, required this.sys, required this.timezone, required this.id, required this.name, required this.cod}): _weather = weather,super._();
   factory _GeolocationWeatherModel.fromJson(Map<String, dynamic> json) => _$GeolocationWeatherModelFromJson(json);
 
 @override final  CoordModel coord;
@@ -297,7 +300,7 @@ class _GeolocationWeatherModel extends GeolocationWeatherModel with Diagnosticab
 @override final  MainModel main;
 @override final  int visibility;
 @override final  WindModel wind;
-@override final  RainModel rain;
+@override final  RainModel? rain;
 @override final  CloudsModel clouds;
 @override final  int dt;
 @override final  SysModel sys;
@@ -345,11 +348,11 @@ abstract mixin class _$GeolocationWeatherModelCopyWith<$Res> implements $Geoloca
   factory _$GeolocationWeatherModelCopyWith(_GeolocationWeatherModel value, $Res Function(_GeolocationWeatherModel) _then) = __$GeolocationWeatherModelCopyWithImpl;
 @override @useResult
 $Res call({
- CoordModel coord, List<WeatherModel> weather, String base, MainModel main, int visibility, WindModel wind, RainModel rain, CloudsModel clouds, int dt, SysModel sys, int timezone, int id, String name, int cod
+ CoordModel coord, List<WeatherModel> weather, String base, MainModel main, int visibility, WindModel wind, RainModel? rain, CloudsModel clouds, int dt, SysModel sys, int timezone, int id, String name, int cod
 });
 
 
-@override $CoordModelCopyWith<$Res> get coord;@override $MainModelCopyWith<$Res> get main;@override $WindModelCopyWith<$Res> get wind;@override $RainModelCopyWith<$Res> get rain;@override $CloudsModelCopyWith<$Res> get clouds;@override $SysModelCopyWith<$Res> get sys;
+@override $CoordModelCopyWith<$Res> get coord;@override $MainModelCopyWith<$Res> get main;@override $WindModelCopyWith<$Res> get wind;@override $RainModelCopyWith<$Res>? get rain;@override $CloudsModelCopyWith<$Res> get clouds;@override $SysModelCopyWith<$Res> get sys;
 
 }
 /// @nodoc
@@ -362,7 +365,7 @@ class __$GeolocationWeatherModelCopyWithImpl<$Res>
 
 /// Create a copy of GeolocationWeatherModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? coord = null,Object? weather = null,Object? base = null,Object? main = null,Object? visibility = null,Object? wind = null,Object? rain = null,Object? clouds = null,Object? dt = null,Object? sys = null,Object? timezone = null,Object? id = null,Object? name = null,Object? cod = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? coord = null,Object? weather = null,Object? base = null,Object? main = null,Object? visibility = null,Object? wind = null,Object? rain = freezed,Object? clouds = null,Object? dt = null,Object? sys = null,Object? timezone = null,Object? id = null,Object? name = null,Object? cod = null,}) {
   return _then(_GeolocationWeatherModel(
 coord: null == coord ? _self.coord : coord // ignore: cast_nullable_to_non_nullable
 as CoordModel,weather: null == weather ? _self._weather : weather // ignore: cast_nullable_to_non_nullable
@@ -370,8 +373,8 @@ as List<WeatherModel>,base: null == base ? _self.base : base // ignore: cast_nul
 as String,main: null == main ? _self.main : main // ignore: cast_nullable_to_non_nullable
 as MainModel,visibility: null == visibility ? _self.visibility : visibility // ignore: cast_nullable_to_non_nullable
 as int,wind: null == wind ? _self.wind : wind // ignore: cast_nullable_to_non_nullable
-as WindModel,rain: null == rain ? _self.rain : rain // ignore: cast_nullable_to_non_nullable
-as RainModel,clouds: null == clouds ? _self.clouds : clouds // ignore: cast_nullable_to_non_nullable
+as WindModel,rain: freezed == rain ? _self.rain : rain // ignore: cast_nullable_to_non_nullable
+as RainModel?,clouds: null == clouds ? _self.clouds : clouds // ignore: cast_nullable_to_non_nullable
 as CloudsModel,dt: null == dt ? _self.dt : dt // ignore: cast_nullable_to_non_nullable
 as int,sys: null == sys ? _self.sys : sys // ignore: cast_nullable_to_non_nullable
 as SysModel,timezone: null == timezone ? _self.timezone : timezone // ignore: cast_nullable_to_non_nullable
@@ -413,9 +416,12 @@ $WindModelCopyWith<$Res> get wind {
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$RainModelCopyWith<$Res> get rain {
-  
-  return $RainModelCopyWith<$Res>(_self.rain, (value) {
+$RainModelCopyWith<$Res>? get rain {
+    if (_self.rain == null) {
+    return null;
+  }
+
+  return $RainModelCopyWith<$Res>(_self.rain!, (value) {
     return _then(_self.copyWith(rain: value));
   });
 }/// Create a copy of GeolocationWeatherModel
@@ -2138,7 +2144,7 @@ as String,
 /// @nodoc
 mixin _$WindModel implements DiagnosticableTreeMixin {
 
- double get speed; int get deg; double get gust;
+ double get speed; int get deg; double? get gust;
 /// Create a copy of WindModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2177,7 +2183,7 @@ abstract mixin class $WindModelCopyWith<$Res>  {
   factory $WindModelCopyWith(WindModel value, $Res Function(WindModel) _then) = _$WindModelCopyWithImpl;
 @useResult
 $Res call({
- double speed, int deg, double gust
+ double speed, int deg, double? gust
 });
 
 
@@ -2194,12 +2200,12 @@ class _$WindModelCopyWithImpl<$Res>
 
 /// Create a copy of WindModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? speed = null,Object? deg = null,Object? gust = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? speed = null,Object? deg = null,Object? gust = freezed,}) {
   return _then(_self.copyWith(
 speed: null == speed ? _self.speed : speed // ignore: cast_nullable_to_non_nullable
 as double,deg: null == deg ? _self.deg : deg // ignore: cast_nullable_to_non_nullable
-as int,gust: null == gust ? _self.gust : gust // ignore: cast_nullable_to_non_nullable
-as double,
+as int,gust: freezed == gust ? _self.gust : gust // ignore: cast_nullable_to_non_nullable
+as double?,
   ));
 }
 
@@ -2284,7 +2290,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( double speed,  int deg,  double gust)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( double speed,  int deg,  double? gust)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _WindModel() when $default != null:
 return $default(_that.speed,_that.deg,_that.gust);case _:
@@ -2305,7 +2311,7 @@ return $default(_that.speed,_that.deg,_that.gust);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( double speed,  int deg,  double gust)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( double speed,  int deg,  double? gust)  $default,) {final _that = this;
 switch (_that) {
 case _WindModel():
 return $default(_that.speed,_that.deg,_that.gust);case _:
@@ -2325,7 +2331,7 @@ return $default(_that.speed,_that.deg,_that.gust);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( double speed,  int deg,  double gust)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( double speed,  int deg,  double? gust)?  $default,) {final _that = this;
 switch (_that) {
 case _WindModel() when $default != null:
 return $default(_that.speed,_that.deg,_that.gust);case _:
@@ -2340,12 +2346,12 @@ return $default(_that.speed,_that.deg,_that.gust);case _:
 @JsonSerializable()
 
 class _WindModel extends WindModel with DiagnosticableTreeMixin {
-  const _WindModel({required this.speed, required this.deg, required this.gust}): super._();
+  const _WindModel({required this.speed, required this.deg, this.gust}): super._();
   factory _WindModel.fromJson(Map<String, dynamic> json) => _$WindModelFromJson(json);
 
 @override final  double speed;
 @override final  int deg;
-@override final  double gust;
+@override final  double? gust;
 
 /// Create a copy of WindModel
 /// with the given fields replaced by the non-null parameter values.
@@ -2386,7 +2392,7 @@ abstract mixin class _$WindModelCopyWith<$Res> implements $WindModelCopyWith<$Re
   factory _$WindModelCopyWith(_WindModel value, $Res Function(_WindModel) _then) = __$WindModelCopyWithImpl;
 @override @useResult
 $Res call({
- double speed, int deg, double gust
+ double speed, int deg, double? gust
 });
 
 
@@ -2403,12 +2409,12 @@ class __$WindModelCopyWithImpl<$Res>
 
 /// Create a copy of WindModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? speed = null,Object? deg = null,Object? gust = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? speed = null,Object? deg = null,Object? gust = freezed,}) {
   return _then(_WindModel(
 speed: null == speed ? _self.speed : speed // ignore: cast_nullable_to_non_nullable
 as double,deg: null == deg ? _self.deg : deg // ignore: cast_nullable_to_non_nullable
-as int,gust: null == gust ? _self.gust : gust // ignore: cast_nullable_to_non_nullable
-as double,
+as int,gust: freezed == gust ? _self.gust : gust // ignore: cast_nullable_to_non_nullable
+as double?,
   ));
 }
 

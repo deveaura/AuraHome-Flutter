@@ -17,7 +17,9 @@ _GeolocationWeatherModel _$GeolocationWeatherModelFromJson(
   main: MainModel.fromJson(json['main'] as Map<String, dynamic>),
   visibility: (json['visibility'] as num).toInt(),
   wind: WindModel.fromJson(json['wind'] as Map<String, dynamic>),
-  rain: RainModel.fromJson(json['rain'] as Map<String, dynamic>),
+  rain: json['rain'] == null
+      ? null
+      : RainModel.fromJson(json['rain'] as Map<String, dynamic>),
   clouds: CloudsModel.fromJson(json['clouds'] as Map<String, dynamic>),
   dt: (json['dt'] as num).toInt(),
   sys: SysModel.fromJson(json['sys'] as Map<String, dynamic>),
@@ -36,7 +38,7 @@ Map<String, dynamic> _$GeolocationWeatherModelToJson(
   'main': instance.main.toJson(),
   'visibility': instance.visibility,
   'wind': instance.wind.toJson(),
-  'rain': instance.rain.toJson(),
+  'rain': instance.rain?.toJson(),
   'clouds': instance.clouds.toJson(),
   'dt': instance.dt,
   'sys': instance.sys.toJson(),
@@ -124,7 +126,7 @@ Map<String, dynamic> _$WeatherModelToJson(_WeatherModel instance) =>
 _WindModel _$WindModelFromJson(Map<String, dynamic> json) => _WindModel(
   speed: (json['speed'] as num).toDouble(),
   deg: (json['deg'] as num).toInt(),
-  gust: (json['gust'] as num).toDouble(),
+  gust: (json['gust'] as num?)?.toDouble(),
 );
 
 Map<String, dynamic> _$WindModelToJson(_WindModel instance) =>
