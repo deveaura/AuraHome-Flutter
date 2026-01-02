@@ -6,8 +6,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../features/auth/auth.dart';
 import '../../features/device/device.dart';
 import '../../features/home/domain/entities/device.dart';
-import '../../features/home/home.dart';
 import '../../features/home/presentation/cubit/home_cubit.dart';
+import '../../features/hub/presentation/cubit/hub_cubit.dart';
+import '../../features/hub/presentation/pages/hub_page.dart';
 import '../../features/notifications/presentation/pages/notifications_page.dart';
 import '../../features/settings/settings.dart';
 import '../../features/splash/splash.dart';
@@ -39,8 +40,11 @@ class AppRouter {
           child: MultiBlocProvider(
             providers: [
               BlocProvider(
+                create: (context) => getIt<HubCubit>()..fetchWeather(),
+              ),
+              BlocProvider(
                 create: (context) =>
-                    HomeCubit(getDevices: getIt(), getWeather: getIt()),
+                    HomeCubit(getDevices: getIt())..initialize(),
               ),
               BlocProvider.value(value: getIt<SessionCubit>()..init()),
             ],
@@ -52,7 +56,7 @@ class AppRouter {
             path: '/',
             name: AppRoutes.home,
             pageBuilder: TransitionFactory.slidingPageBuilder(
-              child: HomePage(),
+              child: const HubPage(),
             ),
             routes: [_settingsRoutes(), _notificationRoutes(), _deviceRoutes()],
           ),

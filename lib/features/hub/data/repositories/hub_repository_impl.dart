@@ -1,17 +1,17 @@
-import 'package:aurahome/features/home/domain/entities/geolocation_weather.dart';
 import 'package:dio/dio.dart';
 import 'package:fpdart/fpdart.dart';
 
 import '../../../../core/error/failure.dart';
 import '../../../../core/utilities/logger.dart';
+import '../../domain/entities/geolocation_weather.dart';
 import '../../domain/entities/weather_summary/weather_summary.dart';
-import '../../domain/repositories/home_repository.dart';
+import '../../domain/repositories/hub_repository.dart';
 import '../datasources/weather_remote_datasource.dart';
 
-class HomeRepositoryImpl implements HomeRepository {
+class HubRepositoryImpl implements HubRepository {
   final WeatherRemoteDataSource _weatherRemote;
 
-  const HomeRepositoryImpl({
+  const HubRepositoryImpl({
     required WeatherRemoteDataSource weatherRemoteDataSource,
   }) : _weatherRemote = weatherRemoteDataSource;
 

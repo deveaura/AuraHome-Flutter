@@ -2,12 +2,12 @@ import 'package:fpdart/fpdart.dart';
 
 import '../../../../core/error/failure.dart';
 import '../entities/weather_summary/weather_summary.dart';
-import '../repositories/home_repository.dart';
+import '../repositories/hub_repository.dart';
 
 /// Use case for fetching weather data for a specific location
 /// Returns a lightweight WeatherSummary for UI consumption
 class GetWeather {
-  final HomeRepository _repository;
+  final HubRepository _repository;
 
   const GetWeather(this._repository);
 

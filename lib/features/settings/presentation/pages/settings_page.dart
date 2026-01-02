@@ -34,6 +34,10 @@ class SettingsPage extends StatelessWidget {
             color: Theme.of(context).colorScheme.onSurface,
           ),
         ),
+        leading: BackButton(
+          onPressed: () => context.pop(),
+          color: Theme.of(context).colorScheme.onSurface,
+        ),
         shape: Border(
           bottom: BorderSide(
             color: Theme.of(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart' hide DeviceType;
+import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../core/constants/app_strings.dart';
@@ -36,6 +37,10 @@ class _NotificationsPageContent extends StatelessWidget {
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.surface,
       appBar: AppBar(
+        leading: BackButton(
+          onPressed: () => context.pop(),
+          color: Theme.of(context).colorScheme.onSurface,
+        ),
         backgroundColor: Theme.of(context).colorScheme.surface,
         title: Text(
           AppStrings.notifications,

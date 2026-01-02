@@ -1,88 +1,37 @@
-part of '../pages/home_page.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:skeletonizer/skeletonizer.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 
-class _HomeAppBar extends StatelessWidget {
-  const _HomeAppBar();
+import '../../../../core/error/failure.dart';
+import '../../../../core/theme/app_styles.dart';
+import '../../../../core/utilities/weather_icon_mapper.dart';
+import '../../core/hub_strings.dart';
+import '../../domain/entities/weather_summary/weather_summary.dart';
+import '../cubit/hub_cubit.dart';
 
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      child: Row(
-        children: [
-          _WeatherWidget(),
-          Spacer(),
-          Row(
-            spacing: 8.w,
-            children: [
-              _buildNotificationButton(context),
-              _buildSettingsButton(context),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildNotificationButton(BuildContext context) {
-    return IconButton(
-      onPressed: () {
-        context.goNamed(AppRoutes.notifications);
-      },
-      style: IconButton.styleFrom(
-        minimumSize: Size.zero,
-        padding: EdgeInsets.all(8.r),
-        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-      ),
-      icon: Icon(
-        LucideIcons.bell,
-        size: 24.sp,
-        color: Theme.of(context).colorScheme.onSurface,
-      ),
-    );
-  }
-
-  Widget _buildSettingsButton(BuildContext context) {
-    return IconButton(
-      onPressed: () => context.goNamed(AppRoutes.settings),
-      style: IconButton.styleFrom(
-        minimumSize: Size.zero,
-        padding: EdgeInsets.all(8.r),
-        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-      ),
-      icon: Icon(
-        LucideIcons.settings,
-        size: 24.sp,
-        color: Theme.of(context).colorScheme.onSurface,
-      ),
-    );
-  }
-}
-
-/// Widget that displays current weather information or loading/error states
-class _WeatherWidget extends StatelessWidget {
-  const _WeatherWidget();
+class HubWeatherWidget extends StatelessWidget {
+  const HubWeatherWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<HomeCubit, HomeState>(
-      buildWhen: (previous, current) => current.maybeWhen(
-        fetchingWeather: () => true,
-        fetchedWeather: (_) => true,
-        weatherError: (_) => true,
-        orElse: () => false,
-      ),
+    return BlocBuilder<HubCubit, HubState>(
+      buildWhen: (previous, current) =>
+          previous.weatherState != current.weatherState,
       builder: (context, state) {
-        return state.maybeWhen(
-          fetchingWeather: () => _WeatherLoadingIndicator(),
-          fetchedWeather: (weather) => _WeatherDisplay(weather: weather),
-          weatherError: (failure) => _WeatherErrorDisplay(failure: failure),
-          orElse: () => _WeatherLoadingIndicator(), // Initial state
+        return state.weatherState.when(
+          initial: () => const _WeatherLoadingIndicator(),
+          loading: () => const _WeatherLoadingIndicator(),
+          loaded: (weather) => _WeatherDisplay(weather: weather),
+          error: (failure) => _WeatherErrorDisplay(failure: failure),
         );
       },
     );
   }
 }
 
-/// Loading indicator for weather data using Skeletonizer
 class _WeatherLoadingIndicator extends StatelessWidget {
   const _WeatherLoadingIndicator();
 
@@ -120,7 +69,7 @@ class _WeatherLoadingIndicator extends StatelessWidget {
                   ],
                 ),
               ),
-              Text("Loading weather", style: AppStyles.f12w400),
+              Text(HubStrings.loadingWeather, style: AppStyles.f12w400),
             ],
           ),
         ],
@@ -129,7 +78,6 @@ class _WeatherLoadingIndicator extends StatelessWidget {
   }
 }
 
-/// Display weather data with icon, temperature, and description
 class _WeatherDisplay extends StatelessWidget {
   final WeatherSummary? weather;
 
@@ -138,7 +86,7 @@ class _WeatherDisplay extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (weather == null) {
-      return _WeatherLoadingIndicator();
+      return const _WeatherLoadingIndicator();
     }
 
     return Row(
@@ -199,7 +147,6 @@ class _WeatherDisplay extends StatelessWidget {
   }
 }
 
-/// Display weather error with retry option
 class _WeatherErrorDisplay extends StatelessWidget {
   final Failure failure;
 
@@ -208,7 +155,7 @@ class _WeatherErrorDisplay extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () => context.read<HomeCubit>().refreshWeather(),
+      onTap: () => context.read<HubCubit>().refreshWeather(),
       child: Row(
         spacing: 12.w,
         children: [
@@ -223,7 +170,7 @@ class _WeatherErrorDisplay extends StatelessWidget {
             color: Theme.of(context).colorScheme.error.withValues(alpha: 0.7),
           ),
           Text(
-            AppStrings.weatherRetry,
+            HubStrings.weatherRetry,
             style: AppStyles.f12w400.copyWith(
               color: Theme.of(context).colorScheme.error.withValues(alpha: 0.7),
             ),
@@ -234,7 +181,6 @@ class _WeatherErrorDisplay extends StatelessWidget {
   }
 }
 
-/// Extension to capitalize first letter of a string
 extension StringExtension on String {
   String capitalize() {
     if (isEmpty) return this;

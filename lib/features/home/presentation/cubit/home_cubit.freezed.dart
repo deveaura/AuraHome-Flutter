@@ -55,14 +55,11 @@ extension HomeStatePatterns on HomeState {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Initial value)?  initial,TResult Function( _FetchingWeather value)?  fetchingWeather,TResult Function( _FetchedWeather value)?  fetchedWeather,TResult Function( _WeatherError value)?  weatherError,TResult Function( _FetchingDevices value)?  fetchingDevices,TResult Function( _FetchedDevices value)?  fetchedDevices,TResult Function( _DevicesError value)?  devicesError,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Initial value)?  initial,TResult Function( _FetchingDevices value)?  fetchingDevices,TResult Function( _FetchedDevices value)?  fetchedDevices,TResult Function( _DevicesError value)?  devicesError,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
-return initial(_that);case _FetchingWeather() when fetchingWeather != null:
-return fetchingWeather(_that);case _FetchedWeather() when fetchedWeather != null:
-return fetchedWeather(_that);case _WeatherError() when weatherError != null:
-return weatherError(_that);case _FetchingDevices() when fetchingDevices != null:
+return initial(_that);case _FetchingDevices() when fetchingDevices != null:
 return fetchingDevices(_that);case _FetchedDevices() when fetchedDevices != null:
 return fetchedDevices(_that);case _DevicesError() when devicesError != null:
 return devicesError(_that);case _:
@@ -83,14 +80,11 @@ return devicesError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Initial value)  initial,required TResult Function( _FetchingWeather value)  fetchingWeather,required TResult Function( _FetchedWeather value)  fetchedWeather,required TResult Function( _WeatherError value)  weatherError,required TResult Function( _FetchingDevices value)  fetchingDevices,required TResult Function( _FetchedDevices value)  fetchedDevices,required TResult Function( _DevicesError value)  devicesError,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Initial value)  initial,required TResult Function( _FetchingDevices value)  fetchingDevices,required TResult Function( _FetchedDevices value)  fetchedDevices,required TResult Function( _DevicesError value)  devicesError,}){
 final _that = this;
 switch (_that) {
 case _Initial():
-return initial(_that);case _FetchingWeather():
-return fetchingWeather(_that);case _FetchedWeather():
-return fetchedWeather(_that);case _WeatherError():
-return weatherError(_that);case _FetchingDevices():
+return initial(_that);case _FetchingDevices():
 return fetchingDevices(_that);case _FetchedDevices():
 return fetchedDevices(_that);case _DevicesError():
 return devicesError(_that);case _:
@@ -110,14 +104,11 @@ return devicesError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Initial value)?  initial,TResult? Function( _FetchingWeather value)?  fetchingWeather,TResult? Function( _FetchedWeather value)?  fetchedWeather,TResult? Function( _WeatherError value)?  weatherError,TResult? Function( _FetchingDevices value)?  fetchingDevices,TResult? Function( _FetchedDevices value)?  fetchedDevices,TResult? Function( _DevicesError value)?  devicesError,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Initial value)?  initial,TResult? Function( _FetchingDevices value)?  fetchingDevices,TResult? Function( _FetchedDevices value)?  fetchedDevices,TResult? Function( _DevicesError value)?  devicesError,}){
 final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
-return initial(_that);case _FetchingWeather() when fetchingWeather != null:
-return fetchingWeather(_that);case _FetchedWeather() when fetchedWeather != null:
-return fetchedWeather(_that);case _WeatherError() when weatherError != null:
-return weatherError(_that);case _FetchingDevices() when fetchingDevices != null:
+return initial(_that);case _FetchingDevices() when fetchingDevices != null:
 return fetchingDevices(_that);case _FetchedDevices() when fetchedDevices != null:
 return fetchedDevices(_that);case _DevicesError() when devicesError != null:
 return devicesError(_that);case _:
@@ -137,13 +128,10 @@ return devicesError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  fetchingWeather,TResult Function( WeatherSummary weather)?  fetchedWeather,TResult Function( Failure failure)?  weatherError,TResult Function()?  fetchingDevices,TResult Function( List<Device> devices)?  fetchedDevices,TResult Function( String message)?  devicesError,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  fetchingDevices,TResult Function( List<Device> devices)?  fetchedDevices,TResult Function( String message)?  devicesError,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
-return initial();case _FetchingWeather() when fetchingWeather != null:
-return fetchingWeather();case _FetchedWeather() when fetchedWeather != null:
-return fetchedWeather(_that.weather);case _WeatherError() when weatherError != null:
-return weatherError(_that.failure);case _FetchingDevices() when fetchingDevices != null:
+return initial();case _FetchingDevices() when fetchingDevices != null:
 return fetchingDevices();case _FetchedDevices() when fetchedDevices != null:
 return fetchedDevices(_that.devices);case _DevicesError() when devicesError != null:
 return devicesError(_that.message);case _:
@@ -164,13 +152,10 @@ return devicesError(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  fetchingWeather,required TResult Function( WeatherSummary weather)  fetchedWeather,required TResult Function( Failure failure)  weatherError,required TResult Function()  fetchingDevices,required TResult Function( List<Device> devices)  fetchedDevices,required TResult Function( String message)  devicesError,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  fetchingDevices,required TResult Function( List<Device> devices)  fetchedDevices,required TResult Function( String message)  devicesError,}) {final _that = this;
 switch (_that) {
 case _Initial():
-return initial();case _FetchingWeather():
-return fetchingWeather();case _FetchedWeather():
-return fetchedWeather(_that.weather);case _WeatherError():
-return weatherError(_that.failure);case _FetchingDevices():
+return initial();case _FetchingDevices():
 return fetchingDevices();case _FetchedDevices():
 return fetchedDevices(_that.devices);case _DevicesError():
 return devicesError(_that.message);case _:
@@ -190,13 +175,10 @@ return devicesError(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  fetchingWeather,TResult? Function( WeatherSummary weather)?  fetchedWeather,TResult? Function( Failure failure)?  weatherError,TResult? Function()?  fetchingDevices,TResult? Function( List<Device> devices)?  fetchedDevices,TResult? Function( String message)?  devicesError,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  fetchingDevices,TResult? Function( List<Device> devices)?  fetchedDevices,TResult? Function( String message)?  devicesError,}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
-return initial();case _FetchingWeather() when fetchingWeather != null:
-return fetchingWeather();case _FetchedWeather() when fetchedWeather != null:
-return fetchedWeather(_that.weather);case _WeatherError() when weatherError != null:
-return weatherError(_that.failure);case _FetchingDevices() when fetchingDevices != null:
+return initial();case _FetchingDevices() when fetchingDevices != null:
 return fetchingDevices();case _FetchedDevices() when fetchedDevices != null:
 return fetchedDevices(_that.devices);case _DevicesError() when devicesError != null:
 return devicesError(_that.message);case _:
@@ -238,179 +220,6 @@ String toString() {
 
 
 
-
-/// @nodoc
-
-
-class _FetchingWeather implements HomeState {
-  const _FetchingWeather();
-  
-
-
-
-
-
-
-@override
-bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FetchingWeather);
-}
-
-
-@override
-int get hashCode => runtimeType.hashCode;
-
-@override
-String toString() {
-  return 'HomeState.fetchingWeather()';
-}
-
-
-}
-
-
-
-
-/// @nodoc
-
-
-class _FetchedWeather implements HomeState {
-  const _FetchedWeather({required this.weather});
-  
-
- final  WeatherSummary weather;
-
-/// Create a copy of HomeState
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-_$FetchedWeatherCopyWith<_FetchedWeather> get copyWith => __$FetchedWeatherCopyWithImpl<_FetchedWeather>(this, _$identity);
-
-
-
-@override
-bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FetchedWeather&&(identical(other.weather, weather) || other.weather == weather));
-}
-
-
-@override
-int get hashCode => Object.hash(runtimeType,weather);
-
-@override
-String toString() {
-  return 'HomeState.fetchedWeather(weather: $weather)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class _$FetchedWeatherCopyWith<$Res> implements $HomeStateCopyWith<$Res> {
-  factory _$FetchedWeatherCopyWith(_FetchedWeather value, $Res Function(_FetchedWeather) _then) = __$FetchedWeatherCopyWithImpl;
-@useResult
-$Res call({
- WeatherSummary weather
-});
-
-
-$WeatherSummaryCopyWith<$Res> get weather;
-
-}
-/// @nodoc
-class __$FetchedWeatherCopyWithImpl<$Res>
-    implements _$FetchedWeatherCopyWith<$Res> {
-  __$FetchedWeatherCopyWithImpl(this._self, this._then);
-
-  final _FetchedWeather _self;
-  final $Res Function(_FetchedWeather) _then;
-
-/// Create a copy of HomeState
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? weather = null,}) {
-  return _then(_FetchedWeather(
-weather: null == weather ? _self.weather : weather // ignore: cast_nullable_to_non_nullable
-as WeatherSummary,
-  ));
-}
-
-/// Create a copy of HomeState
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$WeatherSummaryCopyWith<$Res> get weather {
-  
-  return $WeatherSummaryCopyWith<$Res>(_self.weather, (value) {
-    return _then(_self.copyWith(weather: value));
-  });
-}
-}
-
-/// @nodoc
-
-
-class _WeatherError implements HomeState {
-  const _WeatherError(this.failure);
-  
-
- final  Failure failure;
-
-/// Create a copy of HomeState
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-_$WeatherErrorCopyWith<_WeatherError> get copyWith => __$WeatherErrorCopyWithImpl<_WeatherError>(this, _$identity);
-
-
-
-@override
-bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _WeatherError&&(identical(other.failure, failure) || other.failure == failure));
-}
-
-
-@override
-int get hashCode => Object.hash(runtimeType,failure);
-
-@override
-String toString() {
-  return 'HomeState.weatherError(failure: $failure)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class _$WeatherErrorCopyWith<$Res> implements $HomeStateCopyWith<$Res> {
-  factory _$WeatherErrorCopyWith(_WeatherError value, $Res Function(_WeatherError) _then) = __$WeatherErrorCopyWithImpl;
-@useResult
-$Res call({
- Failure failure
-});
-
-
-
-
-}
-/// @nodoc
-class __$WeatherErrorCopyWithImpl<$Res>
-    implements _$WeatherErrorCopyWith<$Res> {
-  __$WeatherErrorCopyWithImpl(this._self, this._then);
-
-  final _WeatherError _self;
-  final $Res Function(_WeatherError) _then;
-
-/// Create a copy of HomeState
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? failure = null,}) {
-  return _then(_WeatherError(
-null == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
-as Failure,
-  ));
-}
-
-
-}
 
 /// @nodoc
 

@@ -19,13 +19,15 @@ import '../../features/notifications/domain/usecases/insert_notification.dart';
 import '../../features/notifications/domain/usecases/mark_notification_as_read.dart';
 // Home feature
 import '../../features/home/data/datasources/devices_remote_datasource.dart';
-import '../../features/home/data/datasources/weather_remote_datasource.dart';
 import '../../features/home/data/repositories/devices_repository_impl.dart';
-import '../../features/home/data/repositories/home_repository_impl.dart';
 import '../../features/home/domain/repositories/devices_repository.dart';
-import '../../features/home/domain/repositories/home_repository.dart';
 import '../../features/home/domain/usecases/get_devices.dart';
-import '../../features/home/domain/usecases/get_weather.dart';
+// Hub feature
+import '../../features/hub/data/datasources/weather_remote_datasource.dart';
+import '../../features/hub/data/repositories/hub_repository_impl.dart';
+import '../../features/hub/domain/repositories/hub_repository.dart';
+import '../../features/hub/domain/usecases/get_weather.dart';
+import '../../features/hub/presentation/cubit/hub_cubit.dart';
 // Device feature
 import '../../features/device/data/datasources/device_mqtt_datasource.dart';
 import '../../features/device/data/datasources/device_remote_datasource.dart';
@@ -43,6 +45,7 @@ part 'auth_dependencies.dart';
 part 'core_dependencies.dart';
 part 'notifications_dependencies.dart';
 part 'home_dependencies.dart';
+part 'hub_dependencies.dart';
 part 'device_dependencies.dart';
 
 /// global getIt
@@ -97,6 +100,9 @@ Future<void> init() async {
 
   // Home feature dependencies
   await initHomeDependencies();
+
+  // Hub feature dependencies
+  await initHubDependencies();
 
   // Device feature dependencies
   await initDeviceDependencies();
