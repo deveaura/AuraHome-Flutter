@@ -5,7 +5,7 @@ import 'package:geolocator/geolocator.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/utilities/logger.dart';
 import '../../domain/entities/device.dart';
-import '../../domain/entities/weather_summary.dart';
+import '../../domain/entities/weather_summary/weather_summary.dart';
 import '../../domain/usecases/get_devices.dart';
 import '../../domain/usecases/get_weather.dart';
 
@@ -106,7 +106,6 @@ class HomeCubit extends Cubit<HomeState> {
       position ??= await Geolocator.getCurrentPosition(
         locationSettings: const LocationSettings(
           accuracy: LocationAccuracy.low,
-          timeLimit: Duration(seconds: 20),
         ),
       );
 
@@ -131,7 +130,9 @@ class HomeCubit extends Cubit<HomeState> {
       );
     } catch (error, stackTrace) {
       logger.severe('[Home Cubit] Error fetching weather', error, stackTrace);
+
       if (isClosed) return;
+
       emit(
         HomeState.weatherError(
           UnexpectedError(

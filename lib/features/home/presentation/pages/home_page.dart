@@ -13,7 +13,7 @@ import '../../../../core/theme/app_styles.dart';
 import '../../../../core/utilities/weather_icon_mapper.dart';
 import '../../../../shared/presentation/widgets/custom_error_widget.dart';
 import '../../domain/entities/device.dart';
-import '../../domain/entities/weather_summary.dart';
+import '../../domain/entities/weather_summary/weather_summary.dart';
 import '../cubit/home_cubit.dart';
 import '../mocks/mock_devices.dart';
 
@@ -48,7 +48,7 @@ class _HomePageState extends State<HomePage> {
         child: Column(
           children: [
             Padding(
-              padding: EdgeInsets.all(24.r).copyWith(bottom: 16.r),
+              padding: EdgeInsets.all(24.r).copyWith(bottom: 16.h),
               child: Column(
                 spacing: 16.h,
                 children: [_HomeAppBar(), _HomeHeader()],

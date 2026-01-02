@@ -4,7 +4,7 @@ import 'package:fpdart/fpdart.dart';
 
 import '../../../../core/error/failure.dart';
 import '../../../../core/utilities/logger.dart';
-import '../../domain/entities/weather_summary.dart';
+import '../../domain/entities/weather_summary/weather_summary.dart';
 import '../../domain/repositories/home_repository.dart';
 import '../datasources/weather_remote_datasource.dart';
 

@@ -2,239 +2,319 @@
 
 ## Architecture Overview
 
-This is a Flutter app using **Clean Architecture** with distinct layers:
+This is a Flutter app using **Clean Architecture** with three distinct layers per feature:
 
 - **Domain Layer** (`lib/features/*/domain/`): Business logic, entities (using `@freezed`), repository interfaces, and use cases
-- **Data Layer** (`lib/features/*/data/`): Repository implementations, data sources (remote/local), and models (with `.g.dart` & `.freezed.dart`)
+- **Data Layer** (`lib/features/*/data/`): Repository implementations, data sources (remote/local/mqtt), and models (with `.g.dart` & `.freezed.dart`)
 - **Presentation Layer** (`lib/features/*/presentation/`): UI (pages/widgets) and state management (Cubits with `flutter_bloc`)
 
 ### Feature Structure
-Each feature (auth, home, settings, splash) exports through a barrel file (`feature.dart`):
+Each feature exports through a barrel file (`feature.dart`):
 ```dart
-// Example: lib/features/auth/auth.dart exports all auth components
+// Example: lib/features/auth/auth.dart
 export 'data/datasources/auth_local_datasource.dart';
 export 'domain/repositories/auth_repository.dart';
-export 'presentation/cubit/auth_cubit.dart';
+export 'domain/usecases/login_user.dart';
+export 'domain/entities/login_result/login_result.dart';
+export 'presentation/cubit/auth/auth_cubit.dart';
+export 'presentation/pages/login/login_page.dart';
 ```
+**Key Features**: `auth`, `home`, `device`, `notifications`, `settings`, `splash`
 
 ## Critical Patterns
 
 ### 1. Error Handling with fpdart
 All repository methods return `TaskEither<Failure, T>` from `fpdart`:
 ```dart
+// Repository interface
+TaskEither<Failure, LoginResult> login(String email, String password);
+
+// Implementation
 TaskEither<Failure, LoginResult> login(String email, String password) {
   return TaskEither.tryCatch(
-    () async { /* implementation */ },
+    () async => await _remoteDataSource.login(email, password),
     (error, stackTrace) => Failure.handleError(error),
   );
 }
+
+// Use case execution
+final result = await _loginUser(email: email, password: password).run();
 ```
-Use cases call `.run()` to execute: `await _loginUser(email: email, password: password).run()`
 
 ### 2. Sealed Failure Classes
-Custom error handling via sealed `Failure` class (`lib/core/error/failure.dart`) with pattern matching:
-- `NetworkError`, `UnauthorizedError`, `ServerError`, `UnprocessableContent` (validation errors with `formattedErrors` getter)
-- Always use `Failure.handleError(error)` to convert `DioException` to typed failures
+Custom error handling via sealed `Failure` class (`lib/core/error/failure.dart`):
+- Types: `NetworkError`, `UnauthorizedError`, `ServerError`, `ForbiddenError`, `NotFoundError`, `UnprocessableContent`
+- `UnprocessableContent` has `formattedErrors` getter for validation errors
+- Always convert exceptions: `Failure.handleError(error)` (auto-handles `DioException`)
 
 ### 3. Code Generation
-Run when modifying models/entities/cubits:
+Run after modifying models/entities/cubits/database:
 ```bash
 dart run build_runner build --delete-conflicting-outputs
 ```
-- Freezed: Immutable classes with union types (`.freezed.dart`)
-- JSON Serialization: API models (`.g.dart`) with `field_rename: snake` (see `build.yaml`)
-- Generate for: `@freezed` classes, `@JsonSerializable()` models
+Generates:
+- **Freezed**: `.freezed.dart` for immutable classes with union types
+- **JSON**: `.g.dart` for API models (snake_case via `build.yaml`)
+- **Drift**: `.drift.dart` for database DAOs
 
 ### 4. Dependency Injection (GetIt)
-Centralized in `lib/core/dependencies/injection_container.dart` with feature-specific parts:
-- **Singletons**: `Dio`, `SharedPreferencesWithCache`, `FlutterSecureStorage`, `ThemeCubit`
-- **Factories**: Use cases (LoginUser, GetTokens, etc.)
-- Helper functions: `_registerSingletonIfAbsent`, `_registerFactoryIfAbsent`
-- Access via `getIt<Type>()` or `getIt()` with type inference
+Located in `lib/core/dependencies/injection_container.dart` with feature-specific parts:
+```dart
+// Structure
+part 'auth_dependencies.dart';
+part 'home_dependencies.dart';
+final getIt = GetIt.instance;
+
+// Registration
+await init(); // Call in main.dart
+
+// Usage
+final cubit = AuthCubit(
+  loginUser: getIt(),
+  sendEmailOtp: getIt(),
+  verify2fa: getIt(),
+);
+```
+**Singletons**: `Dio`, `SharedPreferencesWithCache`, `FlutterSecureStorage`, `ThemeCubit`, `SessionCubit`  
+**Factories**: Use cases, repositories, data sources
 
 ### 5. Auth Flow & Token Management
-- **AuthInterceptor** (`lib/core/network/auth_interceptor.dart`): Auto-attaches tokens, handles 401 with refresh queue, clears tokens on refresh failure
-- **SessionCubit** (`lib/shared/presentation/cubit/session/session_cubit.dart`): Wraps app via ShellRoute, manages auth state
-- Tokens stored in `FlutterSecureStorage`, user cache in `SharedPreferences`
-- Login results use union types: `authenticated`, `twoFactorRequired`, `emailVerificationRequired`
+**Critical Files:**
+- `lib/core/network/auth_interceptor.dart`: Auto-attaches Bearer token, queues requests during refresh, handles 401 errors
+- `lib/shared/presentation/cubit/session/session_cubit.dart`: App-wide auth state, wraps app via ShellRoute
+- Tokens: Stored in `FlutterSecureStorage`, user cache in `SharedPreferences`
+
+**Login Union Types** (`LoginResult`):
+```dart
+const factory LoginResult.authenticated({required User user, required AuthTokens tokens});
+const factory LoginResult.twoFactorRequired({required int userId, required String twoFactorMethod});
+const factory LoginResult.emailVerificationRequired({required int userId});
+```
+
+**Token Refresh Flow**: AuthInterceptor queues failed 401 requests → refreshes token once → retries queued requests → on refresh failure, clears tokens and logs out
 
 ### 6. Routing (go_router)
-Routes defined in `lib/core/router/app_router.dart`:
-- Root navigator: `AppRouter.rootNavKey`
-- ShellRoute wraps authenticated screens with `SessionCubit` and `QuitOnDoubleBack`
-- OTP redirect guards prevent direct access
-- Custom transitions: `TransitionFactory.slidingPageBuilder()`, `fadingPageBuilder()`
+Located in `lib/core/router/app_router.dart`:
+```dart
+static final rootNavKey = GlobalKey<NavigatorState>();
+static final goRouter = GoRouter(
+  navigatorKey: rootNavKey,
+  initialLocation: '/splash',
+  routes: [
+    _authRoutes(), // Login, OTP, etc.
+    ShellRoute( // Wraps authenticated screens
+      builder: (context, state, child) => QuitOnDoubleBack(
+        child: MultiBlocProvider(
+          providers: [
+            BlocProvider(create: (_) => HomeCubit(...)),
+            BlocProvider.value(value: getIt<SessionCubit>()..init()),
+          ],
+          child: child,
+        ),
+      ),
+      routes: [GoRoute(path: '/', name: AppRoutes.home, ...)],
+    ),
+  ],
+);
+```
+**Custom Transitions**: `TransitionFactory.slidingPageBuilder()`, `fadingPageBuilder()`
 
 ## Development Workflow
 
 ### Environment Variables
-Set via `--dart-define` (not in code):
-- `BASE_API_URL`: API base URL
-- `SENTRY_DSN`: Sentry crash reporting
-- `OPENWEATHER_API_KEY`: Weather API key
-
-Example:
+**Never hardcode!** Use `--dart-define`:
 ```bash
-flutter run --dart-define=BASE_API_URL=https://api.example.com --dart-define=SENTRY_DSN=https://...
+flutter run --dart-define=BASE_API_URL=https://api.example.com \
+            --dart-define=SENTRY_DSN=https://... \
+            --dart-define=OPENWEATHER_API_KEY=abc123
 ```
 
 ### Theme & Localization
-- **Theme**: Light/dark modes via `ThemeCubit`, Google Fonts (Noto Sans/Arabic), defined in `lib/core/theme/`
-- **Localization**: `easy_localization` with `assets/translations/{en,ar}.json`, locale switching via `AppLocals`
-- Design system: `ScreenUtilInit` with 390×844 base, colors in `lib/core/theme/app_colors.dart`
+- **Theme**: Light/dark via `ThemeCubit`, Google Fonts (Noto Sans/Arabic), files in `lib/core/theme/`
+- **Localization**: `easy_localization`, translations in `assets/translations/{en,ar}.json`
+- **Design System**: `ScreenUtilInit` (390×844 base), `AppColors`, `AppStyles`
 
 ### Firebase & Monitoring
-- **Firebase**: Initialized in `main.dart`, config in `firebase_options.dart` (generated via FlutterFire CLI)
-- **Sentry**: Environment-aware sampling (prod: 5% traces, 20% profiles, 80% error replays), integrates with Dio/Drift/Logging
-- **Logging**: Custom logger in `lib/core/utilities/logger.dart`, logs to Sentry via `LoggingIntegration`
+- **Firebase**: FCM for push notifications, initialized in `main.dart`, config in `firebase_options.dart`
+- **Sentry**: 
+  - Prod sampling: 5% traces, 20% profiles, 80% error replays
+  - Integrations: Dio, Drift, Logging
+  - Custom logger: `lib/core/utilities/logger.dart`
 
 ### API Service Pattern
-Centralized HTTP client (`lib/core/services/api_service.dart`) wraps Dio with:
-- Base URL from environment
-- Standard headers: `Accept: application/json`
-- Methods: `get()`, `post()`, `put()`, `delete()`, `download()`
-- Sentry integration: `dio.addSentry()`
+Static wrapper around Dio (`lib/core/services/api_service.dart`):
+```dart
+// Define URL in lib/core/constants/api_urls.dart
+static const login = "/api/auth/login";
+
+// Use in data source
+final response = await ApiService.post(url: ApiUrls.login, data: {...});
+final model = LoginResponseModel.fromJson(response.data);
+```
+Methods: `get()`, `post()`, `put()`, `delete()`, `download()`
 
 ### Local Database (Drift)
-- **Database**: Drift SQLite database in `lib/core/database/` with schema versioning and migration support
-- **Current Schema**: v1 with `firebase_topics` table for storing FCM topic subscriptions
-- **Structure**: Tables in `tables/`, DAOs in `daos/`, migrations in `migrations/`, schema snapshots in `schemas/`
-- **Access Pattern**: Use DAOs (e.g., `FirebaseTopicsDao`) via `AppDatabase.create()` singleton
-- **Migration Workflow**: See `lib/core/database/migrations/README.md` for Laravel-style migration steps
-- **Schema Export**: Run `dart run drift_dev schema dump` after schema changes, then `drift_dev schema generate`
+**Location**: `lib/core/database/`  
+**Migration Workflow** (see `migrations/README.md`):
+1. Edit table in `tables/`, bump `schemaVersion` in `app_database.dart`
+2. Run `dart run drift_dev schema dump lib/core/database/app_database.dart lib/core/database/schemas/`
+3. Run `dart run drift_dev schema generate lib/core/database/schemas/ lib/core/database/schemas/`
+4. Create migration file in `migrations/`, register in `app_database.dart`
+5. Run `dart run build_runner build --delete-conflicting-outputs`
+
+### MQTT (IoT Device Communication)
+**Service**: `lib/core/services/mqtt_service.dart` (wraps `mqtt_client`)  
+**Data Source**: `lib/features/device/data/datasources/device_mqtt_datasource.dart`  
+**Flow**: Connect → Subscribe to sensor topic → Stream sensor readings → Publish control commands
 
 ## Code Conventions
 
-- **Naming**: Private fields with `_` prefix (e.g., `_loginUser`), use `final` for dependencies
-- **State Classes**: Freezed with union types, file suffix `_state.dart`, part of cubit file
-- **Cubit Methods**: Emit loading state first, check `isClosed` before emitting after async operations
-- **Models vs Entities**: Models (data layer) have `.toEntity()`, entities (domain) are pure business objects
-- **File Exports**: Barrel files for features, use relative imports within feature, absolute for cross-feature
-- **Widget Keys**: Required for all stateless/stateful widgets: `const MyWidget({super.key})`
+### General
+- **Private members**: Prefix with `_` (e.g., `_loginUser`, `_buildHeader()`)
+- **Dependencies**: Always `final`, injected via constructor
+- **Widget keys**: Always `const MyWidget({super.key})`
+- **Imports**: Relative within feature, absolute for cross-feature
+
+### State Management (Cubits)
+```dart
+class AuthCubit extends Cubit<AuthState> {
+  final LoginUser _loginUser;
+  
+  AuthCubit({required LoginUser loginUser})
+      : _loginUser = loginUser,
+        super(AuthState.initial());
+
+  Future<void> login(String email, String password) async {
+    emit(AuthState.loading()); // Always emit loading first
+    final result = await _loginUser(email: email, password: password).run();
+    if (isClosed) return; // Check before emitting after async
+    result.match(
+      (failure) => emit(AuthState.error(failure.toString())),
+      (loginResult) => emit(AuthState.success(loginResult)),
+    );
+  }
+}
+```
+**State File**: `part 'auth_state.dart';` with `@freezed` union types
+
+### Models vs Entities
+- **Models** (data layer): `@freezed` + `@JsonSerializable()`, have `.toEntity()` method
+- **Entities** (domain layer): `@freezed` only, pure business objects
 
 ## UI & Design System Rules
 
 ### String Constants
-**NO static strings in UI code.** All user-facing strings must be defined in `lib/core/constants/app_strings.dart`:
+**MANDATORY**: All user-facing strings in `lib/core/constants/app_strings.dart`:
 ```dart
-// ❌ BAD
+// ❌ NEVER
 Text("Login")
 
-// ✅ GOOD
+// ✅ ALWAYS
 Text(AppStrings.login)
 ```
 
 ### Icons
-Use **ONLY** `lucide_icons_flutter` package for icons. Import and use `LucideIcons`:
+**ONLY** `lucide_icons_flutter`:
 ```dart
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-// Examples from codebase:
 Icon(LucideIcons.shield, size: 12.sp)
-Icon(LucideIcons.eyeOff)  // Password visibility
-Icon(LucideIcons.bell)    // Notifications
-Icon(LucideIcons.settings)
+Icon(LucideIcons.bell)
+Icon(LucideIcons.eyeOff) // Password visibility
 ```
 
 ### Text Styles
-Use predefined styles from `lib/core/theme/app_styles.dart`. Never define inline text styles:
+**ONLY** predefined styles from `lib/core/theme/app_styles.dart`:
 ```dart
-// ❌ BAD
+// ❌ NEVER
 Text("Hello", style: TextStyle(fontSize: 16, fontWeight: FontWeight.w400))
 
-// ✅ GOOD
+// ✅ ALWAYS
 Text(AppStrings.hello, style: AppStyles.f16w400)
-Text(
-  AppStrings.title,
-  style: AppStyles.f18w700.copyWith(color: Colors.red),
-)
+Text(AppStrings.title, style: AppStyles.f18w700.copyWith(color: Colors.red))
 ```
-Available: `f{size}w{weight}` (e.g., `f14w400`, `f16w700`, `f20w600`)
+Pattern: `f{fontSize}w{fontWeight}` (e.g., `f14w400`, `f20w700`)
 
 ### Animations
-Use **ONLY** `flutter_animate` package. Never use standard Flutter animation controllers:
+**ONLY** `flutter_animate`:
 ```dart
 import 'package:flutter_animate/flutter_animate.dart';
 
-// Basic animations:
+// Basic
 Text("Hello").animate().fadeIn(duration: 300.ms)
 
-// Conditional animations with target parameter:
-Text("Error")
-  .animate(target: hasError ? 1 : 0)
-  .shake(duration: 400.ms)
+// Conditional (target: 0-1 triggers animation)
+Text("Error").animate(target: hasError ? 1 : 0).shake(duration: 400.ms)
 
-// Utility functions from lib/core/utilities/animations.dart:
-Column(
-  children: items.map((item) => 
-    ItemWidget(item).animateStaggeredEntrance(index: i)
-  ).toList(),
-)
+// Staggered list (use utility from lib/core/utilities/animations.dart)
+ItemWidget(item).animateStaggeredEntrance(index: i)
 ```
-**Key feature**: Use `target` parameter (0-1) to trigger conditional animations based on state changes.
 
 ### Widget Extraction
-Extract widgets aggressively to keep files readable. Use private classes for page-specific widgets:
+Extract complex widgets into private classes using `part of`:
 ```dart
-// In home_page.dart:
+// File: lib/features/home/presentation/widgets/home_header.dart
 part of '../pages/home_page.dart';
 
-class _HomeAppBar extends StatelessWidget {
-  const _HomeAppBar();
+class _HomeHeader extends StatelessWidget {
+  const _HomeHeader(); // No key needed for private widgets
   
   @override
   Widget build(BuildContext context) {
-    return Row(
+    return Column(
       children: [
-        _buildWeatherWidget(context),
-        _buildNotificationButton(context),
+        _buildTitle(context),
+        _buildSubtitle(),
       ],
     );
   }
   
-  Widget _buildWeatherWidget(BuildContext context) {
-    return Row(children: [...]);
+  Widget _buildTitle(BuildContext context) {
+    return Text(AppStrings.title, style: AppStyles.f32w700);
   }
 }
 ```
-Pattern: Break down complex pages into `_PrivateWidgets` and `_buildMethodName()` helper methods.
 
 ## Testing & Building
 
-- **No Tests**: Currently no test directory exists
-- **Android Build**: Uses Kotlin scripts (`.gradle.kts`), signing configured via `key.properties`
-- **Icons/Splash**: Generated via `flutter_launcher_icons` and `flutter_native_splash` (see `flutter_launcher_icons.yaml`)
-- **Analysis**: `flutter analyze` with `flutter_lints` rules, `invalid_annotation_target: ignore` for freezed
+- **Tests**: No test directory currently exists
+- **Android**: Kotlin Gradle scripts (`.gradle.kts`), signing via `key.properties`
+- **Icons/Splash**: Auto-generated via `flutter_launcher_icons` and `flutter_native_splash`
+- **Analysis**: `flutter analyze` with `flutter_lints`, ignores `invalid_annotation_target` for freezed
 
 ## Common Tasks
 
-**Add New Feature:**
-1. Create folder: `lib/features/new_feature/{data,domain,presentation}`
-2. Define entities (domain), models (data), repository interface (domain), implementation (data)
-3. Register in `injection_container.dart` (data sources → repository → use cases)
-4. Create cubit with freezed state, add pages/widgets
-5. Export in `new_feature.dart`, add route in `app_router.dart`
+### Add New Feature
+1. Create: `lib/features/new_feature/{data,domain,presentation}`
+2. Domain: Define entities, repository interface, use cases
+3. Data: Create models, data sources, repository implementation
+4. DI: Register in `injection_container.dart` (data source → repository → use case)
+5. Presentation: Create cubit with freezed state, pages/widgets
+6. Export: Create `new_feature.dart` barrel file
+7. Route: Add to `app_router.dart`
 
-**Add API Endpoint:**
-1. Define URL constant in `lib/core/constants/api_urls.dart`
-2. Create method in remote data source (e.g., `AuthRemoteDataSource`)
-3. Implement in data source impl, call via `ApiService.post/get()`
-4. Create model with `@freezed` + `@JsonSerializable`, run build_runner
-5. Add method to repository interface & implementation
-6. Create use case, register in DI, use in cubit
+### Add API Endpoint
+1. URL: Add constant to `lib/core/constants/api_urls.dart`
+2. Data Source: Create/update remote data source interface and implementation
+3. Call: Use `ApiService.post/get(url: ApiUrls.myEndpoint, data: {...})`
+4. Model: Create with `@freezed` + `@JsonSerializable`, run build_runner
+5. Repository: Add method to interface and implementation
+6. Use Case: Create and register in DI
+7. Cubit: Inject use case and call in cubit method
 
-**Add Database Table:**
-1. Create table definition in `lib/core/database/tables/` (e.g., `my_table.dart`)
-2. Create DAO in `lib/core/database/daos/` with CRUD operations
-3. Add table and DAO to `@DriftDatabase` annotation in `app_database.dart`
-4. Bump `schemaVersion` in `app_database.dart`
-5. Run `dart run build_runner build --delete-conflicting-outputs`
-6. Export schema: `dart run drift_dev schema dump lib/core/database/app_database.dart lib/core/database/schemas/`
-7. Generate classes: `dart run drift_dev schema generate lib/core/database/schemas/ lib/core/database/schemas/`
-8. Create migration file in `migrations/` and register in `app_database.dart`
+### Add Database Table
+1. Table: Create in `lib/core/database/tables/my_table.dart`
+2. DAO: Create in `lib/core/database/daos/my_dao.dart`
+3. Register: Add to `@DriftDatabase` in `app_database.dart`
+4. Version: Bump `schemaVersion` in `app_database.dart`
+5. Build: `dart run build_runner build --delete-conflicting-outputs`
+6. Schema: `dart run drift_dev schema dump lib/core/database/app_database.dart lib/core/database/schemas/`
+7. Generate: `dart run drift_dev schema generate lib/core/database/schemas/ lib/core/database/schemas/`
+8. Migrate: Create migration file in `migrations/`, register in `app_database.dart`
 
-**Debug Auth Issues:**
-- Check `AuthInterceptor` logs for token refresh flow
-- Verify `SessionCubit` state in ShellRoute
-- Use `SessionExpiredDialog` for user-facing 401 errors
-- Whitelist endpoints (login, refresh) to skip interceptor logic
+### Debug Auth Issues
+- **Interceptor Logs**: Check `AuthInterceptor` for token refresh flow
+- **Session State**: Verify `SessionCubit` state via Flutter DevTools
+- **Token Storage**: Check `FlutterSecureStorage` for access/refresh tokens
+- **Whitelist**: Ensure login/refresh endpoints skip auth interceptor
+- **Dialog**: `SessionExpiredDialog` shows on 401 after failed refresh

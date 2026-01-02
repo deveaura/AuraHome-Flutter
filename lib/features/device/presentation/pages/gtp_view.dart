@@ -281,26 +281,21 @@ class _GTPViewState extends State<GTPView> {
     return StreamBuilder<List<AppNotification>>(
       stream: notificationsRepository.watchAllNotifications(),
       builder: (context, snapshot) {
-        if (!snapshot.hasData) {
-          return const SizedBox.shrink();
-        }
-
         // Filter notifications for this specific device and take most recent 5
-        final deviceNotifications = snapshot.data!
-            .where(
-              (notification) =>
-                  notification.data.deviceToken == widget.device.deviceToken,
-            )
-            .take(5)
-            .toList();
-
-        if (deviceNotifications.isEmpty) {
-          return const SizedBox.shrink();
-        }
+        final deviceNotifications = snapshot.hasData
+            ? snapshot.data!
+                  .where(
+                    (notification) =>
+                        notification.data.deviceToken ==
+                        widget.device.deviceToken,
+                  )
+                  .take(5)
+                  .toList()
+            : <AppNotification>[];
 
         return Container(
           width: double.infinity,
-          padding: EdgeInsets.all(16.w),
+          padding: EdgeInsets.all(16.r),
           decoration: _buildCardDecoration(context),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -312,17 +307,32 @@ class _GTPViewState extends State<GTPView> {
                 ),
               ),
               SizedBox(height: 12.h),
-              ListView.separated(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: deviceNotifications.length,
-                separatorBuilder: (context, index) => SizedBox(height: 8.h),
-                itemBuilder: (context, index) {
-                  return _RecentEventItem(
-                    notification: deviceNotifications[index],
-                  );
-                },
-              ),
+              if (deviceNotifications.isEmpty)
+                Padding(
+                  padding: EdgeInsets.symmetric(vertical: 16.h),
+                  child: Center(
+                    child: Text(
+                      AppStrings.nothingToShow,
+                      style: AppStyles.f14w400.copyWith(
+                        color: Theme.of(
+                          context,
+                        ).colorScheme.onSurface.withValues(alpha: 0.5),
+                      ),
+                    ),
+                  ),
+                )
+              else
+                ListView.separated(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: deviceNotifications.length,
+                  separatorBuilder: (context, index) => SizedBox(height: 8.h),
+                  itemBuilder: (context, index) {
+                    return _RecentEventItem(
+                      notification: deviceNotifications[index],
+                    );
+                  },
+                ),
             ],
           ),
         );

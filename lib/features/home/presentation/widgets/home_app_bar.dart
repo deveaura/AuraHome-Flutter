@@ -93,20 +93,32 @@ class _WeatherLoadingIndicator extends StatelessWidget {
       child: Row(
         spacing: 12.w,
         children: [
-          Icon(
-            LucideIcons.mapPin,
-            size: 16.sp,
-            color: Theme.of(context).colorScheme.onSurface,
+          Skeleton.keep(
+            child: Icon(
+              LucideIcons.mapPin,
+              size: 16.sp,
+              color: Theme.of(context).colorScheme.onSurface,
+            ),
           ),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                spacing: 8.w,
-                children: [
-                  Icon(LucideIcons.sun, size: 20.sp),
-                  Text("25°C", style: AppStyles.f16w400),
-                ],
+              Skeleton.unite(
+                child: Row(
+                  spacing: 8.w,
+                  children: [
+                    Icon(LucideIcons.sun, size: 20.sp),
+                    Text("25", style: AppStyles.f16w400),
+                    Text(
+                      "°C",
+                      style: AppStyles.f16w400.copyWith(
+                        color: Theme.of(
+                          context,
+                        ).colorScheme.onSurface.withValues(alpha: 0.8),
+                      ),
+                    ),
+                  ],
+                ),
               ),
               Text("Loading weather", style: AppStyles.f12w400),
             ],

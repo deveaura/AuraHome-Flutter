@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../../domain/entities/geolocation_weather.dart';
-import '../../../domain/entities/weather_summary.dart';
+import '../../../domain/entities/weather_summary/weather_summary.dart';
 
 part 'geolocation_weather_model.freezed.dart';
 part 'geolocation_weather_model.g.dart';
