@@ -5,6 +5,7 @@ abstract class HubState with _$HubState {
   const factory HubState({
     @Default(0) int pageIndex,
     @Default(HubWeatherState.initial()) HubWeatherState weatherState,
+    @Default(false) bool shouldAnimateToPage,
   }) = _HubState;
 }
 

@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$HubState {
 
- int get pageIndex; HubWeatherState get weatherState;
+ int get pageIndex; HubWeatherState get weatherState; bool get shouldAnimateToPage;
 /// Create a copy of HubState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $HubStateCopyWith<HubState> get copyWith => _$HubStateCopyWithImpl<HubState>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is HubState&&(identical(other.pageIndex, pageIndex) || other.pageIndex == pageIndex)&&(identical(other.weatherState, weatherState) || other.weatherState == weatherState));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HubState&&(identical(other.pageIndex, pageIndex) || other.pageIndex == pageIndex)&&(identical(other.weatherState, weatherState) || other.weatherState == weatherState)&&(identical(other.shouldAnimateToPage, shouldAnimateToPage) || other.shouldAnimateToPage == shouldAnimateToPage));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,pageIndex,weatherState);
+int get hashCode => Object.hash(runtimeType,pageIndex,weatherState,shouldAnimateToPage);
 
 @override
 String toString() {
-  return 'HubState(pageIndex: $pageIndex, weatherState: $weatherState)';
+  return 'HubState(pageIndex: $pageIndex, weatherState: $weatherState, shouldAnimateToPage: $shouldAnimateToPage)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $HubStateCopyWith<$Res>  {
   factory $HubStateCopyWith(HubState value, $Res Function(HubState) _then) = _$HubStateCopyWithImpl;
 @useResult
 $Res call({
- int pageIndex, HubWeatherState weatherState
+ int pageIndex, HubWeatherState weatherState, bool shouldAnimateToPage
 });
 
 
@@ -62,11 +62,12 @@ class _$HubStateCopyWithImpl<$Res>
 
 /// Create a copy of HubState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? pageIndex = null,Object? weatherState = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? pageIndex = null,Object? weatherState = null,Object? shouldAnimateToPage = null,}) {
   return _then(_self.copyWith(
 pageIndex: null == pageIndex ? _self.pageIndex : pageIndex // ignore: cast_nullable_to_non_nullable
 as int,weatherState: null == weatherState ? _self.weatherState : weatherState // ignore: cast_nullable_to_non_nullable
-as HubWeatherState,
+as HubWeatherState,shouldAnimateToPage: null == shouldAnimateToPage ? _self.shouldAnimateToPage : shouldAnimateToPage // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 /// Create a copy of HubState
@@ -160,10 +161,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int pageIndex,  HubWeatherState weatherState)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int pageIndex,  HubWeatherState weatherState,  bool shouldAnimateToPage)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _HubState() when $default != null:
-return $default(_that.pageIndex,_that.weatherState);case _:
+return $default(_that.pageIndex,_that.weatherState,_that.shouldAnimateToPage);case _:
   return orElse();
 
 }
@@ -181,10 +182,10 @@ return $default(_that.pageIndex,_that.weatherState);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int pageIndex,  HubWeatherState weatherState)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int pageIndex,  HubWeatherState weatherState,  bool shouldAnimateToPage)  $default,) {final _that = this;
 switch (_that) {
 case _HubState():
-return $default(_that.pageIndex,_that.weatherState);case _:
+return $default(_that.pageIndex,_that.weatherState,_that.shouldAnimateToPage);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -201,10 +202,10 @@ return $default(_that.pageIndex,_that.weatherState);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int pageIndex,  HubWeatherState weatherState)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int pageIndex,  HubWeatherState weatherState,  bool shouldAnimateToPage)?  $default,) {final _that = this;
 switch (_that) {
 case _HubState() when $default != null:
-return $default(_that.pageIndex,_that.weatherState);case _:
+return $default(_that.pageIndex,_that.weatherState,_that.shouldAnimateToPage);case _:
   return null;
 
 }
@@ -216,11 +217,12 @@ return $default(_that.pageIndex,_that.weatherState);case _:
 
 
 class _HubState implements HubState {
-  const _HubState({this.pageIndex = 0, this.weatherState = const HubWeatherState.initial()});
+  const _HubState({this.pageIndex = 0, this.weatherState = const HubWeatherState.initial(), this.shouldAnimateToPage = false});
   
 
 @override@JsonKey() final  int pageIndex;
 @override@JsonKey() final  HubWeatherState weatherState;
+@override@JsonKey() final  bool shouldAnimateToPage;
 
 /// Create a copy of HubState
 /// with the given fields replaced by the non-null parameter values.
@@ -232,16 +234,16 @@ _$HubStateCopyWith<_HubState> get copyWith => __$HubStateCopyWithImpl<_HubState>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _HubState&&(identical(other.pageIndex, pageIndex) || other.pageIndex == pageIndex)&&(identical(other.weatherState, weatherState) || other.weatherState == weatherState));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _HubState&&(identical(other.pageIndex, pageIndex) || other.pageIndex == pageIndex)&&(identical(other.weatherState, weatherState) || other.weatherState == weatherState)&&(identical(other.shouldAnimateToPage, shouldAnimateToPage) || other.shouldAnimateToPage == shouldAnimateToPage));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,pageIndex,weatherState);
+int get hashCode => Object.hash(runtimeType,pageIndex,weatherState,shouldAnimateToPage);
 
 @override
 String toString() {
-  return 'HubState(pageIndex: $pageIndex, weatherState: $weatherState)';
+  return 'HubState(pageIndex: $pageIndex, weatherState: $weatherState, shouldAnimateToPage: $shouldAnimateToPage)';
 }
 
 
@@ -252,7 +254,7 @@ abstract mixin class _$HubStateCopyWith<$Res> implements $HubStateCopyWith<$Res>
   factory _$HubStateCopyWith(_HubState value, $Res Function(_HubState) _then) = __$HubStateCopyWithImpl;
 @override @useResult
 $Res call({
- int pageIndex, HubWeatherState weatherState
+ int pageIndex, HubWeatherState weatherState, bool shouldAnimateToPage
 });
 
 
@@ -269,11 +271,12 @@ class __$HubStateCopyWithImpl<$Res>
 
 /// Create a copy of HubState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? pageIndex = null,Object? weatherState = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? pageIndex = null,Object? weatherState = null,Object? shouldAnimateToPage = null,}) {
   return _then(_HubState(
 pageIndex: null == pageIndex ? _self.pageIndex : pageIndex // ignore: cast_nullable_to_non_nullable
 as int,weatherState: null == weatherState ? _self.weatherState : weatherState // ignore: cast_nullable_to_non_nullable
-as HubWeatherState,
+as HubWeatherState,shouldAnimateToPage: null == shouldAnimateToPage ? _self.shouldAnimateToPage : shouldAnimateToPage // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

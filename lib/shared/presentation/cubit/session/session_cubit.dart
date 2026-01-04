@@ -52,7 +52,9 @@ class SessionCubit extends Cubit<SessionState> {
     if (isClosed) return;
 
     if (user != null) {
-      emit(SessionState.authenticated(user: user));
+      emit(
+        SessionState.authenticated(user: user, hasActiveSubscription: false),
+      );
     } else {
       emit(SessionState.unauthenticated());
     }
@@ -107,15 +109,6 @@ class SessionCubit extends Cubit<SessionState> {
     }
   }
 
-  void onAvatarUpdated(String? avatarUrl) {
-    state.maybeWhen(
-      authenticated: (user) {
-        emit(SessionState.authenticated(user: user));
-      },
-      orElse: () {},
-    );
-  }
-
   /// Refresh the user data from local cache
   /// Call this when user data has been updated (e.g., 2FA status changed)
   Future<void> refreshUser() async {
@@ -123,9 +116,33 @@ class SessionCubit extends Cubit<SessionState> {
 
     if (isClosed) return;
 
+    final isSubscribed = state.maybeWhen(
+      authenticated: (_, hasActiveSubscription) => hasActiveSubscription,
+      orElse: () => false,
+    );
+
     if (user != null) {
-      emit(SessionState.authenticated(user: user));
+      emit(
+        SessionState.authenticated(
+          user: user,
+          hasActiveSubscription: isSubscribed,
+        ),
+      );
     }
+  }
+
+  void updateSubscriptionStatus(bool hasActiveSubscription) {
+    state.maybeWhen(
+      authenticated: (user, _) {
+        emit(
+          SessionState.authenticated(
+            user: user,
+            hasActiveSubscription: hasActiveSubscription,
+          ),
+        );
+      },
+      orElse: () {},
+    );
   }
 
   Future<String?> getAccessToken() {

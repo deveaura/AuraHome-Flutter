@@ -57,7 +57,7 @@ class SettingsPage extends StatelessWidget {
                 BlocBuilder<SessionCubit, SessionState>(
                   builder: (context, state) {
                     final user = state.maybeWhen(
-                      authenticated: (user) => user,
+                      authenticated: (user, _) => user,
                       orElse: () => null,
                     );
 

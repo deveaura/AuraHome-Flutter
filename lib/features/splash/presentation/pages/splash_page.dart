@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -8,7 +6,10 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/app_assets.dart';
 import '../../../../core/constants/app_routes.dart';
+import '../../../../core/dependencies/injection_container.dart';
+import '../../../../shared/presentation/cubit/session/session_cubit.dart';
 import '../../../../shared/presentation/cubit/theme/theme_cubit.dart';
+import '../../../../shared/presentation/widgets/app_toast.dart';
 import '../cubit/splash_cubit.dart';
 
 class SplashPage extends StatefulWidget {
@@ -19,30 +20,53 @@ class SplashPage extends StatefulWidget {
 }
 
 class _SplashPageState extends State<SplashPage> {
-  @override
-  void initState() {
-    super.initState();
-    Timer(const Duration(seconds: 3), () {
-      context.goNamed(AppRoutes.login);
-    });
-  }
+  // @override
+  // void initState() {
+  //   super.initState();
+  //   Timer(const Duration(seconds: 3), () {
+  //     context.goNamed(AppRoutes.login);
+  //   });
+  // }
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => SplashCubit(),
-      child: Scaffold(
-        resizeToAvoidBottomInset: false,
-        body: Stack(
-          alignment: Alignment.center,
-          children: [
-            Center(
-              child: _buildLogo()
-                  .animate(delay: 1.seconds)
-                  .fadeIn(duration: 500.ms)
-                  .blurXY(begin: 30, end: 0, duration: 500.ms),
+      create: (context) => getIt<SplashCubit>()..checkServerHealth(),
+      child: BlocListener<SplashCubit, SplashState>(
+        listener: (context, state) {
+          state.maybeWhen(
+            checkedServerHealth: () =>
+                context.read<SplashCubit>().checkSubscriptionStatus(),
+
+            checkedSubscription: (hasSubscription) {
+              context.read<SessionCubit>().updateSubscriptionStatus(
+                hasSubscription,
+              );
+              context.goNamed(AppRoutes.home);
+            },
+
+            error: (message) => AppToast.show(
+              context: context,
+              type: AppToastType.error,
+              description: message,
             ),
-          ],
+
+            orElse: () {},
+          );
+        },
+        child: Scaffold(
+          resizeToAvoidBottomInset: false,
+          body: Stack(
+            alignment: Alignment.center,
+            children: [
+              Center(
+                child: _buildLogo()
+                    .animate(delay: 1.seconds)
+                    .fadeIn(duration: 500.ms)
+                    .blurXY(begin: 30, end: 0, duration: 500.ms),
+              ),
+            ],
+          ),
         ),
       ),
     );

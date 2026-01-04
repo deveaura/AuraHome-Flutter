@@ -16,6 +16,17 @@ class _DeviceCard extends StatelessWidget {
   }
 
   void onTap(BuildContext context) {
+    final hasActiveSubscription = context.read<SessionCubit>().state.maybeWhen(
+      authenticated: (_, hasActiveSubscription) => hasActiveSubscription,
+      orElse: () => false,
+    );
+
+    if (!hasActiveSubscription) {
+      // Navigate to subscription page (index 2 in PageView)
+      context.read<HubCubit>().navigateToPage(2);
+      return;
+    }
+
     context.goNamed(AppRoutes.deviceDetails, extra: device);
   }
 

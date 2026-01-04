@@ -10,13 +10,9 @@ import '../network/auth_interceptor.dart';
 import '../services/api_service.dart';
 import '../services/notifications_service.dart';
 import '../../features/auth/auth.dart';
-import '../../features/notifications/data/datasources/notifications_local_datasource.dart';
-import '../../features/notifications/data/repositories/notifications_repository_impl.dart';
-import '../../features/notifications/domain/repositories/notifications_repository.dart';
-import '../../features/notifications/domain/usecases/delete_notification.dart';
-import '../../features/notifications/domain/usecases/get_all_notifications.dart';
-import '../../features/notifications/domain/usecases/insert_notification.dart';
-import '../../features/notifications/domain/usecases/mark_notification_as_read.dart';
+import '../../features/notifications/notifications.dart';
+// Splash feature
+import '../../features/splash/splash.dart';
 // Home feature
 import '../../features/home/data/datasources/devices_remote_datasource.dart';
 import '../../features/home/data/repositories/devices_repository_impl.dart';
@@ -40,13 +36,16 @@ import '../../features/device/domain/usecases/subscribe_to_sensor.dart';
 import '../../features/device/domain/usecases/update_device_location.dart';
 import '../../features/device/presentation/cubit/device_cubit.dart';
 import '../../shared/presentation/cubit/theme/theme_cubit.dart';
+import '../../features/subscription/subscription.dart';
 
+part 'splash_dependencies.dart';
 part 'auth_dependencies.dart';
 part 'core_dependencies.dart';
 part 'notifications_dependencies.dart';
 part 'home_dependencies.dart';
 part 'hub_dependencies.dart';
 part 'device_dependencies.dart';
+part 'subscription_dependencies.dart';
 
 /// global getIt
 final getIt = GetIt.instance;
@@ -95,6 +94,9 @@ Future<void> init() async {
   // Core Dependencies
   await initCoreDependencies();
 
+  // Splash dependencies
+  await initSplashDependencies();
+
   // Notifications Dependencies
   await initNotificationsDependencies();
 
@@ -106,4 +108,7 @@ Future<void> init() async {
 
   // Device feature dependencies
   await initDeviceDependencies();
+
+  // Subscription feature dependencies
+  await initSubscriptionDependencies();
 }

@@ -6,8 +6,9 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../core/constants/app_routes.dart';
-import '../../../../core/theme/app_styles.dart';
+import '../../../../shared/presentation/cubit/session/session_cubit.dart';
 import '../../../home/presentation/pages/home_page.dart';
+import '../../../subscription/presentation/pages/subscription_page.dart';
 import '../cubit/hub_cubit.dart';
 import '../widgets/hub_weather_widget.dart';
 import 'profile_page.dart';
@@ -27,8 +28,26 @@ class _HubPageState extends State<HubPage> {
   @override
   void initState() {
     super.initState();
-    final initial = context.read<HubCubit>().state.pageIndex;
+
+    // Check if user has active subscription
+    final hasActiveSubscription = context.read<SessionCubit>().state.maybeWhen(
+      authenticated: (_, hasActiveSubscription) => hasActiveSubscription,
+      orElse: () => false,
+    );
+
+    // If no active subscription, navigate to subscription page (index 2)
+    final initial = hasActiveSubscription
+        ? context.read<HubCubit>().state.pageIndex
+        : 2;
+
     _pageController = PageController(initialPage: initial);
+
+    // Update HubCubit state if navigating to subscription page
+    if (!hasActiveSubscription) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        context.read<HubCubit>().setIndex(2);
+      });
+    }
   }
 
   @override
@@ -39,17 +58,28 @@ class _HubPageState extends State<HubPage> {
 
   @override
   Widget build(BuildContext context) {
-    final Color navbarIndicatorColor;
     final Color navbarSelectedIndicatorColor;
 
     if (Theme.brightnessOf(context) == Brightness.dark) {
-      navbarIndicatorColor = Theme.of(context).colorScheme.surface;
       navbarSelectedIndicatorColor = Theme.of(context).colorScheme.secondary;
     } else {
-      navbarIndicatorColor = Theme.of(context).colorScheme.surface;
       navbarSelectedIndicatorColor = Theme.of(context).colorScheme.primary;
     }
-    return BlocBuilder<HubCubit, HubState>(
+    return BlocConsumer<HubCubit, HubState>(
+      listener: (context, state) {
+        // Animate to page when shouldAnimateToPage is true
+        if (state.shouldAnimateToPage) {
+          _isProgrammatic = true;
+          _programmaticTargetIndex = state.pageIndex;
+          _pageController.animateToPage(
+            state.pageIndex,
+            duration: 300.ms,
+            curve: Curves.easeInOut,
+          );
+          // Reset the flag
+          context.read<HubCubit>().setIndex(state.pageIndex);
+        }
+      },
       builder: (context, state) {
         return Scaffold(
           body: SafeArea(
@@ -78,20 +108,19 @@ class _HubPageState extends State<HubPage> {
                         context.read<HubCubit>().setIndex(index);
                       }
                     },
-                    children: const [
-                      HomePage(),
-                      ProfilePage(),
-                      _PlaceholderPage(title: "Subscription"),
-                    ],
+                    children: [HomePage(), ProfilePage(), SubscriptionPage()],
                   ),
                 ),
               ],
             ),
           ),
+
           bottomNavigationBar: NavigationBar(
             selectedIndex: state.pageIndex,
             indicatorColor: navbarSelectedIndicatorColor,
-            backgroundColor: navbarIndicatorColor,
+            backgroundColor: Theme.of(
+              context,
+            ).colorScheme.secondary.withValues(alpha: 0.05),
             onDestinationSelected: (index) {
               // Start programmatic navigation and animate directly to target.
               _isProgrammatic = true;
@@ -173,8 +202,18 @@ class _HubPageState extends State<HubPage> {
   }
 
   Widget _buildAppBar(BuildContext context) {
-    return Padding(
-      padding: EdgeInsetsDirectional.only(start: 20.w, end: 10.w, top: 16.h),
+    return Container(
+      padding: EdgeInsetsDirectional.symmetric(
+        vertical: 16.h,
+      ).copyWith(start: 20.w, end: 10.w),
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: BorderSide(
+            color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.2),
+            width: 1.w,
+          ),
+        ),
+      ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -201,18 +240,6 @@ class _HubPageState extends State<HubPage> {
           ),
         ],
       ),
-    );
-  }
-}
-
-class _PlaceholderPage extends StatelessWidget {
-  final String title;
-  const _PlaceholderPage({required this.title});
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Text("$title - Coming Soon", style: AppStyles.f20w700),
     );
   }
 }

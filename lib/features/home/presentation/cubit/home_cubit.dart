@@ -14,13 +14,8 @@ class HomeCubit extends Cubit<HomeState> {
     : _getDevices = getDevices,
       super(HomeState.initial());
 
-  bool isInitialized = false;
-
-  Future<void> initialize() async {
-    if (isInitialized) return;
-    isInitialized = true;
-
-    await fetchDevices();
+  void initialize() {
+    state.maybeWhen(initial: () => fetchDevices(), orElse: () {});
   }
 
   Future<void> fetchDevices() async {

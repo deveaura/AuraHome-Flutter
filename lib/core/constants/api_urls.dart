@@ -1,6 +1,10 @@
 class ApiUrls {
   ApiUrls._();
 
+  // Splash
+  static const checkServerHealth = "/api/health";
+  static const subscriptionStatus = "/api/subscriptions/status";
+
   // Auth
   static const login = "/api/auth/login";
   static const sendVerificationEmail = "/api/auth/send-verification-email";
@@ -28,4 +32,11 @@ class ApiUrls {
   // Device
   static String deviceLocation(int deviceId) =>
       "/api/devices/$deviceId/location";
+
+  // Subscription
+  static const subscriptionPlans = "/api/subscriptions/plans";
+  static const currentSubscription = "/api/subscriptions/current";
+  static const subscriptionHistory = "/api/subscriptions/history";
+  static const cancelSubscription = "/api/subscriptions/cancel";
+  static const deviceLimit = "/api/subscriptions/device-limit";
 }

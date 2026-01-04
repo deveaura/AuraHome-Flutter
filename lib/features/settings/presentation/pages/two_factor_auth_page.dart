@@ -35,7 +35,7 @@ class TwoFactorAuthPage extends StatelessWidget {
     final sessionState = context.watch<SessionCubit>().state;
 
     return sessionState.maybeWhen(
-      authenticated: (user) {
+      authenticated: (user, _) {
         final is2FAEnabled = user.twoFactorEnabled;
         final currentMethod = user.twoFactorMethod;
         final userEmail = user.email;

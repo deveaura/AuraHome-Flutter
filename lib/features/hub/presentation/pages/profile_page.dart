@@ -20,7 +20,7 @@ class ProfilePage extends StatelessWidget {
         child: BlocBuilder<SessionCubit, SessionState>(
           builder: (context, state) {
             return state.maybeWhen(
-              authenticated: (user) => SingleChildScrollView(
+              authenticated: (user, _) => SingleChildScrollView(
                 padding: EdgeInsets.all(24.r),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

@@ -24,6 +24,10 @@ class HubCubit extends Cubit<HubState> {
     emit(state.copyWith(pageIndex: index));
   }
 
+  void navigateToPage(int index) {
+    emit(state.copyWith(pageIndex: index, shouldAnimateToPage: true));
+  }
+
   Future<void> fetchWeather() async {
     if (_isWeatherCacheValid) {
       emit(

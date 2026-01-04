@@ -12,6 +12,7 @@ import '../../features/hub/presentation/pages/hub_page.dart';
 import '../../features/notifications/presentation/pages/notifications_page.dart';
 import '../../features/settings/settings.dart';
 import '../../features/splash/splash.dart';
+import '../../features/subscription/presentation/cubit/subscription_cubit.dart';
 import '../../shared/presentation/cubit/session/session_cubit.dart';
 import '../../shared/presentation/widgets/quit_on_double_back.dart';
 import '../constants/app_preferences.dart';
@@ -34,31 +35,52 @@ class AppRouter {
     navigatorKey: rootNavKey,
     initialLocation: '/${AppRoutes.splashScreen}',
     routes: <RouteBase>[
-      _authRoutes(),
       ShellRoute(
-        builder: (context, state, child) => QuitOnDoubleBack(
-          child: MultiBlocProvider(
-            providers: [
-              BlocProvider(
-                create: (context) => getIt<HubCubit>()..fetchWeather(),
-              ),
-              BlocProvider(
-                create: (context) =>
-                    HomeCubit(getDevices: getIt())..initialize(),
-              ),
-              BlocProvider.value(value: getIt<SessionCubit>()..init()),
-            ],
-            child: child,
-          ),
+        builder: (context, state, child) => BlocProvider.value(
+          value: getIt<SessionCubit>()..init(),
+          child: child,
         ),
         routes: [
-          GoRoute(
-            path: '/',
-            name: AppRoutes.home,
-            pageBuilder: TransitionFactory.slidingPageBuilder(
-              child: const HubPage(),
+          _authRoutes(),
+          ShellRoute(
+            builder: (context, state, child) => QuitOnDoubleBack(
+              child: MultiBlocProvider(
+                providers: [
+                  BlocProvider(
+                    create: (context) => getIt<HubCubit>()..fetchWeather(),
+                  ),
+                  BlocProvider(
+                    create: (context) =>
+                        HomeCubit(getDevices: getIt())..initialize(),
+                  ),
+                  BlocProvider(
+                    create: (context) => getIt<SubscriptionCubit>()
+                      ..initialize(
+                        context.read<SessionCubit>().state.maybeWhen(
+                          authenticated: (_, hasActiveSubscription) =>
+                              hasActiveSubscription,
+                          orElse: () => false,
+                        ),
+                      ),
+                  ),
+                ],
+                child: child,
+              ),
             ),
-            routes: [_settingsRoutes(), _notificationRoutes(), _deviceRoutes()],
+            routes: [
+              GoRoute(
+                path: '/',
+                name: AppRoutes.home,
+                pageBuilder: TransitionFactory.slidingPageBuilder(
+                  child: const HubPage(),
+                ),
+                routes: [
+                  _settingsRoutes(),
+                  _notificationRoutes(),
+                  _deviceRoutes(),
+                ],
+              ),
+            ],
           ),
         ],
       ),

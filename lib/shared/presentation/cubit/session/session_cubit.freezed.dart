@@ -131,13 +131,13 @@ return failure(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  unauthenticated,TResult Function()?  loading,TResult Function( User user)?  authenticated,TResult Function( String message)?  failure,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  unauthenticated,TResult Function()?  loading,TResult Function( User user,  bool hasActiveSubscription)?  authenticated,TResult Function( String message)?  failure,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Unauthenticated() when unauthenticated != null:
 return unauthenticated();case _Loading() when loading != null:
 return loading();case _Authenticated() when authenticated != null:
-return authenticated(_that.user);case _Failure() when failure != null:
+return authenticated(_that.user,_that.hasActiveSubscription);case _Failure() when failure != null:
 return failure(_that.message);case _:
   return orElse();
 
@@ -156,13 +156,13 @@ return failure(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  unauthenticated,required TResult Function()  loading,required TResult Function( User user)  authenticated,required TResult Function( String message)  failure,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  unauthenticated,required TResult Function()  loading,required TResult Function( User user,  bool hasActiveSubscription)  authenticated,required TResult Function( String message)  failure,}) {final _that = this;
 switch (_that) {
 case _Initial():
 return initial();case _Unauthenticated():
 return unauthenticated();case _Loading():
 return loading();case _Authenticated():
-return authenticated(_that.user);case _Failure():
+return authenticated(_that.user,_that.hasActiveSubscription);case _Failure():
 return failure(_that.message);case _:
   throw StateError('Unexpected subclass');
 
@@ -180,13 +180,13 @@ return failure(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  unauthenticated,TResult? Function()?  loading,TResult? Function( User user)?  authenticated,TResult? Function( String message)?  failure,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  unauthenticated,TResult? Function()?  loading,TResult? Function( User user,  bool hasActiveSubscription)?  authenticated,TResult? Function( String message)?  failure,}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Unauthenticated() when unauthenticated != null:
 return unauthenticated();case _Loading() when loading != null:
 return loading();case _Authenticated() when authenticated != null:
-return authenticated(_that.user);case _Failure() when failure != null:
+return authenticated(_that.user,_that.hasActiveSubscription);case _Failure() when failure != null:
 return failure(_that.message);case _:
   return null;
 
@@ -295,10 +295,11 @@ String toString() {
 
 
 class _Authenticated implements SessionState {
-  const _Authenticated({required this.user});
+  const _Authenticated({required this.user, required this.hasActiveSubscription});
   
 
  final  User user;
+ final  bool hasActiveSubscription;
 
 /// Create a copy of SessionState
 /// with the given fields replaced by the non-null parameter values.
@@ -310,16 +311,16 @@ _$AuthenticatedCopyWith<_Authenticated> get copyWith => __$AuthenticatedCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Authenticated&&(identical(other.user, user) || other.user == user));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Authenticated&&(identical(other.user, user) || other.user == user)&&(identical(other.hasActiveSubscription, hasActiveSubscription) || other.hasActiveSubscription == hasActiveSubscription));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,user);
+int get hashCode => Object.hash(runtimeType,user,hasActiveSubscription);
 
 @override
 String toString() {
-  return 'SessionState.authenticated(user: $user)';
+  return 'SessionState.authenticated(user: $user, hasActiveSubscription: $hasActiveSubscription)';
 }
 
 
@@ -330,7 +331,7 @@ abstract mixin class _$AuthenticatedCopyWith<$Res> implements $SessionStateCopyW
   factory _$AuthenticatedCopyWith(_Authenticated value, $Res Function(_Authenticated) _then) = __$AuthenticatedCopyWithImpl;
 @useResult
 $Res call({
- User user
+ User user, bool hasActiveSubscription
 });
 
 
@@ -347,10 +348,11 @@ class __$AuthenticatedCopyWithImpl<$Res>
 
 /// Create a copy of SessionState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? user = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? user = null,Object? hasActiveSubscription = null,}) {
   return _then(_Authenticated(
 user: null == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
-as User,
+as User,hasActiveSubscription: null == hasActiveSubscription ? _self.hasActiveSubscription : hasActiveSubscription // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

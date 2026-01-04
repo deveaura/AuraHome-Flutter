@@ -62,7 +62,7 @@ class _DevicePageState extends State<DevicePage> {
         // Get authenticated user from SessionCubit
         final sessionState = context.read<SessionCubit>().state;
         sessionState.maybeWhen(
-          authenticated: (user) {
+          authenticated: (user, _) {
             // Connect to MQTT with user's credentials
             final clientId =
                 'flutter_client_${DateTime.now().millisecondsSinceEpoch}';

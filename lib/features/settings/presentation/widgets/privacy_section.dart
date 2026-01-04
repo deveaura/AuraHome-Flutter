@@ -10,16 +10,6 @@ class _PrivacySection extends StatelessWidget {
       child: _SeparatedColumn(
         children: [
           _SectionCardListTile(
-            title: AppStrings.firebaseTopics,
-            subtitle: AppStrings.testFirebaseIntegration,
-            trailing: Icon(
-              LucideIcons.chevronRight,
-              size: 20.r,
-              color: Theme.of(context).colorScheme.onSurface,
-            ),
-            onTap: () => context.pushNamed(AppRoutes.firebaseTopics),
-          ),
-          _SectionCardListTile(
             title: AppStrings.aiModelSensitivity,
             subtitle: AppStrings.adjustDetectionThresholds,
             trailing: Icon(
