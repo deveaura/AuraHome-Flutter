@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
+import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_styles.dart';
 import '../../domain/entities/subscription_plan/subscription_plan.dart';
 
@@ -76,7 +77,9 @@ class PlanCard extends StatelessWidget {
                     ),
                   ),
                   child: Text(
-                    isCurrentPlan ? 'Current' : 'Subscribe',
+                    isCurrentPlan
+                        ? AppStrings.subscriptionPlanCurrent
+                        : AppStrings.subscriptionPlanSubscribe,
                     style: AppStyles.f14w500.copyWith(
                       color: isCurrentPlan
                           ? (isDarkMode)
@@ -107,14 +110,17 @@ class PlanCard extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  '/${plan.periodDays == 365 ? 'year' : 'month'}',
+                  '/${plan.periodDays == 365 ? AppStrings.subscriptionPlanYear : AppStrings.subscriptionPlanMonth}',
                   style: AppStyles.f14w400.copyWith(
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                 ),
                 SizedBox(width: 8.w),
                 Text(
-                  'Up to ${plan.maxDevices} devices',
+                  AppStrings.subscriptionPlanUpToDevices.replaceFirst(
+                    '{count}',
+                    plan.maxDevices.toString(),
+                  ),
                   style: AppStyles.f14w400.copyWith(
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),

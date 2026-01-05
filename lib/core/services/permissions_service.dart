@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import '../constants/app_strings.dart';
+
 class PermissionsService {
   PermissionsService._();
 
@@ -121,15 +123,17 @@ class PermissionsService {
         context: context,
         barrierDismissible: true,
         builder: (ctx) => AlertDialog(
-          title: Text('Permission required'),
+          title: Text(AppStrings.permissionRequiredTitle),
           content: Text(
-            'The app needs $permissionName permission. '
-            'Please enable it in Settings.',
+            AppStrings.permissionRequiredMessage.replaceFirst(
+              '{permissionName}',
+              permissionName,
+            ),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(ctx).pop(),
-              child: Text('OK'),
+              child: Text(AppStrings.ok),
             ),
           ],
         ),
@@ -146,14 +150,17 @@ class PermissionsService {
         context: context,
         barrierDismissible: true,
         builder: (ctx) => AlertDialog(
-          title: Text('Permission denied'),
+          title: Text(AppStrings.permissionDeniedTitle),
           content: Text(
-            'The app cannot continue without $permissionName permission.',
+            AppStrings.permissionDeniedMessage.replaceFirst(
+              '{permissionName}',
+              permissionName,
+            ),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(ctx).pop(),
-              child: Text('OK'),
+              child: Text(AppStrings.ok),
             ),
           ],
         ),

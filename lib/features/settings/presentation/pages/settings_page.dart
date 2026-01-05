@@ -50,13 +50,14 @@ class SettingsPage extends StatelessWidget {
         ),
       ),
       body: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.all(24.r),
-          child: SingleChildScrollView(
-            child: Column(
-              spacing: 24.h,
-              children: [
-                BlocBuilder<SessionCubit, SessionState>(
+        child: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(horizontal: 24.w),
+          child: Column(
+            spacing: 24.h,
+            children: [
+              Padding(
+                padding: EdgeInsets.only(top: 24.h),
+                child: BlocBuilder<SessionCubit, SessionState>(
                   builder: (context, state) {
                     final user = state.maybeWhen(
                       authenticated: (user, _) => user,
@@ -76,11 +77,12 @@ class SettingsPage extends StatelessWidget {
                     );
                   },
                 ),
-                _AppearanceSection(),
-                _PrivacySection(),
-                _AISupportCard(),
-              ],
-            ),
+              ),
+              _AppearanceSection(),
+              _PrivacySection(),
+              _AISupportCard(),
+              24.verticalSpace,
+            ],
           ),
         ),
       ),

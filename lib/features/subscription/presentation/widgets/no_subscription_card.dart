@@ -42,13 +42,13 @@ class _NoSubscriptionCard extends StatelessWidget {
             ),
             SizedBox(height: 20.h),
             Text(
-              'No Active Subscription',
+              AppStrings.noActiveSubscriptionTitle,
               style: AppStyles.f20w700.copyWith(color: colorScheme.onSurface),
               textAlign: TextAlign.center,
             ),
             SizedBox(height: 12.h),
             Text(
-              'You don\'t have an active subscription yet. Choose a plan below to unlock the full app experience and enjoy all premium features.',
+              AppStrings.noActiveSubscriptionDescription,
               style: AppStyles.f14w400.copyWith(
                 color: colorScheme.onSurface.withValues(alpha: 0.7),
                 height: 1.5,
@@ -76,7 +76,7 @@ class _NoSubscriptionCard extends StatelessWidget {
                   ),
                   SizedBox(width: 8.w),
                   Text(
-                    'Choose a plan below',
+                    AppStrings.choosePlanBelow,
                     style: AppStyles.f14w700.copyWith(
                       color: colorScheme.onSurface,
                     ),

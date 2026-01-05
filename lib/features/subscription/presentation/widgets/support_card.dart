@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_styles.dart';
 
 class SupportCard extends StatelessWidget {
@@ -45,14 +46,14 @@ class SupportCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Ready to subscribe?',
+                  AppStrings.subscriptionReadyTitle,
                   style: AppStyles.f16w600.copyWith(
                     color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
                 SizedBox(height: 4.h),
                 Text(
-                  'Contact our support team to purchase a subscription plan or get assistance with billing questions.',
+                  AppStrings.contactSupportSubscribeDescription,
                   style: AppStyles.f14w400.copyWith(
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
@@ -63,7 +64,7 @@ class SupportCard extends StatelessWidget {
                     // TODO: Contact support
                   },
                   icon: Icon(LucideIcons.messageCircle, size: 16.sp),
-                  label: const Text('Contact Support to Subscribe'),
+                  label: Text(AppStrings.contactSupportToSubscribe),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: Theme.of(context).colorScheme.onSurface,
                     side: BorderSide(

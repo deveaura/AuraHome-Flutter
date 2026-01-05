@@ -73,7 +73,7 @@ class _AISupportCard extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      'AI Assistant',
+                      AppStrings.aiAssistantTitle,
                       style: AppStyles.f16w600.copyWith(
                         color: Theme.of(context).colorScheme.onSurface,
                       ),
@@ -89,7 +89,7 @@ class _AISupportCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(4.r),
                       ),
                       child: Text(
-                        'NEW',
+                        AppStrings.newBadgeLabel,
                         style: AppStyles.f11w700.copyWith(
                           color: Colors.white,
                           letterSpacing: 0.5,
@@ -100,7 +100,7 @@ class _AISupportCard extends StatelessWidget {
                 ),
                 SizedBox(height: 6.h),
                 Text(
-                  'Need help? Chat with our AI agent for instant answers about app features, troubleshooting, and user guides.',
+                  AppStrings.aiAssistantDescription,
                   style: AppStyles.f14w400.copyWith(
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
@@ -111,7 +111,7 @@ class _AISupportCard extends StatelessWidget {
                     // TODO: Open AI support web page
                   },
                   icon: Icon(LucideIcons.sparkles, size: 16.sp),
-                  label: const Text('Ask AI Assistant'),
+                  label: Text(AppStrings.askAIAssistant),
                   style: FilledButton.styleFrom(
                     backgroundColor: Theme.of(context).colorScheme.primary,
                     foregroundColor: Colors.white,

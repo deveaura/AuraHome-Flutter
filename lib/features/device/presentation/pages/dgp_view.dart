@@ -67,7 +67,7 @@ class _DGPViewState extends State<DGPView> {
     if (startText.isEmpty || endText.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Please set both start and end time'),
+          content: Text(AppStrings.dgpPleaseSetBothStartAndEndTime),
           backgroundColor: AppColors.signalRedColor,
         ),
       );
@@ -80,7 +80,7 @@ class _DGPViewState extends State<DGPView> {
     if (startHour == null || endHour == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Invalid time format'),
+          content: Text(AppStrings.dgpInvalidTimeFormat),
           backgroundColor: AppColors.signalRedColor,
         ),
       );
@@ -121,7 +121,9 @@ class _DGPViewState extends State<DGPView> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          'Time schedule set: Start ${startHour}h, Duration ${hours}h',
+          AppStrings.dgpTimeScheduleSet
+              .replaceFirst('{start}', startHour.toString())
+              .replaceFirst('{duration}', hours.toString()),
         ),
         backgroundColor: AppColors.safeGreenColor,
       ),
@@ -430,7 +432,7 @@ class _DGPViewState extends State<DGPView> {
                 ).colorScheme.primary.withValues(alpha: 0.2),
                 foregroundColor: Theme.of(context).colorScheme.secondary,
               ),
-              child: const Text('OK'),
+              child: Text(AppStrings.ok),
             ),
           ],
         );
@@ -469,7 +471,7 @@ class _DGPViewState extends State<DGPView> {
             fillColor: Theme.of(
               context,
             ).colorScheme.onSurface.withValues(alpha: 0.05),
-            hintText: 'HH',
+            hintText: AppStrings.dgpHourHint,
             hintStyle: AppStyles.f14w400.copyWith(
               color: Theme.of(
                 context,

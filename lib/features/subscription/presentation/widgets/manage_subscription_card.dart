@@ -23,7 +23,7 @@ class ManageSubscriptionCard extends StatelessWidget {
         _buildOptionCard(
           context,
           icon: LucideIcons.calendar,
-          title: 'Subscription Period',
+          title: AppStrings.subscriptionPeriod,
           subtitle: '${subscription.daysRemaining} days remaining',
           trailingBadge: 'year',
         ),
@@ -31,8 +31,8 @@ class ManageSubscriptionCard extends StatelessWidget {
         _buildOptionCard(
           context,
           icon: LucideIcons.circleX,
-          title: 'Cancel Subscription',
-          subtitle: 'End your subscription',
+          title: AppStrings.cancelSubscriptionTitle,
+          subtitle: AppStrings.cancelSubscriptionSubtitle,
           trailingIcon: LucideIcons.chevronRight,
           iconColor: Colors.orange,
           onTap: () => _showCancelSubscriptionDialog(context),
@@ -180,7 +180,7 @@ class ManageSubscriptionCard extends StatelessWidget {
           },
           child: AlertDialog(
             title: Text(
-              'Cancel Subscription',
+              AppStrings.cancelSubscriptionTitle,
               style: AppStyles.f18w600.copyWith(
                 color: Theme.of(dialogContext).colorScheme.onSurface,
               ),
@@ -189,7 +189,7 @@ class ManageSubscriptionCard extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  'Please enter your password to confirm cancellation.',
+                  AppStrings.cancelSubscriptionConfirmMessage,
                   style: AppStyles.f14w400.copyWith(
                     color: Theme.of(
                       dialogContext,
@@ -285,7 +285,7 @@ class ManageSubscriptionCard extends StatelessWidget {
                                   ).colorScheme.secondary,
                                 ),
                               )
-                            : const Text('Confirm'),
+                            : const Text(AppStrings.confirm),
                       ),
                     ),
               ),

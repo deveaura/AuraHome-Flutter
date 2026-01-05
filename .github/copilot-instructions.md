@@ -204,7 +204,14 @@ class AuthCubit extends Cubit<AuthState> {
 ## UI & Design System Rules
 
 ### String Constants
-**MANDATORY**: All user-facing strings in `lib/core/constants/app_strings.dart`:
+**MANDATORY**: All user-facing strings must be defined as constants in `lib/core/constants/app_strings.dart` and referenced via `AppStrings.<key>` throughout the UI. **AI coding agents (including Copilot) must never insert hardcoded user-facing strings directly in widgets.**
+
+When adding or changing UI text, follow this checklist:
+- **Add** a new descriptive key to `lib/core/constants/app_strings.dart`.
+- **Reference** the constant in code (e.g., `Text(AppStrings.login)`).
+- **Search** `app_strings.dart` first and **reuse** existing keys when possible.
+
+Example:
 ```dart
 // ❌ NEVER
 Text("Login")
@@ -212,6 +219,8 @@ Text("Login")
 // ✅ ALWAYS
 Text(AppStrings.login)
 ```
+
+> Note: If you add new strings, update the translation files and run any localization tooling as needed.
 
 ### Icons
 **ONLY** `lucide_icons_flutter`:

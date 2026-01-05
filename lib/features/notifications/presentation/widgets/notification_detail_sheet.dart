@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart' hide DeviceType;
 import 'package:intl/intl.dart' as intl;
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_styles.dart';
 import '../../../../core/utilities/notification_formatter.dart';
 import '../../../../shared/domain/values/device_type.dart';
@@ -171,7 +172,7 @@ class NotificationDetailSheet extends StatelessWidget {
                       // Value row
                       _DetailRow(
                         icon: Icons.analytics_outlined,
-                        label: 'القيمة',
+                        label: AppStrings.notificationDetailValue,
                         value: formattedValue,
                       ),
 
@@ -181,7 +182,7 @@ class NotificationDetailSheet extends StatelessWidget {
                         SizedBox(height: 12.h),
                         _DetailRow(
                           icon: Icons.trending_up_rounded,
-                          label: 'الحد الأقصى',
+                          label: AppStrings.notificationDetailThreshold,
                           value: notification.data.threshold!,
                         ),
                       ],
@@ -191,7 +192,7 @@ class NotificationDetailSheet extends StatelessWidget {
                       // Timestamp row
                       _DetailRow(
                         icon: Icons.access_time_rounded,
-                        label: 'الوقت',
+                        label: AppStrings.notificationDetailTime,
                         value: _formatDetailedTimestamp(notification.timestamp),
                       ),
                     ],
@@ -214,7 +215,10 @@ class NotificationDetailSheet extends StatelessWidget {
                       ),
                       elevation: 0,
                     ),
-                    child: Text('إغلاق', style: AppStyles.f16w600),
+                    child: Text(
+                      AppStrings.notificationDetailClose,
+                      style: AppStyles.f16w600,
+                    ),
                   ),
                 ),
 
@@ -236,7 +240,7 @@ class NotificationDetailSheet extends StatelessWidget {
       return intl.DateFormat('hh:mm a', 'en').format(timestamp);
     } else if (difference.inDays == 1) {
       // Yesterday
-      return 'Yesterday ${intl.DateFormat('hh:mm a', 'en').format(timestamp)}';
+      return '${AppStrings.yesterday} ${intl.DateFormat('hh:mm a', 'en').format(timestamp)}';
     } else if (difference.inDays < 7) {
       // This week
       return intl.DateFormat('EEEE hh:mm a', 'en').format(timestamp);

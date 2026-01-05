@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../core/constants/app_routes.dart';
+import '../../../../core/constants/app_strings.dart';
 import '../../../../shared/presentation/cubit/session/session_cubit.dart';
 import '../../../home/presentation/pages/home_page.dart';
 import '../../../subscription/presentation/pages/subscription_page.dart';
@@ -134,7 +135,7 @@ class _HubPageState extends State<HubPage> {
             },
             destinations: [
               NavigationDestination(
-                label: 'Home',
+                label: AppStrings.navHome,
                 icon: _buildDestinationIcon(
                   context,
                   iconData: LucideIcons.house,
@@ -147,7 +148,7 @@ class _HubPageState extends State<HubPage> {
                 ),
               ),
               NavigationDestination(
-                label: 'Profile',
+                label: AppStrings.navProfile,
                 icon: _buildDestinationIcon(
                   context,
                   iconData: LucideIcons.user,
@@ -160,7 +161,7 @@ class _HubPageState extends State<HubPage> {
                 ),
               ),
               NavigationDestination(
-                label: 'Subscription',
+                label: AppStrings.navSubscription,
                 icon: _buildDestinationIcon(
                   context,
                   iconData: LucideIcons.creditCard,

@@ -381,4 +381,103 @@ class AppStrings {
   static const feelsLike = "Feels like";
   static const humidity = "Humidity";
   static const wind = "Wind";
+
+  // Permission strings
+  static const permissionRequiredTitle = "Permission required";
+  static const permissionRequiredMessage =
+      "The app needs {permissionName} permission. Please enable it in Settings.";
+  static const permissionDeniedTitle = "Permission denied";
+  static const permissionDeniedMessage =
+      "The app cannot continue without {permissionName} permission.";
+  static const ok = "OK";
+
+  // DGP View strings
+  static const dgpPleaseSetBothStartAndEndTime =
+      "Please set both start and end time";
+  static const dgpInvalidTimeFormat = "Invalid time format";
+  static const dgpTimeScheduleSet =
+      "Time schedule set: Start {start}h, Duration {duration}h";
+  static const dgpSet = "Set";
+  static const dgpSelectHourTitle = "Select Hour";
+  static const dgpSelectHourDescription = "Enter hour in 24-hour format (0-23)";
+  static const dgpHourHintRange = "0-23";
+  static const dgpHourHint = "HH";
+
+  // Subscription strings
+  static const subscriptionPeriod = "Subscription Period";
+  static const cancelSubscriptionTitle = "Cancel Subscription";
+  static const cancelSubscriptionSubtitle = "End your subscription";
+  static const cancelSubscriptionConfirmMessage =
+      "Please enter your password to confirm cancellation.";
+  static const confirm = "Confirm";
+  static const subscriptionReadyTitle = "Ready to subscribe?";
+  static const contactSupportSubscribeDescription =
+      "Contact our support team to purchase a subscription plan or get assistance with billing questions.";
+  static const contactSupportToSubscribe = "Contact Support to Subscribe";
+
+  // FAQ strings
+  static const faqQuestionResetPassword = "How do I reset my password?";
+  static const faqAnswerResetPassword =
+      "You can reset your password by going to the login screen and clicking on 'Forgot Password'.";
+  static const faqQuestionAddDevice = "How do I add a new device?";
+  static const faqAnswerAddDevice =
+      "Contact your administrator to add new devices to your AuraHome network.";
+  static const faqQuestionDataSecure = "Is my data secure?";
+  static const faqAnswerDataSecure =
+      "Yes, AuraHome uses end-to-end encryption to ensure your data is safe and private.";
+  static const faqQuestionContactSupport = "How do I contact support?";
+  static const faqAnswerContactSupport =
+      "You can contact support through the settings menu or email us at support@aurahome.com.";
+  static const faqQuestionCompatibleDevices = "What devices are compatible?";
+  static const faqAnswerCompatibleDevices =
+      "AuraHome is compatible with most IoT devices including smart lights, thermostats, and security cameras.";
+
+  // Terms of Service strings
+  static const tosSection1Title = "1. Acceptance of Terms";
+  static const tosSection1Content =
+      "By accessing and using AuraHome, you accept and agree to be bound by the terms and provision of this agreement.";
+  static const tosSection2Title = "2. Privacy Policy";
+  static const tosSection2Content =
+      "We respect your privacy and are committed to protecting it. Our Privacy Policy governs the processing of all personal data collected from you in connection with your use of the app.";
+  static const tosSection3Title = "3. User Conduct";
+  static const tosSection3Content =
+      "You agree to use the app only for lawful purposes. You are prohibited from posting on or transmitting through the app any material that is unlawful, harmful, threatening, abusive, harassing, defamatory, vulgar, obscene, sexually explicit, profane, hateful, racially, ethnically, or otherwise objectionable.";
+  static const tosSection4Title = "4. Disclaimer of Warranties";
+  static const tosSection4Content =
+      "The app is provided on an 'as is' and 'as available' basis. We make no representations or warranties of any kind, express or implied, as to the operation of the app or the information, content, materials, or products included on the app.";
+  static const tosSection5Title = "5. Limitation of Liability";
+  static const tosSection5Content =
+      "In no event shall AuraHome or its suppliers be liable for any damages arising out of the use or inability to use the app.";
+
+  // AI Support strings
+  static const aiAssistantTitle = "AI Assistant";
+  static const newBadgeLabel = "NEW";
+  static const aiAssistantDescription =
+      "Need help? Chat with our AI agent for instant answers about app features, troubleshooting, and user guides.";
+  static const askAIAssistant = "Ask AI Assistant";
+
+  // Notification Detail strings
+  static const yesterday = "Yesterday";
+
+  // Hub Navigation strings
+  static const navHome = "Home";
+  static const navProfile = "Profile";
+  static const navSubscription = "Subscription";
+
+  // Subscription Plan strings
+  static const subscriptionPlanCurrent = "Current";
+  static const subscriptionPlanSubscribe = "Subscribe";
+  static const subscriptionPlanYear = "year";
+  static const subscriptionPlanMonth = "month";
+  static const subscriptionPlanUpToDevices = "Up to {count} devices";
+  static const noActiveSubscriptionTitle = "No Active Subscription";
+  static const noActiveSubscriptionDescription =
+      "You don't have an active subscription yet. Choose a plan below to unlock the full app experience and enjoy all premium features.";
+  static const choosePlanBelow = "Choose a plan below";
+
+  // Notification Detail (Arabic) strings
+  static const notificationDetailValue = "القيمة";
+  static const notificationDetailThreshold = "الحد الأقصى";
+  static const notificationDetailTime = "الوقت";
+  static const notificationDetailClose = "إغلاق";
 }
