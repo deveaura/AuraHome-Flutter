@@ -84,6 +84,7 @@ dependencies:
   pdf: ^3.11.2
   printing: ^5.14.0
   timeago: ^3.7.1
+  pretty_dio_logger: ^1.4.0
 
 
 dev_dependencies:

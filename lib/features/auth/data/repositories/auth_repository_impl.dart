@@ -8,7 +8,6 @@ import '../../domain/entities/auth_tokens/auth_tokens.dart';
 import '../../domain/entities/enable_2fa_result/enable_2fa_result.dart';
 import '../../domain/entities/login_result/login_result.dart';
 import '../../domain/entities/user/user.dart';
-import '../../domain/entities/verify_email_result/verify_email_result.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../datasources/auth_local_datasource.dart';
 import '../datasources/auth_remote_datasource.dart';
@@ -75,16 +74,24 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  TaskEither<Failure, VerifyEmailResult> verifyEmail(int userId, String otp) {
+  TaskEither<Failure, LoginSuccess> verifyEmail(int userId, String otp) {
     return TaskEither.tryCatch(
       () async {
-        final verifyEmailResponse = await _remote.verifyEmail(userId, otp);
+        final loginSuccess = await _remote.verifyEmail(userId, otp);
 
         // Cache tokens and user if provided (auto-login after email verification)
-        await _local.cacheTokens(authTokens: verifyEmailResponse.tokens);
-        await _local.cacheUser(user: verifyEmailResponse.user);
+        await _local.cacheTokens(authTokens: loginSuccess.tokens);
+        await _local.cacheUser(user: loginSuccess.user);
 
-        return verifyEmailResponse.toEntity();
+        final entity = loginSuccess.toEntity();
+        return entity.when(
+          authenticated: (user, tokens) => entity as LoginSuccess,
+          twoFactorRequired: (_, _, message) =>
+              throw Exception('Unexpected 2FA response: $message'),
+          emailVerificationRequired: (_, message) => throw Exception(
+            'Unexpected email verification response: $message',
+          ),
+        );
       },
       (error, stackTrace) {
         if (error is! DioException) {

@@ -14,8 +14,10 @@ import '../../../../shared/presentation/widgets/app_toast.dart';
 import '../../../../shared/presentation/widgets/loading_dialog.dart';
 import '../../../../shared/presentation/widgets/profile_avatar.dart';
 import '../../../auth/domain/entities/user/user.dart';
+import '../../../hub/presentation/cubit/hub_cubit.dart';
 
 part '../widgets/account_section.dart';
+part '../widgets/ai_support_card.dart';
 part '../widgets/appearance_section.dart';
 part '../widgets/logout_dialog.dart';
 part '../widgets/privacy_section.dart';
@@ -76,6 +78,7 @@ class SettingsPage extends StatelessWidget {
                 ),
                 _AppearanceSection(),
                 _PrivacySection(),
+                _AISupportCard(),
               ],
             ),
           ),

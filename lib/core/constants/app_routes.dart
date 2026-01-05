@@ -18,4 +18,6 @@ class AppRoutes {
   static const twoFactorAuth = 'two_factor_auth';
   static const passwordResetOtp = 'password_reset_otp';
   static const changePassword = 'change_password';
+  static const faq = 'faq';
+  static const termsOfService = 'terms_of_service';
 }

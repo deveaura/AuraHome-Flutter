@@ -10,6 +10,10 @@ class _AccountSection extends StatelessWidget {
     return _SectionCard(
       title: AppStrings.account,
       child: _SectionCardListTile(
+        onTap: () {
+          context.goNamed(AppRoutes.home);
+          context.read<HubCubit>().navigateToPage(1);
+        },
         leading: ProfileAvatar(fullName: user.name, size: 48.r),
         title: user.name,
         subtitle: user.email,

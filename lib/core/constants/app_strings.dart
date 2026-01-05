@@ -48,6 +48,16 @@ class AppStrings {
   static const resetPasswordAlert =
       "Your password is encrypted and stored securely. AuraHome will never share your password.";
   static const resetPassword = "Reset Password";
+
+  // Settings strings
+  static const faq = "FAQ";
+  static const frequentlyAskedQuestions = "Frequently Asked Questions";
+  static const termsOfService = "Terms of Service";
+  static const readOurTerms = "Read our terms and conditions";
+  static const faqContent =
+      "Here you can find answers to the most frequently asked questions about AuraHome.";
+  static const tosContent =
+      "By using AuraHome, you agree to our Terms of Service. Please read them carefully.";
   static const passwordResetSuccessMessage =
       "Password reset successfully. Please log in with your new password.";
 
@@ -193,6 +203,7 @@ class AppStrings {
   // Settings strings
   static const settings = "Settings";
   static const account = "Account";
+  static const appearance = "Appearance";
   static const signOut = "Sign Out";
   static const firebaseTopics = "Firebase Topics";
   static const testFirebaseIntegration = "Test Firebase integration";

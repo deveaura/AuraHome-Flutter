@@ -71,12 +71,6 @@ class _GTPViewState extends State<GTPView> {
                 SizedBox(height: 16.h),
                 _buildTemperatureReadingCard(context),
                 SizedBox(height: 16.h),
-                _DeviceLocationWidget(
-                  deviceId: widget.device.id,
-                  initialLocation: widget.device.location,
-                  onLocationUpdated: widget.onLocationUpdated,
-                ),
-                SizedBox(height: 16.h),
                 _buildRecentEventsSection(context),
                 SizedBox(height: 24.h),
               ],

@@ -54,6 +54,30 @@ class _DevicePageState extends State<DevicePage> {
     });
   }
 
+  void _showLocationUpdateDialog(BuildContext context) {
+    final cubit = context.read<DeviceCubit>();
+    showDialog(
+      context: context,
+      builder: (dialogContext) => BlocProvider.value(
+        value: cubit,
+        child: Dialog(
+          backgroundColor: Theme.of(context).colorScheme.surface,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16.r),
+          ),
+          child: _DeviceLocationWidget(
+            deviceId: widget.device.id,
+            initialLocation: _currentLocation,
+            onLocationUpdated: (newLocation) {
+              _updateLocation(newLocation);
+              Navigator.of(dialogContext).pop();
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
@@ -72,31 +96,35 @@ class _DevicePageState extends State<DevicePage> {
         );
         return cubit;
       },
-      child: Scaffold(
-        appBar: _buildAppBar(context),
-        body: SafeArea(
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: widget.device.type.when(
-              dgp: () => DGPView(
-                device: widget.device,
-                onLocationUpdated: _updateLocation,
-              ),
-              dlp: () => DLPView(
-                device: widget.device,
-                onLocationUpdated: _updateLocation,
-              ),
-              gtp: () => GTPView(
-                device: widget.device,
-                onLocationUpdated: _updateLocation,
-              ),
-              tep: () => TEPView(
-                device: widget.device,
-                onLocationUpdated: _updateLocation,
+      child: Builder(
+        builder: (context) {
+          return Scaffold(
+            appBar: _buildAppBar(context),
+            body: SafeArea(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: widget.device.type.when(
+                  dgp: () => DGPView(
+                    device: widget.device,
+                    onLocationUpdated: _updateLocation,
+                  ),
+                  dlp: () => DLPView(
+                    device: widget.device,
+                    onLocationUpdated: _updateLocation,
+                  ),
+                  gtp: () => GTPView(
+                    device: widget.device,
+                    onLocationUpdated: _updateLocation,
+                  ),
+                  tep: () => TEPView(
+                    device: widget.device,
+                    onLocationUpdated: _updateLocation,
+                  ),
+                ),
               ),
             ),
-          ),
-        ),
+          );
+        },
       ),
     );
   }
@@ -117,16 +145,16 @@ class _DevicePageState extends State<DevicePage> {
       ),
       actions: [
         IconButton(
-          onPressed: () {},
+          onPressed: () => _showLocationUpdateDialog(context),
           style: IconButton.styleFrom(
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             padding: EdgeInsets.all(8.r),
             minimumSize: Size.zero,
           ),
           icon: Icon(
-            LucideIcons.ellipsisVertical,
+            LucideIcons.penTool,
             color: Theme.of(context).colorScheme.onSurface,
-            size: 24.sp,
+            size: 20.sp,
           ),
         ),
       ],

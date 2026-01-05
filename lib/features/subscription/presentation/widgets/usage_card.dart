@@ -68,7 +68,7 @@ class UsageCard extends StatelessWidget {
               context,
             ).colorScheme.surfaceContainerHighest,
             valueColor: AlwaysStoppedAnimation<Color>(
-              Theme.of(context).colorScheme.primary,
+              Theme.of(context).colorScheme.secondary,
             ),
             borderRadius: BorderRadius.circular(4.r),
             minHeight: 8.h,

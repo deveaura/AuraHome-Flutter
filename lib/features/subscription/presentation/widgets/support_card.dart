@@ -18,7 +18,7 @@ class SupportCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(16.r),
         border: Border.all(
           color: Theme.of(context).colorScheme.outlineVariant,
-          width: 1.w,
+          width: 1.r,
         ),
       ),
       child: Row(
@@ -26,7 +26,7 @@ class SupportCard extends StatelessWidget {
         children: [
           Container(
             width: 40.w,
-            height: 40.w,
+            height: 40.h,
             decoration: BoxDecoration(
               color: Theme.of(
                 context,
@@ -45,14 +45,14 @@ class SupportCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Need help with billing?',
+                  'Ready to subscribe?',
                   style: AppStyles.f16w600.copyWith(
                     color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
                 SizedBox(height: 4.h),
                 Text(
-                  'Contact our support team for assistance with your subscription or billing questions.',
+                  'Contact our support team to purchase a subscription plan or get assistance with billing questions.',
                   style: AppStyles.f14w400.copyWith(
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
@@ -63,7 +63,7 @@ class SupportCard extends StatelessWidget {
                     // TODO: Contact support
                   },
                   icon: Icon(LucideIcons.messageCircle, size: 16.sp),
-                  label: const Text('Contact Support'),
+                  label: const Text('Contact Support to Subscribe'),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: Theme.of(context).colorScheme.onSurface,
                     side: BorderSide(

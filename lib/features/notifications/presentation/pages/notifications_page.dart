@@ -69,13 +69,26 @@ class _NotificationsPageContent extends StatelessWidget {
                   success: (notifications, activeFilter) {
                     if (notifications.isEmpty) {
                       return Center(
-                        child: Text(
-                          'No notifications',
-                          style: AppStyles.f16w400.copyWith(
-                            color: Theme.of(
-                              context,
-                            ).colorScheme.onSurface.withValues(alpha: 0.5),
-                          ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              LucideIcons.bellOff,
+                              size: 64.r,
+                              color: Theme.of(
+                                context,
+                              ).colorScheme.onSurface.withValues(alpha: 0.3),
+                            ),
+                            10.verticalSpace,
+                            Text(
+                              'No notifications',
+                              style: AppStyles.f16w400.copyWith(
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.onSurface.withValues(alpha: 0.5),
+                              ),
+                            ),
+                          ],
                         ),
                       );
                     }

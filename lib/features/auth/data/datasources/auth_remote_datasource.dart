@@ -5,7 +5,6 @@ import '../../../../core/services/api_service.dart';
 import '../models/auth_tokens_model/auth_tokens_model.dart';
 import '../models/enable_2fa_response/enable_2fa_response.dart';
 import '../models/login_response_model/login_response_model.dart';
-import '../models/verify_email_response/verify_email_response.dart';
 import '../models/verify_otp_response.dart/verify_otp_response.dart';
 
 abstract class AuthRemoteDataSource {
@@ -13,7 +12,7 @@ abstract class AuthRemoteDataSource {
 
   Future<int> sendVerificationEmail(String email);
 
-  Future<VerifyEmailResponse> verifyEmail(int userId, String otp);
+  Future<LoginSuccessModel> verifyEmail(int userId, String otp);
 
   Future<LoginSuccessModel> verify2fa(int userId, String code);
 
@@ -78,12 +77,20 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   }
 
   @override
-  Future<VerifyEmailResponse> verifyEmail(int userId, String otp) async {
+  Future<LoginSuccessModel> verifyEmail(int userId, String otp) async {
     final url = ApiUrls.verifyEmail;
     final body = {'user_id': userId, 'otp': otp};
 
     final response = await ApiService.post(url: url, data: body);
-    return VerifyEmailResponse.fromJson(response.data['data']);
+    final result = LoginResponseModel.fromJson(response.data);
+
+    return result.when(
+      success: (user, tokens) => result as LoginSuccessModel,
+      twoFactorRequired: (_, _, _, message) =>
+          throw Exception('Unexpected 2FA response: $message'),
+      emailVerificationRequired: (_, _, message) =>
+          throw Exception('Unexpected email verification response: $message'),
+    );
   }
 
   @override

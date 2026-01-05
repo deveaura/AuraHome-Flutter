@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_styles.dart';
-import '../../../../shared/presentation/widgets/loading_dialog.dart';
+import '../../../../shared/presentation/cubit/session/session_cubit.dart';
 
 import '../../domain/entities/subscription/subscription.dart';
 import '../cubit/subscription_cubit.dart';
@@ -134,47 +135,169 @@ class ManageSubscriptionCard extends StatelessWidget {
   }
 
   void _showCancelSubscriptionDialog(BuildContext context) {
+    final isDarkMode = Theme.brightnessOf(context) == Brightness.dark;
     final passwordController = TextEditingController();
+    final isLoadingNotifier = ValueNotifier<bool>(false);
+    final canSubmitNotifier = ValueNotifier<bool>(false);
+
+    // Listen to password changes to enable/disable submit button
+    passwordController.addListener(() {
+      canSubmitNotifier.value =
+          passwordController.text.isNotEmpty && !isLoadingNotifier.value;
+    });
+
     showDialog(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Cancel Subscription'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Text('Please enter your password to confirm cancellation.'),
-            SizedBox(height: 16.h),
-            TextField(
-              controller: passwordController,
-              obscureText: true,
-              decoration: const InputDecoration(
-                labelText: AppStrings.password,
-                border: OutlineInputBorder(),
+      barrierDismissible: false,
+      builder: (dialogContext) => BlocProvider.value(
+        value: context.read<SubscriptionCubit>(),
+        child: BlocListener<SubscriptionCubit, SubscriptionState>(
+          listener: (listenerContext, state) {
+            if (isLoadingNotifier.value) {
+              state.maybeWhen(
+                loaded: (_, _, currentSubscription, _) {
+                  // If there's no current subscription, cancellation was successful
+                  if (currentSubscription == null) {
+                    // Update session to reflect no active subscription
+                    if (context.mounted) {
+                      context.read<SessionCubit>().updateSubscriptionStatus(
+                        false,
+                      );
+                    }
+                    if (dialogContext.canPop()) dialogContext.pop();
+                  }
+                },
+                error: (_) {
+                  if (dialogContext.mounted) {
+                    isLoadingNotifier.value = false;
+                    canSubmitNotifier.value =
+                        passwordController.text.isNotEmpty;
+                  }
+                },
+                orElse: () {},
+              );
+            }
+          },
+          child: AlertDialog(
+            title: Text(
+              'Cancel Subscription',
+              style: AppStyles.f18w600.copyWith(
+                color: Theme.of(dialogContext).colorScheme.onSurface,
               ),
             ),
-          ],
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  'Please enter your password to confirm cancellation.',
+                  style: AppStyles.f14w400.copyWith(
+                    color: Theme.of(
+                      dialogContext,
+                    ).colorScheme.onSurface.withValues(alpha: 0.7),
+                  ),
+                ),
+                SizedBox(height: 16.h),
+                ValueListenableBuilder<bool>(
+                  valueListenable: isLoadingNotifier,
+                  builder: (context, isLoading, _) => TextField(
+                    controller: passwordController,
+                    obscureText: true,
+                    enabled: !isLoading,
+                    style: AppStyles.f14w400.copyWith(
+                      color: Theme.of(dialogContext).colorScheme.onSurface,
+                    ),
+                    cursorColor: (isDarkMode)
+                        ? Theme.of(dialogContext).colorScheme.secondary
+                        : null,
+                    decoration: InputDecoration(
+                      labelText: AppStrings.password,
+                      floatingLabelStyle: AppStyles.f14w400.copyWith(
+                        color: (isDarkMode)
+                            ? Theme.of(dialogContext).colorScheme.secondary
+                            : Theme.of(dialogContext).colorScheme.primary,
+                      ),
+                      focusColor: Theme.of(dialogContext).colorScheme.secondary,
+                      focusedBorder: OutlineInputBorder(
+                        borderSide: BorderSide(
+                          color: Theme.of(dialogContext).colorScheme.secondary,
+                          width: 1.5.w,
+                        ),
+                      ),
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            actions: [
+              ValueListenableBuilder<bool>(
+                valueListenable: isLoadingNotifier,
+                builder: (context, isLoading, _) => TextButton(
+                  onPressed: isLoading
+                      ? null
+                      : () => Navigator.pop(dialogContext),
+                  style: TextButton.styleFrom(
+                    shape: StadiumBorder(),
+                    backgroundColor: Theme.of(
+                      dialogContext,
+                    ).colorScheme.primary.withValues(alpha: 0.4),
+                    foregroundColor: Theme.of(
+                      dialogContext,
+                    ).colorScheme.secondary,
+                  ),
+                  child: const Text(AppStrings.cancel),
+                ),
+              ),
+              ValueListenableBuilder<bool>(
+                valueListenable: isLoadingNotifier,
+                builder: (context, isLoading, _) =>
+                    ValueListenableBuilder<bool>(
+                      valueListenable: canSubmitNotifier,
+                      builder: (context, canSubmit, _) => TextButton(
+                        onPressed: canSubmit && !isLoading
+                            ? () async {
+                                isLoadingNotifier.value = true;
+                                canSubmitNotifier.value = false;
+                                await context
+                                    .read<SubscriptionCubit>()
+                                    .cancelActiveSubscription(
+                                      passwordController.text,
+                                    );
+                              }
+                            : null,
+                        style: TextButton.styleFrom(
+                          shape: StadiumBorder(),
+                          backgroundColor: Theme.of(
+                            dialogContext,
+                          ).colorScheme.primary.withValues(alpha: 0.4),
+                          foregroundColor: Theme.of(
+                            dialogContext,
+                          ).colorScheme.secondary,
+                        ),
+                        child: isLoading
+                            ? SizedBox(
+                                height: 20.h,
+                                width: 20.w,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2.w,
+                                  color: Theme.of(
+                                    dialogContext,
+                                  ).colorScheme.secondary,
+                                ),
+                              )
+                            : const Text('Confirm'),
+                      ),
+                    ),
+              ),
+            ],
+          ),
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: const Text(AppStrings.cancel),
-          ),
-          TextButton(
-            onPressed: () async {
-              if (passwordController.text.isEmpty) return;
-              Navigator.pop(dialogContext);
-              LoadingDialog.show(context);
-              await context.read<SubscriptionCubit>().cancelActiveSubscription(
-                passwordController.text,
-              );
-              if (context.mounted) {
-                Navigator.pop(context);
-              }
-            },
-            child: const Text('Confirm'),
-          ),
-        ],
       ),
-    );
+    ).then((_) {
+      // Dispose notifiers when dialog is closed
+      isLoadingNotifier.dispose();
+      canSubmitNotifier.dispose();
+      passwordController.dispose();
+    });
   }
 }

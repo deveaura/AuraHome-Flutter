@@ -14,6 +14,7 @@ import '../../../../../core/constants/app_strings.dart';
 import '../../../../../core/dependencies/injection_container.dart';
 import '../../../../../core/theme/app_colors.dart';
 import '../../../../../core/theme/app_styles.dart';
+import '../../../../../shared/presentation/cubit/session/session_cubit.dart';
 import '../../../../../shared/presentation/widgets/app_toast.dart';
 import '../../cubit/change_password/change_password_cubit.dart';
 import '../../widgets/auth_elevated_button.dart';
@@ -57,6 +58,7 @@ class ChangePasswordPage extends StatelessWidget {
                   );
 
                   // Navigate to home page
+                  context.read<SessionCubit>().setupSession();
                   context.goNamed(AppRoutes.home);
                 },
                 orElse: () {},

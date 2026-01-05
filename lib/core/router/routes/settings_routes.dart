@@ -26,6 +26,24 @@ RouteBase _settingsRoutes() => ShellRoute(
                 child: const TwoFactorAuthPage(),
               ),
         ),
+        GoRoute(
+          path: AppRoutes.faq,
+          name: AppRoutes.faq,
+          pageBuilder: (context, state) =>
+              TransitionFactory.slideTransitionPage(
+                state: state,
+                child: const FaqPage(),
+              ),
+        ),
+        GoRoute(
+          path: AppRoutes.termsOfService,
+          name: AppRoutes.termsOfService,
+          pageBuilder: (context, state) =>
+              TransitionFactory.slideTransitionPage(
+                state: state,
+                child: const TermsOfServicePage(),
+              ),
+        ),
       ],
     ),
   ],

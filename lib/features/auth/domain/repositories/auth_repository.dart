@@ -6,14 +6,13 @@ import '../entities/enable_2fa_result/enable_2fa_result.dart';
 import '../entities/login_result/login_result.dart';
 import '../entities/otp_result/otp_result.dart';
 import '../entities/user/user.dart';
-import '../entities/verify_email_result/verify_email_result.dart';
 
 abstract class AuthRepository {
   TaskEither<Failure, LoginResult> login(String email, String password);
 
   TaskEither<Failure, int> sendVerificationEmail(String email);
 
-  TaskEither<Failure, VerifyEmailResult> verifyEmail(int userId, String otp);
+  TaskEither<Failure, LoginSuccess> verifyEmail(int userId, String otp);
 
   TaskEither<Failure, LoginSuccess> verify2fa(
     int userId,

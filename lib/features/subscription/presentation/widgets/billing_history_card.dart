@@ -83,6 +83,12 @@ class BillingHistoryCard extends StatelessWidget {
           SizedBox(height: 12.h),
           _buildDetailRow(
             context,
+            'Max Devices',
+            '${subscription.plan.maxDevices} devices',
+          ),
+          SizedBox(height: 8.h),
+          _buildDetailRow(
+            context,
             'Payment Method',
             subscription.paymentMethod,
           ),
@@ -92,12 +98,6 @@ class BillingHistoryCard extends StatelessWidget {
             'Subscription Period',
             '${subscription.startsAt.toString().split(' ')[0]}\n${subscription.endsAt.toString().split(' ')[0]}',
             isMultiLine: true,
-          ),
-          SizedBox(height: 8.h),
-          _buildDetailRow(
-            context,
-            'Max Devices',
-            '${subscription.plan.maxDevices} devices',
           ),
         ],
       ),
@@ -113,7 +113,7 @@ class BillingHistoryCard extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: isMultiLine
-          ? CrossAxisAlignment.center
+          ? CrossAxisAlignment.start
           : CrossAxisAlignment.center,
       children: [
         Text(

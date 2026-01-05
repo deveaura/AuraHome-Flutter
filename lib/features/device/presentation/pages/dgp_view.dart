@@ -138,11 +138,7 @@ class _DGPViewState extends State<DGPView> {
           SizedBox(height: 16.h),
           // _buildDetectionScheduleCard(context),
           SizedBox(height: 16.h),
-          _DeviceLocationWidget(
-            deviceId: widget.device.id,
-            initialLocation: widget.device.location,
-            onLocationUpdated: widget.onLocationUpdated,
-          ),
+          _buildRecentEventsSection(context),
           SizedBox(height: 24.h),
         ],
       ),
@@ -370,7 +366,12 @@ class _DGPViewState extends State<DGPView> {
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: Text('Select Hour', style: AppStyles.f18w600),
+          title: Text(
+            'Select Hour',
+            style: AppStyles.f18w600.copyWith(
+              color: Theme.of(context).colorScheme.onSurface,
+            ),
+          ),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -406,6 +407,13 @@ class _DGPViewState extends State<DGPView> {
           actions: [
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(),
+              style: TextButton.styleFrom(
+                shape: StadiumBorder(),
+                backgroundColor: Theme.of(
+                  context,
+                ).colorScheme.primary.withValues(alpha: 0.2),
+                foregroundColor: Theme.of(context).colorScheme.secondary,
+              ),
               child: Text(AppStrings.cancel),
             ),
             TextButton(
@@ -415,6 +423,13 @@ class _DGPViewState extends State<DGPView> {
                   Navigator.of(dialogContext).pop(hour);
                 }
               },
+              style: TextButton.styleFrom(
+                shape: StadiumBorder(),
+                backgroundColor: Theme.of(
+                  context,
+                ).colorScheme.primary.withValues(alpha: 0.2),
+                foregroundColor: Theme.of(context).colorScheme.secondary,
+              ),
               child: const Text('OK'),
             ),
           ],
@@ -517,6 +532,72 @@ class _DGPViewState extends State<DGPView> {
         width: 0.8.r,
       ),
       borderRadius: BorderRadius.circular(16.r),
+    );
+  }
+
+  /// Builds the recent events section showing DGP-related notifications
+  Widget _buildRecentEventsSection(BuildContext context) {
+    final notificationsRepository = getIt<NotificationsRepository>();
+
+    return StreamBuilder<List<AppNotification>>(
+      stream: notificationsRepository.watchAllNotifications(),
+      builder: (context, snapshot) {
+        // Filter notifications for this specific device and take most recent 5
+        final deviceNotifications = snapshot.hasData
+            ? snapshot.data!
+                  .where(
+                    (notification) =>
+                        notification.data.deviceToken ==
+                        widget.device.deviceToken,
+                  )
+                  .take(5)
+                  .toList()
+            : <AppNotification>[];
+
+        return Container(
+          width: double.infinity,
+          padding: EdgeInsets.all(16.r),
+          decoration: _buildCardDecoration(context),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                AppStrings.recentEvents,
+                style: AppStyles.f16w600.copyWith(
+                  color: Theme.of(context).colorScheme.onSurface,
+                ),
+              ),
+              SizedBox(height: 12.h),
+              if (deviceNotifications.isEmpty)
+                Padding(
+                  padding: EdgeInsets.symmetric(vertical: 16.h),
+                  child: Center(
+                    child: Text(
+                      AppStrings.nothingToShow,
+                      style: AppStyles.f14w400.copyWith(
+                        color: Theme.of(
+                          context,
+                        ).colorScheme.onSurface.withValues(alpha: 0.5),
+                      ),
+                    ),
+                  ),
+                )
+              else
+                ListView.separated(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: deviceNotifications.length,
+                  separatorBuilder: (context, index) => SizedBox(height: 8.h),
+                  itemBuilder: (context, index) {
+                    return _RecentEventItem(
+                      notification: deviceNotifications[index],
+                    );
+                  },
+                ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

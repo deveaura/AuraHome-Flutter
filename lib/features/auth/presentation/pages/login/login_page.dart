@@ -17,6 +17,7 @@ import '../../../../../core/constants/app_routes.dart';
 import '../../../../../core/constants/app_strings.dart';
 import '../../../../../core/theme/app_styles.dart';
 import '../../../../../core/dependencies/injection_container.dart';
+import '../../../../../shared/presentation/cubit/session/session_cubit.dart';
 import '../../../../../shared/presentation/cubit/theme/theme_cubit.dart';
 import '../../../../../shared/presentation/widgets/app_toast.dart';
 import '../../../domain/entities/login_result/login_result.dart';
@@ -108,7 +109,10 @@ class _LoginPageState extends State<LoginPage> {
                     true,
                   );
 
-                  if (context.mounted) context.goNamed(AppRoutes.home);
+                  if (!context.mounted) return;
+
+                  context.read<SessionCubit>().setupSession();
+                  context.goNamed(AppRoutes.home);
                 },
                 orElse: () {},
               );

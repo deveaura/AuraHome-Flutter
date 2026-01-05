@@ -30,13 +30,12 @@ class SessionCubit extends Cubit<SessionState> {
        _logoutUser = logoutUser,
        super(const SessionState.initial());
 
-  bool isInitialized() =>
-      state.maybeWhen(initial: () => false, orElse: () => true);
+  void init() {
+    state.maybeWhen(initial: () => setupSession(), orElse: () {});
+  }
 
   // Called once on app start (ShellRoute)
-  Future<void> init() async {
-    if (isInitialized()) return;
-
+  Future<void> setupSession() async {
     final token = await _getTokens.accessToken();
 
     if (isClosed) return;

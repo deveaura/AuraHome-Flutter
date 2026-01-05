@@ -20,8 +20,21 @@ part '../mocks/mock_subscription.dart';
 part '../widgets/billing_history_modal.dart';
 part '../widgets/no_subscription_card.dart';
 
-class SubscriptionPage extends StatelessWidget {
+class SubscriptionPage extends StatefulWidget {
   const SubscriptionPage({super.key});
+
+  @override
+  State<SubscriptionPage> createState() => _SubscriptionPageState();
+}
+
+class _SubscriptionPageState extends State<SubscriptionPage> {
+  final ScrollController _scrollController = ScrollController();
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -67,6 +80,7 @@ class SubscriptionPage extends StatelessWidget {
           );
         },
         child: SingleChildScrollView(
+          controller: _scrollController,
           padding: EdgeInsets.symmetric(horizontal: 24.w),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -105,6 +119,7 @@ class SubscriptionPage extends StatelessWidget {
                   child: PlanCard(
                     plan: plan,
                     isCurrentPlan: plan.name == currentSubscription?.planName,
+                    scrollController: _scrollController,
                   ),
                 ),
               ),

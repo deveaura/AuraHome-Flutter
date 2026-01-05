@@ -12,7 +12,7 @@ class TEPView extends StatefulWidget {
 
 class _TEPViewState extends State<TEPView> {
   bool _isDetectionActive = true;
-  double _sensitivity = 70.0;
+
   final TextEditingController _wakeWordController = TextEditingController(
     text: 'Emergency',
   );
@@ -33,15 +33,9 @@ class _TEPViewState extends State<TEPView> {
           SizedBox(height: 16.h),
           _buildWakeWordConfigCard(context),
           SizedBox(height: 16.h),
-          _buildDetectionSensitivityCard(context),
-          SizedBox(height: 16.h),
           _buildManualEmergencyAlertCard(context),
           SizedBox(height: 16.h),
-          _DeviceLocationWidget(
-            deviceId: widget.device.id,
-            initialLocation: widget.device.location,
-            onLocationUpdated: widget.onLocationUpdated,
-          ),
+          _buildRecentEventsSection(context),
           SizedBox(height: 24.h),
         ],
       ),
@@ -330,147 +324,6 @@ class _TEPViewState extends State<TEPView> {
     );
   }
 
-  /// Builds the detection sensitivity card with slider and warning
-  Widget _buildDetectionSensitivityCard(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.all(24.w),
-      decoration: _buildCardDecoration(context),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            AppStrings.detectionSensitivity,
-            style: AppStyles.f18w600.copyWith(
-              color: Theme.of(context).colorScheme.onSurface,
-            ),
-          ),
-          SizedBox(height: 40.h),
-          _buildSensitivitySlider(context),
-          SizedBox(height: 16.h),
-          _buildSensitivityWarning(context),
-        ],
-      ),
-    );
-  }
-
-  /// Builds the microphone sensitivity slider with labels
-  Widget _buildSensitivitySlider(BuildContext context) {
-    return Column(
-      children: [
-        _buildSensitivityHeader(context),
-        SizedBox(height: 8.h),
-        SliderTheme(
-          data: SliderTheme.of(context).copyWith(
-            activeTrackColor: Theme.of(context).colorScheme.onSurface,
-            inactiveTrackColor: Theme.of(
-              context,
-            ).colorScheme.surface.withValues(alpha: 0.5),
-            thumbColor: Theme.of(context).colorScheme.secondary,
-            overlayColor: Theme.of(
-              context,
-            ).colorScheme.onSurface.withValues(alpha: 0.1),
-            trackHeight: 16.h,
-          ),
-          child: Slider(
-            value: _sensitivity,
-            min: 0,
-            max: 100,
-            onChanged: (value) {
-              setState(() {
-                _sensitivity = value;
-              });
-            },
-          ),
-        ),
-        SizedBox(height: 8.h),
-        _buildSensitivityLabels(context),
-      ],
-    );
-  }
-
-  /// Builds the sensitivity header with label and percentage value
-  Widget _buildSensitivityHeader(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(
-          AppStrings.microphoneSensitivity,
-          style: AppStyles.f14w500.copyWith(
-            color: Theme.of(context).colorScheme.onSurface,
-          ),
-        ),
-        Text(
-          '${_sensitivity.round()}%',
-          style: AppStyles.f14w400.copyWith(
-            color: Theme.of(context).colorScheme.onSurface,
-          ),
-        ),
-      ],
-    );
-  }
-
-  /// Builds the sensitivity slider labels (less/more sensitive)
-  Widget _buildSensitivityLabels(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(
-          AppStrings.lessSensitive,
-          style: AppStyles.f14w400.copyWith(
-            color: Theme.of(
-              context,
-            ).colorScheme.onSurface.withValues(alpha: 0.6),
-          ),
-        ),
-        Text(
-          AppStrings.moreSensitive,
-          style: AppStyles.f14w400.copyWith(
-            color: Theme.of(
-              context,
-            ).colorScheme.onSurface.withValues(alpha: 0.6),
-          ),
-        ),
-      ],
-    );
-  }
-
-  /// Builds the sensitivity warning alert box
-  Widget _buildSensitivityWarning(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.all(12.w),
-      decoration: BoxDecoration(
-        color: AppColors.alertAmberColor.withValues(alpha: 0.05),
-        border: Border.all(
-          color: AppColors.alertAmberColor.withValues(alpha: 0.2),
-          width: 0.8.r,
-        ),
-        borderRadius: BorderRadius.circular(10.r),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(
-            LucideIcons.triangleAlert,
-            size: 16.sp,
-            color: AppColors.alertAmberColor,
-          ),
-          SizedBox(width: 12.w),
-          Expanded(
-            child: Text(
-              AppStrings.sensitivityWarning,
-              style: AppStyles.f14w400.copyWith(
-                color: Theme.of(
-                  context,
-                ).colorScheme.onSurface.withValues(alpha: 0.6),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   /// Builds the manual emergency alert card with red styling
   Widget _buildManualEmergencyAlertCard(BuildContext context) {
     return Container(
@@ -542,6 +395,72 @@ class _TEPViewState extends State<TEPView> {
         width: 0.8.r,
       ),
       borderRadius: BorderRadius.circular(16.r),
+    );
+  }
+
+  /// Builds the recent events section showing TEP-related notifications
+  Widget _buildRecentEventsSection(BuildContext context) {
+    final notificationsRepository = getIt<NotificationsRepository>();
+
+    return StreamBuilder<List<AppNotification>>(
+      stream: notificationsRepository.watchAllNotifications(),
+      builder: (context, snapshot) {
+        // Filter notifications for this specific device and take most recent 5
+        final deviceNotifications = snapshot.hasData
+            ? snapshot.data!
+                  .where(
+                    (notification) =>
+                        notification.data.deviceToken ==
+                        widget.device.deviceToken,
+                  )
+                  .take(5)
+                  .toList()
+            : <AppNotification>[];
+
+        return Container(
+          width: double.infinity,
+          padding: EdgeInsets.all(16.r),
+          decoration: _buildCardDecoration(context),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                AppStrings.recentEvents,
+                style: AppStyles.f16w600.copyWith(
+                  color: Theme.of(context).colorScheme.onSurface,
+                ),
+              ),
+              SizedBox(height: 12.h),
+              if (deviceNotifications.isEmpty)
+                Padding(
+                  padding: EdgeInsets.symmetric(vertical: 16.h),
+                  child: Center(
+                    child: Text(
+                      AppStrings.nothingToShow,
+                      style: AppStyles.f14w400.copyWith(
+                        color: Theme.of(
+                          context,
+                        ).colorScheme.onSurface.withValues(alpha: 0.5),
+                      ),
+                    ),
+                  ),
+                )
+              else
+                ListView.separated(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: deviceNotifications.length,
+                  separatorBuilder: (context, index) => SizedBox(height: 8.h),
+                  itemBuilder: (context, index) {
+                    return _RecentEventItem(
+                      notification: deviceNotifications[index],
+                    );
+                  },
+                ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

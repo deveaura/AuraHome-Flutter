@@ -89,14 +89,15 @@ class _DeviceLocationWidgetState extends State<_DeviceLocationWidget> {
       child: Container(
         width: double.infinity,
         padding: EdgeInsets.all(24.w),
-        decoration: _buildCardDecoration(context),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildHeader(context),
-            SizedBox(height: 20.h),
-            _buildInputRow(context),
-          ],
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _buildHeader(context),
+              SizedBox(height: 20.h),
+              _buildInputRow(context),
+            ],
+          ),
         ),
       ),
     );
@@ -108,18 +109,6 @@ class _DeviceLocationWidgetState extends State<_DeviceLocationWidget> {
       updatedLocation: () => _showSuccessFeedback(context),
       errorUpdatingLocation: (error) => _showErrorFeedback(context, error),
       orElse: () {},
-    );
-  }
-
-  /// Builds the card container decoration with border and rounded corners
-  BoxDecoration _buildCardDecoration(BuildContext context) {
-    return BoxDecoration(
-      color: Theme.of(context).colorScheme.surface,
-      border: Border.all(
-        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.1),
-        width: 0.8.r,
-      ),
-      borderRadius: BorderRadius.circular(16.r),
     );
   }
 

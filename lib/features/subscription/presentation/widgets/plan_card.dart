@@ -8,11 +8,18 @@ import '../../domain/entities/subscription_plan/subscription_plan.dart';
 class PlanCard extends StatelessWidget {
   final SubscriptionPlan plan;
   final bool isCurrentPlan;
+  final ScrollController? scrollController;
 
-  const PlanCard({super.key, required this.plan, this.isCurrentPlan = false});
+  const PlanCard({
+    super.key,
+    required this.plan,
+    this.isCurrentPlan = false,
+    this.scrollController,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final isDarkMode = Theme.brightnessOf(context) == Brightness.dark;
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
@@ -36,24 +43,45 @@ class PlanCard extends StatelessWidget {
                 ),
               ),
               Skeleton.leaf(
-                child: Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 12.w,
-                    vertical: 4.h,
-                  ),
-                  decoration: BoxDecoration(
-                    color: isCurrentPlan
+                child: TextButton(
+                  onPressed: isCurrentPlan
+                      ? null
+                      : () {
+                          scrollController?.animateTo(
+                            scrollController!.position.maxScrollExtent,
+                            duration: const Duration(milliseconds: 500),
+                            curve: Curves.easeInOut,
+                          );
+                        },
+                  style: TextButton.styleFrom(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 12.w,
+                      vertical: 4.h,
+                    ),
+                    minimumSize: Size.zero,
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    backgroundColor: isCurrentPlan
+                        ? Theme.of(
+                            context,
+                          ).colorScheme.secondary.withValues(alpha: 0.2)
+                        : (isDarkMode)
                         ? Theme.of(
                             context,
                           ).colorScheme.primary.withValues(alpha: 0.1)
-                        : Theme.of(context).colorScheme.surfaceContainerHighest,
-                    borderRadius: BorderRadius.circular(6.r),
+                        : Theme.of(
+                            context,
+                          ).colorScheme.primary.withValues(alpha: 0.1),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(6.r),
+                    ),
                   ),
                   child: Text(
-                    isCurrentPlan ? 'Current' : 'Switch',
+                    isCurrentPlan ? 'Current' : 'Subscribe',
                     style: AppStyles.f14w500.copyWith(
                       color: isCurrentPlan
-                          ? Theme.of(context).colorScheme.primary
+                          ? (isDarkMode)
+                                ? Theme.of(context).colorScheme.secondary
+                                : Theme.of(context).colorScheme.primary
                           : Theme.of(context).colorScheme.onSurface,
                     ),
                   ),

@@ -11,6 +11,7 @@ import '../../../../../core/constants/app_routes.dart';
 import '../../../../../core/constants/app_strings.dart';
 import '../../../../../core/dependencies/injection_container.dart';
 import '../../../../../core/theme/app_styles.dart';
+import '../../../../../shared/presentation/cubit/session/session_cubit.dart';
 import '../../../../../shared/presentation/widgets/app_toast.dart';
 import '../../../domain/entities/login_result/login_result.dart';
 import '../../cubit/auth/auth_cubit.dart';
@@ -115,6 +116,9 @@ class _BackupCodePageState extends State<BackupCodePage> {
                       extra: {'old_password': widget.password},
                     );
                   } else {
+                    if (!context.mounted) return;
+
+                    context.read<SessionCubit>().setupSession();
                     context.goNamed(AppRoutes.home);
                   }
                 },

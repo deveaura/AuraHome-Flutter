@@ -6,7 +6,7 @@ class _AppearanceSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _SectionCard(
-      title: AppStrings.account,
+      title: AppStrings.appearance,
       child: _SectionCardListTile(
         onTap: () => context.read<ThemeCubit>().toggleThemeMode(),
         title: AppStrings.darkMode,

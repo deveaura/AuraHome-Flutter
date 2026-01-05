@@ -20,14 +20,6 @@ class SplashPage extends StatefulWidget {
 }
 
 class _SplashPageState extends State<SplashPage> {
-  // @override
-  // void initState() {
-  //   super.initState();
-  //   Timer(const Duration(seconds: 3), () {
-  //     context.goNamed(AppRoutes.login);
-  //   });
-  // }
-
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
@@ -35,8 +27,17 @@ class _SplashPageState extends State<SplashPage> {
       child: BlocListener<SplashCubit, SplashState>(
         listener: (context, state) {
           state.maybeWhen(
-            checkedServerHealth: () =>
-                context.read<SplashCubit>().checkSubscriptionStatus(),
+            checkedServerHealth: () {
+              final isLoggedIn = context.read<SessionCubit>().state.maybeWhen(
+                orElse: () => false,
+                authenticated: (_, _) => true,
+              );
+              if (isLoggedIn) {
+                context.read<SplashCubit>().checkSubscriptionStatus();
+              } else {
+                context.goNamed(AppRoutes.login);
+              }
+            },
 
             checkedSubscription: (hasSubscription) {
               context.read<SessionCubit>().updateSubscriptionStatus(
