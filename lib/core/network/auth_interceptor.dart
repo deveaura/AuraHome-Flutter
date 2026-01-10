@@ -255,12 +255,19 @@ Future<void> _unsubscribeFromUserTopic() async {
   try {
     final user = await getIt<GetUser>()();
     if (user == null) {
-      logger.warning('No user found, skipping FCM topic unsubscription');
+      logger.warning('No user found, skipping FCM topic subscription removal');
       return;
     }
+
+    // Unsubscribe from user-specific topic
     final topic = 'user_${user.id}_${user.mqttUsername}';
     await NotificationsService.instance.unsubscribeFromTopic(topic);
     logger.fine('Unsubscribed from FCM topic: $topic');
+
+    // Unsubscribe from system-wide topic
+    const systemTopic = 'system_notifications';
+    await NotificationsService.instance.unsubscribeFromTopic(systemTopic);
+    logger.fine('Unsubscribed from FCM topic: $systemTopic');
   } catch (e, st) {
     // Log but don't block logout flow
     logger.warning('Failed to unsubscribe from FCM topic', e, st);

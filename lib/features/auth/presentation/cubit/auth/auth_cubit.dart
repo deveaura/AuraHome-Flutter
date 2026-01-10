@@ -76,9 +76,15 @@ class AuthCubit extends Cubit<AuthState> {
   /// Topic format: "user_{userId}_{mqttUsername}"
   Future<void> _subscribeToUserTopic(User user) async {
     try {
+      // Subscribe to user-specific topic
       final topic = 'user_${user.id}_${user.mqttUsername}';
       await NotificationsService.instance.subscribeToTopic(topic);
       logger.fine('Subscribed to FCM topic: $topic');
+
+      // Subscribe to system-wide topic
+      const systemTopic = 'system_notifications';
+      await NotificationsService.instance.subscribeToTopic(systemTopic);
+      logger.fine('Subscribed to FCM topic: $systemTopic');
     } catch (e, st) {
       // Log but don't block user flow
       logger.warning('Failed to subscribe to FCM topic', e, st);

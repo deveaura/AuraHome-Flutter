@@ -11,34 +11,91 @@ class TEPView extends StatefulWidget {
 }
 
 class _TEPViewState extends State<TEPView> {
-  bool _isDetectionActive = true;
-
   final TextEditingController _wakeWordController = TextEditingController(
     text: 'Emergency',
   );
+  final ValueNotifier<int> _coolDownSeconds = ValueNotifier<int>(0);
+  Timer? _coolDownTimer;
 
   @override
   void dispose() {
     _wakeWordController.dispose();
+    _coolDownTimer?.cancel();
+    _coolDownSeconds.dispose();
     super.dispose();
   }
 
   @override
+  void initState() {
+    super.initState();
+  }
+
+  void _startCoolDown() {
+    _coolDownSeconds.value = 10;
+    _coolDownTimer?.cancel();
+    _coolDownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (_coolDownSeconds.value > 0) {
+        _coolDownSeconds.value--;
+      } else {
+        timer.cancel();
+        _coolDownTimer = null;
+      }
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          SizedBox(height: 24.h),
-          _buildVoiceDetectionCard(context),
-          SizedBox(height: 16.h),
-          _buildWakeWordConfigCard(context),
-          SizedBox(height: 16.h),
-          _buildManualEmergencyAlertCard(context),
-          SizedBox(height: 16.h),
-          _buildRecentEventsSection(context),
-          SizedBox(height: 24.h),
-        ],
+    return BlocConsumer<DeviceCubit, DeviceState>(
+      buildWhen: (previous, current) => current.maybeWhen(
+        mqttConnecting: () => true,
+        mqttConnected: () => true,
+        controlCommandSent: () =>
+            false, // Don't rebuild on command sent, just listen
+        orElse: () => false,
       ),
+      listener: (context, state) {
+        state.maybeWhen(
+          controlCommandSent: () {
+            // Start coolDown after successful command
+            _startCoolDown();
+          },
+          controlCommandError: (message) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(AppStrings.errorSendingCommand),
+                backgroundColor: AppColors.signalRedColor,
+              ),
+            );
+          },
+          orElse: () {},
+        );
+      },
+      builder: (context, state) {
+        // Show skeleton while connecting
+        final isLoading = state.maybeWhen(
+          mqttConnecting: () => true,
+          orElse: () => false,
+        );
+
+        return Skeletonizer(
+          enabled: isLoading,
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                SizedBox(height: 24.h),
+                _buildVoiceDetectionCard(context),
+                SizedBox(height: 16.h),
+                // _buildWakeWordConfigCard(context),
+                // SizedBox(height: 16.h),
+                _buildManualEmergencyAlertCard(context),
+                SizedBox(height: 16.h),
+                _buildRecentEventsSection(context),
+                SizedBox(height: 24.h),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 
@@ -51,8 +108,8 @@ class _TEPViewState extends State<TEPView> {
       child: Column(
         children: [
           _buildVoiceDetectionStatus(context),
-          SizedBox(height: 40.h),
-          _buildDetectionToggle(context),
+          // SizedBox(height: 40.h),
+          // _buildDetectionToggle(context),
         ],
       ),
     );
@@ -79,14 +136,7 @@ class _TEPViewState extends State<TEPView> {
           ),
         ),
         SizedBox(height: 4.h),
-        Text(
-          AppStrings.listeningForWakeWord,
-          style: AppStyles.f14w400.copyWith(
-            color: Theme.of(
-              context,
-            ).colorScheme.onSurface.withValues(alpha: 0.6),
-          ),
-        ),
+        _buildDetectionActiveIndicator(context),
       ],
     );
   }
@@ -108,25 +158,6 @@ class _TEPViewState extends State<TEPView> {
     );
   }
 
-  /// Builds the detection active toggle with status indicator
-  Widget _buildDetectionToggle(BuildContext context) {
-    return Container(
-      height: 44.h,
-      padding: EdgeInsets.symmetric(horizontal: 12.w),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.5),
-        borderRadius: BorderRadius.circular(10.r),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          _buildDetectionActiveIndicator(context),
-          _buildToggleSwitch(context),
-        ],
-      ),
-    );
-  }
-
   /// Builds the detection active text with green indicator dot
   Widget _buildDetectionActiveIndicator(BuildContext context) {
     return Row(
@@ -141,35 +172,19 @@ class _TEPViewState extends State<TEPView> {
         ),
         SizedBox(width: 7.w),
         Text(
-          AppStrings.detectionActive,
+          AppStrings.listeningForWakeWord,
           style: AppStyles.f14w400.copyWith(
-            color: Theme.of(context).colorScheme.onSurface,
+            color: Theme.of(
+              context,
+            ).colorScheme.onSurface.withValues(alpha: 0.6),
           ),
         ),
       ],
     );
   }
 
-  /// Builds the toggle switch for detection on/off
-  Widget _buildToggleSwitch(BuildContext context) {
-    return Switch(
-      value: _isDetectionActive,
-      onChanged: (value) {
-        setState(() {
-          _isDetectionActive = value;
-        });
-      },
-      activeThumbColor: Theme.of(context).colorScheme.surface,
-      activeTrackColor: Theme.of(context).colorScheme.onSurface,
-      inactiveThumbColor: Theme.of(context).colorScheme.surface,
-      inactiveTrackColor: Theme.of(
-        context,
-      ).colorScheme.onSurface.withValues(alpha: 0.3),
-    );
-  }
-
   /// Builds the wake word configuration card
-  Widget _buildWakeWordConfigCard(BuildContext context) {
+  /* Widget _buildWakeWordConfigCard(BuildContext context) {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(24.w),
@@ -322,7 +337,7 @@ class _TEPViewState extends State<TEPView> {
         ),
       ),
     );
-  }
+  } */
 
   /// Builds the manual emergency alert card with red styling
   Widget _buildManualEmergencyAlertCard(BuildContext context) {
@@ -364,24 +379,55 @@ class _TEPViewState extends State<TEPView> {
 
   /// Builds the send emergency alert button
   Widget _buildEmergencyAlertButton(BuildContext context) {
+    // Find the emergency alert control
+    final emergencyControl = widget.device.controls.firstWhere(
+      (control) => control.type == 'emergency' || control.type == 'alert',
+      orElse: () => widget.device.controls.first,
+    );
+
     return SizedBox(
       width: double.infinity,
       height: 48.h,
-      child: ElevatedButton.icon(
-        onPressed: () {
-          // TODO: Implement emergency alert functionality
+      child: ValueListenableBuilder<int>(
+        valueListenable: _coolDownSeconds,
+        builder: (context, coolDown, child) {
+          final isOnCoolDown = coolDown > 0;
+
+          return ElevatedButton.icon(
+            onPressed: isOnCoolDown
+                ? null
+                : () {
+                    // Start cooldown immediately when button is pressed
+                    _startCoolDown();
+                    final cubit = context.read<DeviceCubit>();
+                    cubit.sendControlCommand(
+                      mqttTopic: emergencyControl.mqttTopic,
+                      controlId: emergencyControl.controlId,
+                      controlType: emergencyControl.type,
+                      command: 'start',
+                    );
+                  },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: isOnCoolDown
+                  ? AppColors.signalRedColor.withValues(alpha: 0.3)
+                  : AppColors.signalRedColor.withValues(alpha: 0.6),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(6.r),
+              ),
+            ),
+            icon: Icon(
+              LucideIcons.triangleAlert,
+              size: 16.sp,
+              color: Colors.white,
+            ),
+            label: Text(
+              isOnCoolDown
+                  ? '${AppStrings.sendEmergencyAlert} (${coolDown}s)'
+                  : AppStrings.sendEmergencyAlert,
+              style: AppStyles.f14w500.copyWith(color: Colors.white),
+            ),
+          );
         },
-        style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.signalRedColor.withValues(alpha: 0.6),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(6.r),
-          ),
-        ),
-        icon: Icon(LucideIcons.triangleAlert, size: 16.sp, color: Colors.white),
-        label: Text(
-          AppStrings.sendEmergencyAlert,
-          style: AppStyles.f14w500.copyWith(color: Colors.white),
-        ),
       ),
     );
   }

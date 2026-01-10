@@ -3,9 +3,7 @@ part of 'injection_container.dart';
 /// Core Dependencies Initialization
 Future<void> initCoreDependencies() async {
   _registerSingletonIfAbsent<FlutterSecureStorage>(
-    const FlutterSecureStorage(
-      aOptions: AndroidOptions(encryptedSharedPreferences: true),
-    ),
+    const FlutterSecureStorage(),
   );
 
   await _registerSingletonAsyncIfAbsent<SharedPreferencesWithCache>(

@@ -140,6 +140,9 @@ class ManageSubscriptionCard extends StatelessWidget {
     final isLoadingNotifier = ValueNotifier<bool>(false);
     final canSubmitNotifier = ValueNotifier<bool>(false);
 
+    // Capture SessionCubit before showing dialog to avoid accessing deactivated context
+    final sessionCubit = context.read<SessionCubit>();
+
     // Listen to password changes to enable/disable submit button
     passwordController.addListener(() {
       canSubmitNotifier.value =
@@ -159,11 +162,7 @@ class ManageSubscriptionCard extends StatelessWidget {
                   // If there's no current subscription, cancellation was successful
                   if (currentSubscription == null) {
                     // Update session to reflect no active subscription
-                    if (context.mounted) {
-                      context.read<SessionCubit>().updateSubscriptionStatus(
-                        false,
-                      );
-                    }
+                    sessionCubit.updateSubscriptionStatus(false);
                     if (dialogContext.canPop()) dialogContext.pop();
                   }
                 },

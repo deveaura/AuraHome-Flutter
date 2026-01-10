@@ -10,6 +10,8 @@ class User {
   final bool requiresPasswordChange;
   final String mqttUsername;
   final String mqttPassword;
+  final bool isSubscribed;
+  final DateTime createdAt;
 
   User({
     required this.id,
@@ -23,5 +25,7 @@ class User {
     required this.requiresPasswordChange,
     required this.mqttUsername,
     required this.mqttPassword,
+    required this.isSubscribed,
+    required this.createdAt,
   });
 }

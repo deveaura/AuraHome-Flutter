@@ -19,6 +19,7 @@ abstract class UserModel with _$UserModel {
     required bool requiresPasswordChange,
     required String mqttUsername,
     required String mqttPassword,
+    required bool isSubscribed,
     required String? emailVerifiedAt,
     required String createdAt,
     required String updatedAt,
@@ -42,5 +43,7 @@ abstract class UserModel with _$UserModel {
     requiresPasswordChange: requiresPasswordChange,
     mqttUsername: mqttUsername,
     mqttPassword: mqttPassword,
+    isSubscribed: isSubscribed,
+    createdAt: DateTime.parse(createdAt),
   );
 }
