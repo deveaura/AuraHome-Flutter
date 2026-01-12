@@ -1,0 +1,1 @@
+✗ flutter build apk --target-platform android-arm64 --split-per-abi --release --dart-define=OPENWEATHER_API_KEY=697220dd9d7305188eda627cf4ed10bb

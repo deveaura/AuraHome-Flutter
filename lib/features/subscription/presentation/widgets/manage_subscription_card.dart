@@ -140,8 +140,9 @@ class ManageSubscriptionCard extends StatelessWidget {
     final isLoadingNotifier = ValueNotifier<bool>(false);
     final canSubmitNotifier = ValueNotifier<bool>(false);
 
-    // Capture SessionCubit before showing dialog to avoid accessing deactivated context
+    // Capture cubits before showing dialog to avoid accessing deactivated context
     final sessionCubit = context.read<SessionCubit>();
+    final subscriptionCubit = context.read<SubscriptionCubit>();
 
     // Listen to password changes to enable/disable submit button
     passwordController.addListener(() {
@@ -153,7 +154,7 @@ class ManageSubscriptionCard extends StatelessWidget {
       context: context,
       barrierDismissible: false,
       builder: (dialogContext) => BlocProvider.value(
-        value: context.read<SubscriptionCubit>(),
+        value: subscriptionCubit,
         child: BlocListener<SubscriptionCubit, SubscriptionState>(
           listener: (listenerContext, state) {
             if (isLoadingNotifier.value) {
@@ -257,8 +258,7 @@ class ManageSubscriptionCard extends StatelessWidget {
                             ? () async {
                                 isLoadingNotifier.value = true;
                                 canSubmitNotifier.value = false;
-                                await context
-                                    .read<SubscriptionCubit>()
+                                await subscriptionCubit
                                     .cancelActiveSubscription(
                                       passwordController.text,
                                     );
@@ -293,10 +293,12 @@ class ManageSubscriptionCard extends StatelessWidget {
         ),
       ),
     ).then((_) {
-      // Dispose notifiers when dialog is closed
-      isLoadingNotifier.dispose();
-      canSubmitNotifier.dispose();
-      passwordController.dispose();
+      // Dispose after the dialog animation completes
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        isLoadingNotifier.dispose();
+        canSubmitNotifier.dispose();
+        passwordController.dispose();
+      });
     });
   }
 }

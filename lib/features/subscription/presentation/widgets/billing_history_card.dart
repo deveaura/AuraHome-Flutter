@@ -38,27 +38,6 @@ class BillingHistoryCard extends StatelessWidget {
                           color: Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
-                      SizedBox(width: 8.w),
-                      Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 8.w,
-                          vertical: 2.h,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.green.withValues(alpha: 0.1),
-                          borderRadius: BorderRadius.circular(6.r),
-                          border: Border.all(
-                            color: Colors.green.withValues(alpha: 0.2),
-                            width: 1.w,
-                          ),
-                        ),
-                        child: Text(
-                          'active',
-                          style: AppStyles.f12w500.copyWith(
-                            color: Colors.green,
-                          ),
-                        ),
-                      ),
                     ],
                   ),
                   SizedBox(height: 4.h),

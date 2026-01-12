@@ -17,12 +17,18 @@
             "request": "launch",
             "type": "dart",
             "flutterMode": "profile",
+            "args": [
+                "--dart-define=OPENWEATHER_API_KEY=697220dd9d7305188eda627cf4ed10bb"
+            ]
         },
         {
             "name": "aurahome (release mode)",
             "request": "launch",
             "type": "dart",
             "flutterMode": "release",
+            "args": [
+                "--dart-define=OPENWEATHER_API_KEY=697220dd9d7305188eda627cf4ed10bb"
+            ]
         }
     ]
 }

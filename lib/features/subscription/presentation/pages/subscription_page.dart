@@ -1,3 +1,4 @@
+import 'package:aurahome/shared/presentation/cubit/session/session_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -39,7 +40,17 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<SubscriptionCubit, SubscriptionState>(
+    return BlocConsumer<SubscriptionCubit, SubscriptionState>(
+      listener: (context, state) {
+        state.whenOrNull(
+          loaded: (_, _, currentSubscription, _) {
+            // Update the runtime state of subscription in SessionCubit
+            context.read<SessionCubit>().updateSubscriptionStatus(
+              currentSubscription != null,
+            );
+          },
+        );
+      },
       builder: (context, state) {
         return state.when(
           initial: () => const SizedBox.shrink(),

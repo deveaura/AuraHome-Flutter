@@ -49,6 +49,7 @@ class SubscriptionCubit extends Cubit<SubscriptionState> {
     final plansResult = await _getAvailablePlans().run();
     final historyResult = await _getSubscriptionHistory().run();
     final deviceLimitResult = await _checkDeviceLimit().run();
+    final currentSubscriptionResult = await _getCurrentSubscription().run();
 
     if (isClosed) return;
 
@@ -61,14 +62,10 @@ class SubscriptionCubit extends Cubit<SubscriptionState> {
             deviceLimitResult.match(
               (failure) => emit(SubscriptionState.error(failure.toString())),
               (deviceLimit) async {
-                final currentSubscriptionResult = (hasActiveSubscription)
-                    ? await _getCurrentSubscription().run()
-                    : null;
-
                 if (isClosed) return;
 
                 final currentSubscription = currentSubscriptionResult
-                    ?.getRight()
+                    .getRight()
                     .toNullable();
 
                 emit(

@@ -143,7 +143,7 @@ class SessionCubit extends Cubit<SessionState> {
   }
 
   void updateSubscriptionStatus(bool hasActiveSubscription) {
-    state.maybeWhen(
+    state.whenOrNull(
       authenticated: (user, _) {
         emit(
           SessionState.authenticated(
@@ -152,7 +152,6 @@ class SessionCubit extends Cubit<SessionState> {
           ),
         );
       },
-      orElse: () {},
     );
   }
 
