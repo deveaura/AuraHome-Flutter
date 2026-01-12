@@ -14,13 +14,13 @@ import '../../../../core/constants/app_strings.dart';
 import '../../../../core/dependencies/injection_container.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_styles.dart';
-import '../../../../core/utilities/timeago_formatter.dart';
-import '../../../../shared/domain/values/device_type.dart';
 import '../../../../shared/presentation/cubit/session/session_cubit.dart';
 import '../../../home/domain/entities/device.dart';
-import '../../../notifications/domain/entities/app_notification.dart';
-import '../../../notifications/domain/repositories/notifications_repository.dart';
 import '../cubit/device_cubit.dart';
+import '../widgets/circular_icon_container.dart';
+import '../widgets/device_card_decoration.dart';
+import '../widgets/recent_events_section.dart';
+import '../widgets/status_badge.dart';
 
 part 'device_location_widget.dart';
 part 'dgp_view.dart';

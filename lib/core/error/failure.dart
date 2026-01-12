@@ -20,6 +20,10 @@ sealed class Failure {
     NotAcceptable(message: final message) => message,
     UnprocessableContent(message: final message) => message,
     NotFoundError() => AppStrings.notFoundError,
+    LocationServiceDisabled() => AppStrings.locationServiceDisabled,
+    LocationPermissionDenied() => AppStrings.locationPermissionDenied,
+    LocationPermissionDeniedForever() =>
+      AppStrings.locationPermissionDeniedForever,
   };
 
   static Failure handleError(dynamic error) {

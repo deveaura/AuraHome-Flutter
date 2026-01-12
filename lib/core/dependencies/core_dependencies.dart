@@ -14,11 +14,11 @@ Future<void> initCoreDependencies() async {
 
   await _registerSingletonAsyncIfAbsent<ThemeCubit>(ThemeCubit.init());
 
-  _initAuthDependencies();
+  // AppDatabase must be registered before auth dependencies
+  await _registerSingletonAsyncIfAbsent<AppDatabase>(AppDatabase.create());
 
-  _registerSingletonIfAbsent<SessionCubit>(
-    SessionCubit(getTokens: getIt(), getUser: getIt(), logoutUser: getIt()),
-  );
+  // Auth dependencies must be initialized before Dio (AuthInterceptor needs GetTokens)
+  _initAuthDependencies();
 
   _registerSingletonIfAbsent<Dio>(ApiService.initDio());
   getIt<Dio>().interceptors.add(AuthInterceptor.fromGetIt());
@@ -44,7 +44,14 @@ Future<void> initCoreDependencies() async {
   );
   getIt<Dio>().addSentry();
 
-  await _registerSingletonAsyncIfAbsent<AppDatabase>(AppDatabase.create());
+  _registerSingletonIfAbsent<SessionCubit>(
+    SessionCubit(
+      getTokens: getIt(),
+      getUser: getIt(),
+      logoutUser: getIt(),
+      updateCachedUserSubscriptionStatus: getIt(),
+    ),
+  );
   await _registerSingletonAsyncIfAbsent<NotificationsService>(
     NotificationsService.init(),
   );

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_styles.dart';
 import '../../domain/entities/subscription/subscription.dart';
 
@@ -17,6 +18,7 @@ class CurrentPlanCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isYearlyPlan = subscription.plan.periodDays == 365;
     return Container(
       padding: EdgeInsets.all(24.r),
       decoration: BoxDecoration(
@@ -61,7 +63,7 @@ class CurrentPlanCard extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        '/year',
+                        '/${isYearlyPlan ? AppStrings.year : AppStrings.month}',
                         style: AppStyles.f16w400.copyWith(
                           color: Theme.of(context).colorScheme.onSurfaceVariant,
                         ),

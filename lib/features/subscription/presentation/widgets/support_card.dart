@@ -64,7 +64,10 @@ class SupportCard extends StatelessWidget {
                     // TODO: Contact support
                   },
                   icon: Icon(LucideIcons.messageCircle, size: 16.sp),
-                  label: Text(AppStrings.contactSupportToSubscribe),
+                  label: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(AppStrings.contactSupportToSubscribe),
+                  ),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: Theme.of(context).colorScheme.onSurface,
                     side: BorderSide(

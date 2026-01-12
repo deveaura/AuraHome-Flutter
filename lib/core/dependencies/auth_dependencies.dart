@@ -12,7 +12,8 @@ void _initAuthDependencies() {
 
   // Repositories
   _registerLazySingletonIfAbsent<AuthRepository>(
-    () => AuthRepositoryImpl(local: getIt(), remote: getIt()),
+    () =>
+        AuthRepositoryImpl(local: getIt(), remote: getIt(), database: getIt()),
   );
 
   // Use Cases
@@ -33,6 +34,9 @@ void _initAuthDependencies() {
   _registerFactoryIfAbsent<Disable2fa>(() => Disable2fa(getIt()));
   _registerFactoryIfAbsent<UpdateCachedUser2FAStatus>(
     () => UpdateCachedUser2FAStatus(getIt()),
+  );
+  _registerFactoryIfAbsent<UpdateCachedUserSubscriptionStatus>(
+    () => UpdateCachedUserSubscriptionStatus(getIt()),
   );
   _registerFactoryIfAbsent<UpdateFcmToken>(() => UpdateFcmToken(getIt()));
 }

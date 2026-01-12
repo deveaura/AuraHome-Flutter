@@ -66,4 +66,11 @@ class AppDatabase extends _$AppDatabase {
       },
     );
   }
+
+  /// Clears all data from the database
+  /// Should be called on logout or when switching users
+  Future<void> clearAllData() async {
+    await firebaseTopicsDao.clear();
+    await notificationsDao.clearAll();
+  }
 }

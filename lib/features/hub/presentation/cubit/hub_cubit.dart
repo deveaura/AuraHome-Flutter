@@ -43,7 +43,9 @@ class HubCubit extends Cubit<HubState> {
       if (!serviceEnabled) {
         emit(
           state.copyWith(
-            weatherState: const HubWeatherState.error(NetworkError()),
+            weatherState: const HubWeatherState.error(
+              LocationServiceDisabled(),
+            ),
           ),
         );
         return;
@@ -55,7 +57,9 @@ class HubCubit extends Cubit<HubState> {
         if (permission == LocationPermission.denied) {
           emit(
             state.copyWith(
-              weatherState: const HubWeatherState.error(NetworkError()),
+              weatherState: const HubWeatherState.error(
+                LocationPermissionDenied(),
+              ),
             ),
           );
           return;
@@ -65,7 +69,9 @@ class HubCubit extends Cubit<HubState> {
       if (permission == LocationPermission.deniedForever) {
         emit(
           state.copyWith(
-            weatherState: const HubWeatherState.error(NetworkError()),
+            weatherState: const HubWeatherState.error(
+              LocationPermissionDeniedForever(),
+            ),
           ),
         );
         return;

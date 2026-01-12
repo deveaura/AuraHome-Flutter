@@ -18,14 +18,24 @@ class ManageSubscriptionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final String daysRemainingSubtitle;
+    if (subscription.daysRemaining == 0) {
+      daysRemainingSubtitle = AppStrings.subscriptionExpiresToday;
+    } else {
+      daysRemainingSubtitle =
+          '${subscription.daysRemaining} ${AppStrings.daysRemaining}';
+    }
+    final isYearlySubscription = subscription.plan.periodDays == 365;
     return Column(
       children: [
         _buildOptionCard(
           context,
           icon: LucideIcons.calendar,
           title: AppStrings.subscriptionPeriod,
-          subtitle: '${subscription.daysRemaining} days remaining',
-          trailingBadge: 'year',
+          subtitle: daysRemainingSubtitle,
+          trailingBadge: isYearlySubscription
+              ? AppStrings.yearly
+              : AppStrings.monthly,
         ),
         SizedBox(height: 12.h),
         _buildOptionCard(

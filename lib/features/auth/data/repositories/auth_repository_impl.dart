@@ -2,6 +2,7 @@ import 'package:aurahome/features/auth/domain/entities/otp_result/otp_result.dar
 import 'package:dio/dio.dart';
 import 'package:fpdart/fpdart.dart';
 
+import '../../../../core/database/app_database.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/utilities/logger.dart';
 import '../../domain/entities/auth_tokens/auth_tokens.dart';
@@ -16,17 +17,25 @@ import '../models/login_response_model/login_response_model.dart';
 class AuthRepositoryImpl implements AuthRepository {
   final AuthRemoteDataSource _remote;
   final AuthLocalDataSource _local;
+  final AppDatabase _database;
 
   AuthRepositoryImpl({
     required AuthRemoteDataSource remote,
     required AuthLocalDataSource local,
+    required AppDatabase database,
   }) : _local = local,
-       _remote = remote;
+       _remote = remote,
+       _database = database;
 
   @override
   TaskEither<Failure, LoginResult> login(String email, String password) {
     return TaskEither.tryCatch(
       () async {
+        // Clear all previous user data before logging in
+        // This ensures no data from previous users persists
+        await _local.clearAll();
+        await _database.clearAllData();
+
         final loginResponse = await _remote.login(email, password);
 
         // Only persist tokens and user if login was successful (not 2FA required)
@@ -143,7 +152,8 @@ class AuthRepositoryImpl implements AuthRepository {
     return TaskEither.tryCatch(
       () async {
         await _remote.logout();
-        await _local.clearTokens();
+        await _local.clearAll();
+        await _database.clearAllData();
       },
       (error, stackTrace) {
         if (error is! DioException) {
@@ -174,7 +184,8 @@ class AuthRepositoryImpl implements AuthRepository {
     return TaskEither.tryCatch(
       () async {
         await _remote.logoutEverywhere();
-        await _local.clearTokens();
+        await _local.clearAll();
+        await _database.clearAllData();
       },
       (error, stackTrace) {
         if (error is! DioException) {
@@ -366,6 +377,13 @@ class AuthRepositoryImpl implements AuthRepository {
       twoFactorEnabled: twoFactorEnabled,
       twoFactorMethod: twoFactorMethod,
     );
+  }
+
+  @override
+  Future<void> updateCachedUserSubscriptionStatus({
+    required bool isSubscribed,
+  }) async {
+    await _local.updateCachedUserSubscriptionStatus(isSubscribed: isSubscribed);
   }
 
   @override

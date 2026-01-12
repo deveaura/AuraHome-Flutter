@@ -47,3 +47,15 @@ class UnexpectedError extends Failure {
   final String? message;
   const UnexpectedError({this.message});
 }
+
+class LocationServiceDisabled extends Failure {
+  const LocationServiceDisabled();
+}
+
+class LocationPermissionDenied extends Failure {
+  const LocationPermissionDenied();
+}
+
+class LocationPermissionDeniedForever extends Failure {
+  const LocationPermissionDeniedForever();
+}

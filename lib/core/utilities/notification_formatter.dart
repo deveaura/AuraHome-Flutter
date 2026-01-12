@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:aurahome/core/constants/app_strings.dart';
 
 /// Configuration for alert type badges
 class AlertTypeConfig {
@@ -19,49 +20,49 @@ AlertTypeConfig getAlertTypeConfig(String alertType) {
 
   if (type.contains('gas')) {
     return const AlertTypeConfig(
-      label: 'تسرب غاز',
+      label: AppStrings.alertGas,
       color: Color(0xFFFF4444),
       icon: Icons.warning_amber_rounded,
     );
   } else if (type.contains('temp')) {
     return const AlertTypeConfig(
-      label: 'حرارة',
+      label: AppStrings.alertTemperature,
       color: Color(0xFFFF6B35),
       icon: Icons.thermostat_rounded,
     );
   } else if (type.contains('door')) {
     return const AlertTypeConfig(
-      label: 'باب',
+      label: AppStrings.alertDoor,
       color: Color(0xFF4A90E2),
       icon: Icons.door_front_door_rounded,
     );
   } else if (type.contains('face')) {
     return const AlertTypeConfig(
-      label: 'تعرف على الوجه',
+      label: AppStrings.alertFaceRecognition,
       color: Color(0xFF9B59B6),
       icon: Icons.face_rounded,
     );
   } else if (type.contains('threat')) {
     return const AlertTypeConfig(
-      label: 'تهديد',
+      label: AppStrings.alertThreat,
       color: Color(0xFFE74C3C),
       icon: Icons.shield_rounded,
     );
   } else if (type.contains('emergency')) {
     return const AlertTypeConfig(
-      label: 'طوارئ',
+      label: AppStrings.emergency,
       color: Color(0xFFDC143C),
       icon: Icons.emergency_rounded,
     );
   } else if (type.contains('motion') || type.contains('movement')) {
     return const AlertTypeConfig(
-      label: 'حركة',
+      label: AppStrings.alertMotion,
       color: Color(0xFF3498DB),
       icon: Icons.sensors_rounded,
     );
   } else {
     return const AlertTypeConfig(
-      label: 'عام',
+      label: AppStrings.alertGeneral,
       color: Color(0xFF95A5A6),
       icon: Icons.notifications_rounded,
     );
@@ -77,38 +78,38 @@ String formatNotificationValue(
   final type = alertType.toLowerCase();
 
   if (type.contains('gas')) {
-    return '$value ppm';
+    return '$value ${AppStrings.ppm}';
   } else if (type.contains('temp')) {
-    return '$value°';
+    return '$value${AppStrings.degreeSymbol}';
   } else if (type.contains('door')) {
     if (value.toLowerCase() == 'locked') {
-      return 'مقفل 🔒';
+      return AppStrings.notificationLocked;
     } else if (value.toLowerCase() == 'unlocked') {
-      return 'مفتوح 🔓';
+      return AppStrings.notificationUnlocked;
     }
   } else if (type.contains('face')) {
     if (value.toLowerCase().contains('real_face')) {
-      return 'وجه حقيقي ✓';
+      return AppStrings.notificationFaceReal;
     } else if (value.toLowerCase().contains('unknown')) {
-      return 'وجه غير معروف ⚠️';
+      return AppStrings.notificationFaceUnknown;
     } else if (value.toLowerCase().contains('spoof')) {
-      return 'وجه مزيف ✗';
+      return AppStrings.notificationFaceSpoof;
     }
   } else if (type.contains('threat')) {
     if (value.toLowerCase().contains('gun_masked')) {
-      return 'مسلح وملثم 🔫😷';
+      return AppStrings.notificationArmedMasked;
     } else if (value.toLowerCase().contains('gun')) {
-      return 'مسلح 🔫';
+      return AppStrings.notificationArmed;
     } else if (value.toLowerCase().contains('masked')) {
-      return 'ملثم 😷';
+      return AppStrings.notificationMasked;
     } else if (value.toLowerCase().contains('movement')) {
-      return 'حركة مكتشفة 👁️';
+      return AppStrings.notificationMovementDetected;
     }
   } else if (type.contains('emergency')) {
     if (value.toLowerCase() == 'fear') {
-      return 'خوف 😰';
+      return AppStrings.notificationFear;
     } else {
-      return 'طوارئ 🚨';
+      return AppStrings.notificationEmergency;
     }
   }
 
@@ -120,7 +121,7 @@ String getSeverityLevel(String alertType, String value, String? threshold) {
   final type = alertType.toLowerCase();
 
   if (type.contains('emergency') || type.contains('threat')) {
-    return 'حرج';
+    return AppStrings.severityCritical;
   }
 
   if (type.contains('gas') || type.contains('temp')) {
@@ -128,33 +129,33 @@ String getSeverityLevel(String alertType, String value, String? threshold) {
       final numValue = double.tryParse(value);
       final numThreshold = double.tryParse(threshold);
       if (numValue != null && numThreshold != null && numValue > numThreshold) {
-        return 'عالي';
+        return AppStrings.severityHigh;
       }
     }
-    return 'متوسط';
+    return AppStrings.severityMedium;
   }
 
   if (type.contains('face') && value.toLowerCase().contains('spoof')) {
-    return 'عالي';
+    return AppStrings.severityHigh;
   }
 
   if (type.contains('door') && value.toLowerCase() == 'unlocked') {
-    return 'متوسط';
+    return AppStrings.severityMedium;
   }
 
-  return 'منخفض';
+  return AppStrings.severityLow;
 }
 
 /// Get severity color
 Color getSeverityColor(String severity) {
   switch (severity) {
-    case 'حرج':
+    case AppStrings.severityCritical:
       return const Color(0xFFDC143C);
-    case 'عالي':
+    case AppStrings.severityHigh:
       return const Color(0xFFFF4444);
-    case 'متوسط':
+    case AppStrings.severityMedium:
       return const Color(0xFFFFA726);
-    case 'منخفض':
+    case AppStrings.severityLow:
       return const Color(0xFF66BB6A);
     default:
       return const Color(0xFF95A5A6);

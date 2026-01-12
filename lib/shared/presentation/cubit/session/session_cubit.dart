@@ -12,6 +12,7 @@ import '../../../../features/auth/domain/entities/user/user.dart';
 import '../../../../features/auth/domain/usecases/get_tokens.dart';
 import '../../../../features/auth/domain/usecases/get_user.dart';
 import '../../../../features/auth/domain/usecases/logout_user.dart';
+import '../../../../features/auth/domain/usecases/update_cached_user_subscription_status.dart';
 
 part 'session_state.dart';
 part 'session_cubit.freezed.dart';
@@ -20,18 +21,22 @@ class SessionCubit extends Cubit<SessionState> {
   final GetTokens _getTokens;
   final GetUser _getUser;
   final LogoutUser _logoutUser;
+  final UpdateCachedUserSubscriptionStatus _updateCachedUserSubscriptionStatus;
 
   SessionCubit({
     required GetTokens getTokens,
     required GetUser getUser,
     required LogoutUser logoutUser,
+    required UpdateCachedUserSubscriptionStatus
+    updateCachedUserSubscriptionStatus,
   }) : _getTokens = getTokens,
        _getUser = getUser,
        _logoutUser = logoutUser,
+       _updateCachedUserSubscriptionStatus = updateCachedUserSubscriptionStatus,
        super(const SessionState.initial());
 
   void init() {
-    state.maybeWhen(initial: () => setupSession(), orElse: () {});
+    state.whenOrNull(initial: () => setupSession());
   }
 
   // Called once on app start (ShellRoute)
@@ -144,12 +149,18 @@ class SessionCubit extends Cubit<SessionState> {
 
   void updateSubscriptionStatus(bool hasActiveSubscription) {
     state.whenOrNull(
-      authenticated: (user, _) {
+      authenticated: (user, _) async {
+        // Update the in-memory state
         emit(
           SessionState.authenticated(
             user: user,
             hasActiveSubscription: hasActiveSubscription,
           ),
+        );
+
+        // Persist the change to secure storage
+        await _updateCachedUserSubscriptionStatus(
+          isSubscribed: hasActiveSubscription,
         );
       },
     );

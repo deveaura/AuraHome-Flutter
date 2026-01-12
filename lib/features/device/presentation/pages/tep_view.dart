@@ -104,7 +104,7 @@ class _TEPViewState extends State<TEPView> {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(24.w),
-      decoration: _buildCardDecoration(context),
+      decoration: DeviceCardDecoration.build(context),
       child: Column(
         children: [
           _buildVoiceDetectionStatus(context),
@@ -143,18 +143,10 @@ class _TEPViewState extends State<TEPView> {
 
   /// Builds the circular microphone icon with green background
   Widget _buildMicrophoneIcon(BuildContext context) {
-    return Container(
-      width: 64.w,
-      height: 64.w,
-      decoration: BoxDecoration(
-        color: AppColors.safeGreenColor.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(100.r),
-      ),
-      child: Icon(
-        LucideIcons.mic,
-        color: AppColors.safeGreenColor,
-        size: 32.sp,
-      ),
+    return CircularIconContainer(
+      icon: LucideIcons.mic,
+      backgroundColor: AppColors.safeGreenColor,
+      iconColor: AppColors.safeGreenColor,
     );
   }
 
@@ -188,7 +180,7 @@ class _TEPViewState extends State<TEPView> {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(24.w),
-      decoration: _buildCardDecoration(context),
+      decoration: DeviceCardDecoration.build(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -432,81 +424,8 @@ class _TEPViewState extends State<TEPView> {
     );
   }
 
-  /// Builds the card container decoration with border and rounded corners
-  BoxDecoration _buildCardDecoration(BuildContext context) {
-    return BoxDecoration(
-      color: Theme.of(context).colorScheme.surface,
-      border: Border.all(
-        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.1),
-        width: 0.8.r,
-      ),
-      borderRadius: BorderRadius.circular(16.r),
-    );
-  }
-
   /// Builds the recent events section showing TEP-related notifications
   Widget _buildRecentEventsSection(BuildContext context) {
-    final notificationsRepository = getIt<NotificationsRepository>();
-
-    return StreamBuilder<List<AppNotification>>(
-      stream: notificationsRepository.watchAllNotifications(),
-      builder: (context, snapshot) {
-        // Filter notifications for this specific device and take most recent 5
-        final deviceNotifications = snapshot.hasData
-            ? snapshot.data!
-                  .where(
-                    (notification) =>
-                        notification.data.deviceToken ==
-                        widget.device.deviceToken,
-                  )
-                  .take(5)
-                  .toList()
-            : <AppNotification>[];
-
-        return Container(
-          width: double.infinity,
-          padding: EdgeInsets.all(16.r),
-          decoration: _buildCardDecoration(context),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                AppStrings.recentEvents,
-                style: AppStyles.f16w600.copyWith(
-                  color: Theme.of(context).colorScheme.onSurface,
-                ),
-              ),
-              SizedBox(height: 12.h),
-              if (deviceNotifications.isEmpty)
-                Padding(
-                  padding: EdgeInsets.symmetric(vertical: 16.h),
-                  child: Center(
-                    child: Text(
-                      AppStrings.nothingToShow,
-                      style: AppStyles.f14w400.copyWith(
-                        color: Theme.of(
-                          context,
-                        ).colorScheme.onSurface.withValues(alpha: 0.5),
-                      ),
-                    ),
-                  ),
-                )
-              else
-                ListView.separated(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: deviceNotifications.length,
-                  separatorBuilder: (context, index) => SizedBox(height: 8.h),
-                  itemBuilder: (context, index) {
-                    return _RecentEventItem(
-                      notification: deviceNotifications[index],
-                    );
-                  },
-                ),
-            ],
-          ),
-        );
-      },
-    );
+    return RecentEventsSection(device: widget.device);
   }
 }

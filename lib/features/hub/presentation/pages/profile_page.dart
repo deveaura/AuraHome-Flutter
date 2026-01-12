@@ -6,9 +6,9 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/app_routes.dart';
+import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_styles.dart';
 import '../../../../shared/presentation/cubit/session/session_cubit.dart';
-import '../../core/hub_strings.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
@@ -27,38 +27,38 @@ class ProfilePage extends StatelessWidget {
                   children: [
                     _buildHeader(context, user.name, user.email),
                     SizedBox(height: 32.h),
-                    _buildSectionTitle(context, HubStrings.accountInfo),
+                    _buildSectionTitle(context, AppStrings.accountInfo),
                     SizedBox(height: 16.h),
                     _buildInfoCard(
                       context,
                       children: [
                         _buildInfoRow(
                           context,
-                          HubStrings.username,
+                          AppStrings.username,
                           user.username,
                           LucideIcons.user,
                         ),
                         _buildDivider(context),
                         _buildInfoRow(
                           context,
-                          HubStrings.email,
+                          AppStrings.email,
                           user.email,
                           LucideIcons.mail,
                         ),
                       ],
                     ),
                     SizedBox(height: 32.h),
-                    _buildSectionTitle(context, HubStrings.security),
+                    _buildSectionTitle(context, AppStrings.security),
                     SizedBox(height: 16.h),
                     _buildInfoCard(
                       context,
                       children: [
                         _buildInfoRow(
                           context,
-                          HubStrings.twoFactorAuth,
+                          AppStrings.twoFactorAuth,
                           user.twoFactorEnabled
-                              ? HubStrings.enabled
-                              : HubStrings.disabled,
+                              ? AppStrings.enabled
+                              : AppStrings.disabled,
                           LucideIcons.lock,
                           valueColor: user.twoFactorEnabled
                               ? Colors.green

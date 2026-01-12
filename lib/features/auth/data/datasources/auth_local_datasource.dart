@@ -13,10 +13,13 @@ abstract class AuthLocalDataSource {
     required bool twoFactorEnabled,
     String? twoFactorMethod,
   });
+  Future<void> updateCachedUserSubscriptionStatus({required bool isSubscribed});
   Future<void> cacheTokens({required AuthTokensModel authTokens});
   Future<String?> getAccessToken();
   Future<String?> getRefreshToken();
   Future<void> clearTokens();
+  Future<void> clearUser();
+  Future<void> clearAll();
 }
 
 class AuthLocalDataSourceImpl implements AuthLocalDataSource {
@@ -62,6 +65,17 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
   }
 
   @override
+  Future<void> updateCachedUserSubscriptionStatus({
+    required bool isSubscribed,
+  }) async {
+    final currentUser = await getCachedUser();
+    if (currentUser == null) return;
+
+    final updatedUser = currentUser.copyWith(isSubscribed: isSubscribed);
+    await cacheUser(user: updatedUser);
+  }
+
+  @override
   Future<void> cacheTokens({required AuthTokensModel authTokens}) async {
     _cachedAccess = authTokens.accessToken;
     _cachedRefresh = authTokens.refreshToken;
@@ -99,5 +113,17 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
     _cachedRefresh = null;
     await secureStorage.delete(key: SecurePreferences.accessToken);
     await secureStorage.delete(key: SecurePreferences.refreshToken);
+  }
+
+  @override
+  Future<void> clearUser() async {
+    _cachedUser = null;
+    await secureStorage.delete(key: SecurePreferences.user);
+  }
+
+  @override
+  Future<void> clearAll() async {
+    await clearTokens();
+    await clearUser();
   }
 }

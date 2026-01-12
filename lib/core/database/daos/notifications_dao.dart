@@ -55,4 +55,7 @@ class NotificationsDao extends DatabaseAccessor<AppDatabase>
       notificationsTable,
     )..where((n) => n.read.equals(false))).watch();
   }
+
+  /// Clear all notifications
+  Future<int> clearAll() => delete(notificationsTable).go();
 }

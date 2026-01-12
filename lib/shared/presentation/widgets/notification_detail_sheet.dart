@@ -3,11 +3,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart' hide DeviceType;
 import 'package:intl/intl.dart' as intl;
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../../../core/constants/app_strings.dart';
-import '../../../../core/theme/app_styles.dart';
-import '../../../../core/utilities/notification_formatter.dart';
-import '../../../../shared/domain/values/device_type.dart';
-import '../../domain/entities/app_notification.dart';
+import '../../../core/constants/app_strings.dart';
+import '../../../core/theme/app_styles.dart';
+import '../../../core/utilities/notification_formatter.dart';
+import '../../domain/values/device_type.dart';
+import '../../../features/notifications/domain/entities/app_notification.dart';
 
 /// Beautiful bottom sheet showing notification details
 class NotificationDetailSheet extends StatelessWidget {

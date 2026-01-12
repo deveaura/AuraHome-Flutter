@@ -12,7 +12,7 @@ import '../../../../shared/domain/values/device_type.dart';
 import '../../domain/entities/app_notification.dart';
 import '../../domain/repositories/notifications_repository.dart';
 import '../cubit/notifications_cubit.dart';
-import '../widgets/notification_detail_sheet.dart';
+import '../../../../shared/presentation/widgets/notification_detail_sheet.dart';
 
 part '../widgets/filter_chip.dart';
 part '../widgets/notification_item.dart';

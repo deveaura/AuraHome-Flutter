@@ -74,6 +74,9 @@ abstract class AuthRepository {
     String? twoFactorMethod,
   });
 
+  /// Update the cached user's subscription status
+  Future<void> updateCachedUserSubscriptionStatus({required bool isSubscribed});
+
   /// Update the FCM token on the backend
   TaskEither<Failure, void> updateFcmToken(String fcmToken);
 }

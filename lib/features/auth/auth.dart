@@ -18,6 +18,7 @@ export 'domain/usecases/enable_2fa.dart';
 export 'domain/usecases/confirm_2fa.dart';
 export 'domain/usecases/disable_2fa.dart';
 export 'domain/usecases/update_cached_user_2fa_status.dart';
+export 'domain/usecases/update_cached_user_subscription_status.dart';
 export 'domain/usecases/update_fcm_token.dart';
 export 'domain/entities/login_result/login_result.dart';
 export 'domain/entities/otp_result/otp_result.dart';

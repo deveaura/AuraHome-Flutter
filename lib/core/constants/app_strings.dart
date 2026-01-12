@@ -266,8 +266,32 @@ class AppStrings {
       "You do not have permission to perform this action";
   static const forbiddenError = "You are not allowed to perform this action";
   static const notFoundError = "The requested content was not found";
+  static const locationServiceDisabled = "Location service is turned off";
+  static const locationPermissionDenied = "Location permission is required";
+  static const locationPermissionDeniedForever =
+      "Location permission permanently denied";
   static const somethingWentWrong = "Something went wrong";
   static const nothingToShow = "Nothing to show";
+
+  // Hub & Weather strings
+  static const loadingWeather = "Loading weather";
+  static const weatherRetry = "Retry";
+  static const weatherError = "Unable to fetch weather";
+  static const locationPermissionPermanentlyDenied =
+      "Location permission permanently denied";
+  static const enableLocationService = "Enable Location";
+  static const openSettings = "Open Settings";
+  static const grantPermission = "Grant Permission";
+  static const profileTitle = "Profile";
+  static const accountInfo = "Account Information";
+  static const username = "Username";
+  static const roles = "Roles";
+  static const permissions = "Permissions";
+  static const mqttCredentials = "MQTT Credentials";
+  static const enabled = "Enabled";
+  static const disabled = "Disabled";
+
+  // General strings
   static const errorEmpty = "This field cannot be empty";
   static const tabAgainToQuit = "Tap again to quit";
   static const loading = "Loading...";
@@ -313,6 +337,37 @@ class AppStrings {
   static const minutesAgo = "minutes ago";
   static const minuteAgo = "minute ago";
   static const justNow = "Just now";
+
+  // Alert & Severity strings
+  static const alertGas = "Gas Leak";
+  static const alertTemperature = "Temperature";
+  static const alertDoor = "Door";
+  static const alertFaceRecognition = "Face Recognition";
+  static const alertThreat = "Threat";
+  static const alertMotion = "Motion";
+  static const alertGeneral = "General";
+
+  // Notification value strings
+  static const notificationLocked = "Locked 🔒";
+  static const notificationUnlocked = "Unlocked 🔓";
+  static const notificationFaceReal = "Real face ✓";
+  static const notificationFaceUnknown = "Unknown face ⚠️";
+  static const notificationFaceSpoof = "Spoof face ✗";
+  static const notificationArmedMasked = "Armed & masked 🔫😷";
+  static const notificationArmed = "Armed 🔫";
+  static const notificationMasked = "Masked 😷";
+  static const notificationMovementDetected = "Movement detected 👁️";
+  static const notificationFear = "Fear 😰";
+  static const notificationEmergency = "Emergency 🚨";
+
+  // Severity labels
+  static const severityCritical = "Critical";
+  static const severityHigh = "High";
+  static const severityMedium = "Medium";
+  static const severityLow = "Low";
+
+  // Symbols
+  static const degreeSymbol = "°";
 
   // Device Details strings
   static const currentReading = "Current Reading";
@@ -376,8 +431,6 @@ class AppStrings {
   static const weatherServiceDisabled =
       "Location services are disabled. Enable location services to view weather.";
   static const weatherUnknownError = "Failed to fetch weather data";
-  static const weatherRetry = "Retry";
-  static const openSettings = "Open Settings";
   static const feelsLike = "Feels like";
   static const humidity = "Humidity";
   static const wind = "Wind";
@@ -414,6 +467,12 @@ class AppStrings {
   static const contactSupportSubscribeDescription =
       "Contact our support team to purchase a subscription plan or get assistance with billing questions.";
   static const contactSupportToSubscribe = "Contact Support to Subscribe";
+  static const subscriptionExpiresToday = "Expires today";
+  static const daysRemaining = "days remaining";
+  static const yearly = "Yearly";
+  static const year = "year";
+  static const monthly = "Monthly";
+  static const month = "month";
 
   // FAQ strings
   static const faqQuestionResetPassword = "How do I reset my password?";
@@ -476,8 +535,8 @@ class AppStrings {
   static const choosePlanBelow = "Choose a plan below";
 
   // Notification Detail (Arabic) strings
-  static const notificationDetailValue = "القيمة";
-  static const notificationDetailThreshold = "الحد الأقصى";
-  static const notificationDetailTime = "الوقت";
-  static const notificationDetailClose = "إغلاق";
+  static const notificationDetailValue = "Value";
+  static const notificationDetailThreshold = "Maximum";
+  static const notificationDetailTime = "Time";
+  static const notificationDetailClose = "Close";
 }
