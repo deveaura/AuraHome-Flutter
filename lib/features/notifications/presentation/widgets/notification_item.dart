@@ -7,10 +7,33 @@ class _NotificationItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final deviceType = DeviceType.fromString(notification.data.deviceType);
+    // Determine icon and color based on notification type and data
+    IconData icon;
+    Color backgroundColor;
+
+    switch (notification.type) {
+      case NotificationType.device:
+        final deviceData = notification.data;
+        if (deviceData is DeviceData) {
+          final deviceType = DeviceType.fromString(deviceData.deviceType);
+          icon = deviceType?.icon ?? LucideIcons.bell;
+          backgroundColor = deviceType?.color ?? const Color(0xFFE5E5E5);
+        } else {
+          icon = LucideIcons.bell;
+          backgroundColor = const Color(0xFFE5E5E5);
+        }
+        break;
+      case NotificationType.subscription:
+        icon = LucideIcons.creditCard;
+        backgroundColor = const Color(0xFFFF9800);
+        break;
+      case NotificationType.system:
+        icon = LucideIcons.info;
+        backgroundColor = const Color(0xFF2196F3);
+        break;
+    }
+
     final timeAgo = formatTimeAgo(notification.timestamp);
-    final icon = deviceType?.icon ?? LucideIcons.bell;
-    final backgroundColor = deviceType?.color ?? const Color(0xFFE5E5E5);
 
     return InkWell(
       onTap: () {

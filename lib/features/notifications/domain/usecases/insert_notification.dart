@@ -11,20 +11,14 @@ class InsertNotification {
   TaskEither<Failure, int> call({
     required String title,
     required String body,
-    required String deviceToken,
-    required String deviceType,
-    required String alertType,
-    required String value,
-    String? threshold,
+    required String type,
+    String? data,
   }) {
     return _repository.insertNotification(
       title: title,
       body: body,
-      deviceToken: deviceToken,
-      deviceType: deviceType,
-      alertType: alertType,
-      value: value,
-      threshold: threshold,
+      type: type,
+      data: data,
     );
   }
 }

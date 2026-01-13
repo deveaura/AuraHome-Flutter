@@ -20,11 +20,8 @@ abstract class NotificationsRepository {
   TaskEither<Failure, int> insertNotification({
     required String title,
     required String body,
-    required String deviceToken,
-    required String deviceType,
-    required String alertType,
-    required String value,
-    String? threshold,
+    required String type,
+    String? data,
   });
 
   /// Mark notification as read

@@ -17,9 +17,16 @@ class RecentEventItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final deviceType = device_type.DeviceType.fromString(
-      notification.data.deviceType,
-    );
+    // Extract device type from notification data if it's a device notification
+    device_type.DeviceType? deviceType;
+    if (notification.type == NotificationType.device &&
+        notification.data != null) {
+      final data = notification.data;
+      if (data is DeviceData) {
+        deviceType = device_type.DeviceType.fromString(data.deviceType);
+      }
+    }
+
     final timeAgo = formatTimeAgo(notification.timestamp);
     final icon = deviceType?.icon ?? LucideIcons.bell;
     final backgroundColor = deviceType?.color ?? const Color(0xFFE5E5E5);

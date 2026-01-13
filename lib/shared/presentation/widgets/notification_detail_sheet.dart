@@ -17,21 +17,51 @@ class NotificationDetailSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final deviceType = DeviceType.fromString(notification.data.deviceType);
-    final icon = deviceType?.icon ?? LucideIcons.bell;
-    final backgroundColor = deviceType?.color ?? const Color(0xFFE5E5E5);
-    final alertConfig = getAlertTypeConfig(notification.data.alertType);
-    final formattedValue = formatNotificationValue(
-      notification.data.value,
-      notification.data.alertType,
-      notification.data.threshold,
-    );
-    final severity = getSeverityLevel(
-      notification.data.alertType,
-      notification.data.value,
-      notification.data.threshold,
-    );
-    final severityColor = getSeverityColor(severity);
+    // Determine icon, color, and alert config based on notification type
+    IconData icon;
+    Color backgroundColor;
+    AlertTypeConfig? alertConfig;
+    String? severity;
+    Color? severityColor;
+
+    switch (notification.type) {
+      case NotificationType.device:
+        final deviceData = notification.data;
+        if (deviceData is DeviceData) {
+          final deviceType = DeviceType.fromString(deviceData.deviceType);
+          icon = deviceType?.icon ?? LucideIcons.bell;
+          backgroundColor = deviceType?.color ?? const Color(0xFFE5E5E5);
+          alertConfig = getAlertTypeConfig(deviceData.alertType);
+          severity = getSeverityLevel(
+            deviceData.alertType,
+            deviceData.value,
+            deviceData.threshold,
+          );
+          severityColor = getSeverityColor(severity);
+        } else {
+          icon = LucideIcons.bell;
+          backgroundColor = const Color(0xFFE5E5E5);
+        }
+        break;
+      case NotificationType.subscription:
+        icon = LucideIcons.creditCard;
+        backgroundColor = const Color(0xFFFF9800);
+        alertConfig = AlertTypeConfig(
+          label: AppStrings.subscription,
+          icon: LucideIcons.creditCard,
+          color: const Color(0xFFFF9800),
+        );
+        break;
+      case NotificationType.system:
+        icon = LucideIcons.info;
+        backgroundColor = const Color(0xFF2196F3);
+        alertConfig = AlertTypeConfig(
+          label: AppStrings.systemNotification,
+          icon: LucideIcons.info,
+          color: const Color(0xFF2196F3),
+        );
+        break;
+    }
 
     return Container(
       decoration: BoxDecoration(
@@ -79,55 +109,60 @@ class NotificationDetailSheet extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           // Alert type badge
-                          Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 12.w,
-                              vertical: 6.h,
-                            ),
-                            decoration: BoxDecoration(
-                              color: alertConfig.color.withValues(alpha: 0.15),
-                              borderRadius: BorderRadius.circular(8.r),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(
-                                  alertConfig.icon,
-                                  size: 16.r,
-                                  color: alertConfig.color,
+                          if (alertConfig != null)
+                            Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 12.w,
+                                vertical: 6.h,
+                              ),
+                              decoration: BoxDecoration(
+                                color: alertConfig.color.withValues(
+                                  alpha: 0.15,
                                 ),
-                                SizedBox(width: 6.w),
-                                Text(
-                                  alertConfig.label,
-                                  style: AppStyles.f12w500.copyWith(
+                                borderRadius: BorderRadius.circular(8.r),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    alertConfig.icon,
+                                    size: 16.r,
                                     color: alertConfig.color,
                                   ),
+                                  SizedBox(width: 6.w),
+                                  Text(
+                                    alertConfig.label,
+                                    style: AppStyles.f12w500.copyWith(
+                                      color: alertConfig.color,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          if (severity != null && severityColor != null) ...[
+                            SizedBox(height: 8.h),
+                            // Severity indicator
+                            Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 10.w,
+                                vertical: 4.h,
+                              ),
+                              decoration: BoxDecoration(
+                                color: severityColor.withValues(alpha: 0.15),
+                                borderRadius: BorderRadius.circular(6.r),
+                                border: Border.all(
+                                  color: severityColor.withValues(alpha: 0.3),
+                                  width: 1,
                                 ),
-                              ],
-                            ),
-                          ),
-                          SizedBox(height: 8.h),
-                          // Severity indicator
-                          Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 10.w,
-                              vertical: 4.h,
-                            ),
-                            decoration: BoxDecoration(
-                              color: severityColor.withValues(alpha: 0.15),
-                              borderRadius: BorderRadius.circular(6.r),
-                              border: Border.all(
-                                color: severityColor.withValues(alpha: 0.3),
-                                width: 1,
+                              ),
+                              child: Text(
+                                severity,
+                                style: AppStyles.f11w700.copyWith(
+                                  color: severityColor,
+                                ),
                               ),
                             ),
-                            child: Text(
-                              severity,
-                              style: AppStyles.f11w700.copyWith(
-                                color: severityColor,
-                              ),
-                            ),
-                          ),
+                          ],
                         ],
                       ),
                     ),
@@ -167,36 +202,7 @@ class NotificationDetailSheet extends StatelessWidget {
                     ).colorScheme.onSurface.withValues(alpha: 0.05),
                     borderRadius: BorderRadius.circular(12.r),
                   ),
-                  child: Column(
-                    children: [
-                      // Value row
-                      _DetailRow(
-                        icon: Icons.analytics_outlined,
-                        label: AppStrings.notificationDetailValue,
-                        value: formattedValue,
-                      ),
-
-                      // Threshold row (if exists)
-                      if (notification.data.threshold != null &&
-                          notification.data.threshold!.isNotEmpty) ...[
-                        SizedBox(height: 12.h),
-                        _DetailRow(
-                          icon: Icons.trending_up_rounded,
-                          label: AppStrings.notificationDetailThreshold,
-                          value: notification.data.threshold!,
-                        ),
-                      ],
-
-                      SizedBox(height: 12.h),
-
-                      // Timestamp row
-                      _DetailRow(
-                        icon: Icons.access_time_rounded,
-                        label: AppStrings.notificationDetailTime,
-                        value: _formatDetailedTimestamp(notification.timestamp),
-                      ),
-                    ],
-                  ),
+                  child: Column(children: _buildDetailsRows(notification)),
                 ),
 
                 SizedBox(height: 24.h),
@@ -229,6 +235,88 @@ class NotificationDetailSheet extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  List<Widget> _buildDetailsRows(AppNotification notification) {
+    final rows = <Widget>[];
+
+    // Device notification details
+    if (notification.type == NotificationType.device) {
+      final deviceData = notification.data;
+      if (deviceData is DeviceData) {
+        final formattedValue = formatNotificationValue(
+          deviceData.value,
+          deviceData.alertType,
+          deviceData.threshold,
+        );
+        rows.add(
+          _DetailRow(
+            icon: Icons.analytics_outlined,
+            label: AppStrings.notificationDetailValue,
+            value: formattedValue,
+          ),
+        );
+
+        if (deviceData.threshold != null && deviceData.threshold!.isNotEmpty) {
+          rows.add(SizedBox(height: 12.h));
+          rows.add(
+            _DetailRow(
+              icon: Icons.trending_up_rounded,
+              label: AppStrings.notificationDetailThreshold,
+              value: deviceData.threshold!,
+            ),
+          );
+        }
+      }
+    }
+    // Subscription notification details
+    else if (notification.type == NotificationType.subscription) {
+      final subData = notification.data;
+      if (subData is SubscriptionData) {
+        rows.add(
+          _DetailRow(
+            icon: Icons.badge_outlined,
+            label: 'Plan',
+            value: subData.planName,
+          ),
+        );
+        rows.add(SizedBox(height: 12.h));
+        rows.add(
+          _DetailRow(
+            icon: Icons.event_outlined,
+            label: 'Expires At',
+            value: subData.expiresAt,
+          ),
+        );
+        if (subData.daysRemaining != null) {
+          rows.add(SizedBox(height: 12.h));
+          rows.add(
+            _DetailRow(
+              icon: Icons.timer_outlined,
+              label: 'Days Remaining',
+              value: subData.daysRemaining!,
+            ),
+          );
+        }
+      }
+    }
+
+    // Add separator for device/subscription notifications
+    if (notification.type == NotificationType.device ||
+        notification.type == NotificationType.subscription) {
+      rows.add(SizedBox(height: 12.h));
+    }
+
+    // Timestamp row (for all notifications)
+    rows.add(
+      _DetailRow(
+        icon: Icons.access_time_rounded,
+        label: AppStrings.notificationDetailTime,
+        value: _formatDetailedTimestamp(notification.timestamp),
+      ),
+    );
+
+    return rows;
   }
 
   String _formatDetailedTimestamp(DateTime timestamp) {

@@ -5,11 +5,12 @@ class NotificationsTable extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get title => text()();
   TextColumn get body => text()();
-  TextColumn get deviceToken => text()();
-  TextColumn get deviceType => text()();
-  TextColumn get alertType => text()();
-  TextColumn get value => text()();
-  TextColumn get threshold => text().nullable()();
+
+  /// Type of notification: 'device', 'subscription', or 'system'
+  TextColumn get type => text()();
+
+  /// JSON payload containing type-specific data (nullable for system notifications)
+  TextColumn get data => text().nullable()();
   DateTimeColumn get timestamp => dateTime()();
   BoolColumn get read => boolean().withDefault(const Constant(false))();
 

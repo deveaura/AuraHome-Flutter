@@ -333,6 +333,8 @@ class AppStrings {
   static const security = "Security";
   static const sensors = "Sensors";
   static const system = "System";
+  static const subscription = "Subscription";
+  static const systemNotification = "System";
   static const hoursAgo = "hours ago";
   static const hourAgo = "hour ago";
   static const daysAgo = "days ago";

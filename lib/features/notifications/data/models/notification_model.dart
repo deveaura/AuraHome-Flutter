@@ -1,8 +1,11 @@
+import 'dart:convert';
+
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../../../core/dependencies/injection_container.dart';
+import '../../domain/entities/app_notification.dart';
 import '../../domain/repositories/notifications_repository.dart';
 
 part 'notification_model.freezed.dart';
@@ -14,7 +17,7 @@ abstract class NotificationModel with _$NotificationModel {
   const factory NotificationModel({
     required String title,
     required String body,
-    required DataModel data,
+    Map<String, dynamic>? data,
   }) = _NotificationModel;
 
   const NotificationModel._();
@@ -33,38 +36,52 @@ abstract class NotificationModel with _$NotificationModel {
     return NotificationModel(
       title: title,
       body: body,
-      data: DataModel.fromJson(Map<String, dynamic>.from(message.data)),
+      data: message.data.isNotEmpty
+          ? Map<String, dynamic>.from(message.data)
+          : null,
     );
+  }
+
+  /// Detect notification type from data payload
+  NotificationType _detectType() {
+    if (data == null) return NotificationType.system;
+
+    final typeField = data!['type'] as String?;
+    if (typeField != null) {
+      if (typeField == 'subscription_expiring' ||
+          typeField == 'subscription_expired') {
+        return NotificationType.subscription;
+      }
+    }
+
+    // Check for device-specific fields
+    if (data!.containsKey('device_token') &&
+        data!.containsKey('device_type') &&
+        data!.containsKey('alert_type')) {
+      return NotificationType.device;
+    }
+
+    return NotificationType.system;
+  }
+
+  /// Serialize data to JSON string for database storage
+  String? _serializeData() {
+    if (data == null) return null;
+    return jsonEncode(data);
   }
 
   Future<void> insertToDatabase() async {
     final repository = getIt<NotificationsRepository>();
+    final type = _detectType();
+    final serializedData = _serializeData();
+
     await repository
         .insertNotification(
           title: title,
           body: body,
-          deviceToken: data.deviceToken,
-          deviceType: data.deviceType,
-          alertType: data.alertType,
-          value: data.value,
-          threshold: data.threshold,
+          type: type.name,
+          data: serializedData,
         )
         .run();
   }
-}
-
-@freezed
-abstract class DataModel with _$DataModel {
-  const factory DataModel({
-    required String deviceToken,
-    required String deviceType,
-    required String alertType,
-    required String value,
-    String? threshold,
-  }) = _DataModel;
-
-  const DataModel._();
-
-  factory DataModel.fromJson(Map<String, dynamic> json) =>
-      _$DataModelFromJson(json);
 }

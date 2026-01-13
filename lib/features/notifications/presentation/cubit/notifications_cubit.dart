@@ -51,37 +51,17 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     List<AppNotification> filteredNotifications;
 
     switch (_activeFilter) {
-      case NotificationFilter.security:
+      case NotificationFilter.devices:
         filteredNotifications = _allNotifications
-            .where(
-              (n) =>
-                  n.data.alertType.toLowerCase().contains('security') ||
-                  n.data.alertType.toLowerCase().contains('door') ||
-                  n.data.alertType.toLowerCase().contains('lock') ||
-                  n.data.alertType.toLowerCase().contains('guard') ||
-                  n.data.alertType.toLowerCase().contains('emergency'),
-            )
-            .toList();
-        break;
-      case NotificationFilter.sensors:
-        filteredNotifications = _allNotifications
-            .where(
-              (n) =>
-                  n.data.alertType.toLowerCase().contains('sensor') ||
-                  n.data.alertType.toLowerCase().contains('temperature') ||
-                  n.data.alertType.toLowerCase().contains('gas') ||
-                  n.data.alertType.toLowerCase().contains('smoke') ||
-                  n.data.alertType.toLowerCase().contains('motion'),
-            )
+            .where((n) => n.type == NotificationType.device)
             .toList();
         break;
       case NotificationFilter.system:
         filteredNotifications = _allNotifications
             .where(
               (n) =>
-                  n.data.alertType.toLowerCase().contains('system') ||
-                  n.data.alertType.toLowerCase().contains('update') ||
-                  n.data.alertType.toLowerCase().contains('maintenance'),
+                  n.type == NotificationType.subscription ||
+                  n.type == NotificationType.system,
             )
             .toList();
         break;

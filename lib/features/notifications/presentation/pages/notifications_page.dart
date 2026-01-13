@@ -142,18 +142,10 @@ class _NotificationsPageContent extends StatelessWidget {
                 ),
                 SizedBox(width: 8.w),
                 _FilterChip(
-                  label: AppStrings.security,
-                  isActive: activeFilter == NotificationFilter.security,
+                  label: AppStrings.devices,
+                  isActive: activeFilter == NotificationFilter.devices,
                   onTap: () => context.read<NotificationsCubit>().setFilter(
-                    NotificationFilter.security,
-                  ),
-                ),
-                SizedBox(width: 8.w),
-                _FilterChip(
-                  label: AppStrings.sensors,
-                  isActive: activeFilter == NotificationFilter.sensors,
-                  onTap: () => context.read<NotificationsCubit>().setFilter(
-                    NotificationFilter.sensors,
+                    NotificationFilter.devices,
                   ),
                 ),
                 SizedBox(width: 8.w),

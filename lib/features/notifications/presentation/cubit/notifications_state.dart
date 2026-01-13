@@ -1,6 +1,6 @@
 part of 'notifications_cubit.dart';
 
-enum NotificationFilter { all, security, sensors, system }
+enum NotificationFilter { all, devices, system }
 
 @freezed
 class NotificationsState with _$NotificationsState {

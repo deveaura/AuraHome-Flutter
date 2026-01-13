@@ -14,6 +14,7 @@ import 'tables/notifications_table.dart';
 import 'daos/notifications_dao.dart';
 import 'migrations/migration_v1_to_v2.dart';
 import 'migrations/migration_v2_to_v3.dart';
+import 'migrations/migration_v3_to_v4.dart';
 
 part 'app_database.g.dart';
 
@@ -37,7 +38,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration {
@@ -49,6 +50,9 @@ class AppDatabase extends _$AppDatabase {
         }
         if (from <= 2) {
           await MigrationV2ToV3.migrate(migrator, this);
+        }
+        if (from <= 3) {
+          await MigrationV3ToV4.migrate(migrator, this);
         }
       },
       beforeOpen: (details) async {

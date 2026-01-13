@@ -405,54 +405,19 @@ class $NotificationsTableTable extends NotificationsTable
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _deviceTokenMeta = const VerificationMeta(
-    'deviceToken',
-  );
+  static const VerificationMeta _typeMeta = const VerificationMeta('type');
   @override
-  late final GeneratedColumn<String> deviceToken = GeneratedColumn<String>(
-    'device_token',
+  late final GeneratedColumn<String> type = GeneratedColumn<String>(
+    'type',
     aliasedName,
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _deviceTypeMeta = const VerificationMeta(
-    'deviceType',
-  );
+  static const VerificationMeta _dataMeta = const VerificationMeta('data');
   @override
-  late final GeneratedColumn<String> deviceType = GeneratedColumn<String>(
-    'device_type',
-    aliasedName,
-    false,
-    type: DriftSqlType.string,
-    requiredDuringInsert: true,
-  );
-  static const VerificationMeta _alertTypeMeta = const VerificationMeta(
-    'alertType',
-  );
-  @override
-  late final GeneratedColumn<String> alertType = GeneratedColumn<String>(
-    'alert_type',
-    aliasedName,
-    false,
-    type: DriftSqlType.string,
-    requiredDuringInsert: true,
-  );
-  static const VerificationMeta _valueMeta = const VerificationMeta('value');
-  @override
-  late final GeneratedColumn<String> value = GeneratedColumn<String>(
-    'value',
-    aliasedName,
-    false,
-    type: DriftSqlType.string,
-    requiredDuringInsert: true,
-  );
-  static const VerificationMeta _thresholdMeta = const VerificationMeta(
-    'threshold',
-  );
-  @override
-  late final GeneratedColumn<String> threshold = GeneratedColumn<String>(
-    'threshold',
+  late final GeneratedColumn<String> data = GeneratedColumn<String>(
+    'data',
     aliasedName,
     true,
     type: DriftSqlType.string,
@@ -487,11 +452,8 @@ class $NotificationsTableTable extends NotificationsTable
     id,
     title,
     body,
-    deviceToken,
-    deviceType,
-    alertType,
-    value,
-    threshold,
+    type,
+    data,
     timestamp,
     read,
   ];
@@ -526,45 +488,18 @@ class $NotificationsTableTable extends NotificationsTable
     } else if (isInserting) {
       context.missing(_bodyMeta);
     }
-    if (data.containsKey('device_token')) {
+    if (data.containsKey('type')) {
       context.handle(
-        _deviceTokenMeta,
-        deviceToken.isAcceptableOrUnknown(
-          data['device_token']!,
-          _deviceTokenMeta,
-        ),
+        _typeMeta,
+        type.isAcceptableOrUnknown(data['type']!, _typeMeta),
       );
     } else if (isInserting) {
-      context.missing(_deviceTokenMeta);
+      context.missing(_typeMeta);
     }
-    if (data.containsKey('device_type')) {
+    if (data.containsKey('data')) {
       context.handle(
-        _deviceTypeMeta,
-        deviceType.isAcceptableOrUnknown(data['device_type']!, _deviceTypeMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_deviceTypeMeta);
-    }
-    if (data.containsKey('alert_type')) {
-      context.handle(
-        _alertTypeMeta,
-        alertType.isAcceptableOrUnknown(data['alert_type']!, _alertTypeMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_alertTypeMeta);
-    }
-    if (data.containsKey('value')) {
-      context.handle(
-        _valueMeta,
-        value.isAcceptableOrUnknown(data['value']!, _valueMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_valueMeta);
-    }
-    if (data.containsKey('threshold')) {
-      context.handle(
-        _thresholdMeta,
-        threshold.isAcceptableOrUnknown(data['threshold']!, _thresholdMeta),
+        _dataMeta,
+        this.data.isAcceptableOrUnknown(data['data']!, _dataMeta),
       );
     }
     if (data.containsKey('timestamp')) {
@@ -602,25 +537,13 @@ class $NotificationsTableTable extends NotificationsTable
         DriftSqlType.string,
         data['${effectivePrefix}body'],
       )!,
-      deviceToken: attachedDatabase.typeMapping.read(
+      type: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
-        data['${effectivePrefix}device_token'],
+        data['${effectivePrefix}type'],
       )!,
-      deviceType: attachedDatabase.typeMapping.read(
+      data: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
-        data['${effectivePrefix}device_type'],
-      )!,
-      alertType: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}alert_type'],
-      )!,
-      value: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}value'],
-      )!,
-      threshold: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}threshold'],
+        data['${effectivePrefix}data'],
       ),
       timestamp: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
@@ -643,22 +566,20 @@ class NotificationRow extends DataClass implements Insertable<NotificationRow> {
   final int id;
   final String title;
   final String body;
-  final String deviceToken;
-  final String deviceType;
-  final String alertType;
-  final String value;
-  final String? threshold;
+
+  /// Type of notification: 'device', 'subscription', or 'system'
+  final String type;
+
+  /// JSON payload containing type-specific data (nullable for system notifications)
+  final String? data;
   final DateTime timestamp;
   final bool read;
   const NotificationRow({
     required this.id,
     required this.title,
     required this.body,
-    required this.deviceToken,
-    required this.deviceType,
-    required this.alertType,
-    required this.value,
-    this.threshold,
+    required this.type,
+    this.data,
     required this.timestamp,
     required this.read,
   });
@@ -668,12 +589,9 @@ class NotificationRow extends DataClass implements Insertable<NotificationRow> {
     map['id'] = Variable<int>(id);
     map['title'] = Variable<String>(title);
     map['body'] = Variable<String>(body);
-    map['device_token'] = Variable<String>(deviceToken);
-    map['device_type'] = Variable<String>(deviceType);
-    map['alert_type'] = Variable<String>(alertType);
-    map['value'] = Variable<String>(value);
-    if (!nullToAbsent || threshold != null) {
-      map['threshold'] = Variable<String>(threshold);
+    map['type'] = Variable<String>(type);
+    if (!nullToAbsent || data != null) {
+      map['data'] = Variable<String>(data);
     }
     map['timestamp'] = Variable<DateTime>(timestamp);
     map['read'] = Variable<bool>(read);
@@ -685,13 +603,8 @@ class NotificationRow extends DataClass implements Insertable<NotificationRow> {
       id: Value(id),
       title: Value(title),
       body: Value(body),
-      deviceToken: Value(deviceToken),
-      deviceType: Value(deviceType),
-      alertType: Value(alertType),
-      value: Value(value),
-      threshold: threshold == null && nullToAbsent
-          ? const Value.absent()
-          : Value(threshold),
+      type: Value(type),
+      data: data == null && nullToAbsent ? const Value.absent() : Value(data),
       timestamp: Value(timestamp),
       read: Value(read),
     );
@@ -706,11 +619,8 @@ class NotificationRow extends DataClass implements Insertable<NotificationRow> {
       id: serializer.fromJson<int>(json['id']),
       title: serializer.fromJson<String>(json['title']),
       body: serializer.fromJson<String>(json['body']),
-      deviceToken: serializer.fromJson<String>(json['deviceToken']),
-      deviceType: serializer.fromJson<String>(json['deviceType']),
-      alertType: serializer.fromJson<String>(json['alertType']),
-      value: serializer.fromJson<String>(json['value']),
-      threshold: serializer.fromJson<String?>(json['threshold']),
+      type: serializer.fromJson<String>(json['type']),
+      data: serializer.fromJson<String?>(json['data']),
       timestamp: serializer.fromJson<DateTime>(json['timestamp']),
       read: serializer.fromJson<bool>(json['read']),
     );
@@ -722,11 +632,8 @@ class NotificationRow extends DataClass implements Insertable<NotificationRow> {
       'id': serializer.toJson<int>(id),
       'title': serializer.toJson<String>(title),
       'body': serializer.toJson<String>(body),
-      'deviceToken': serializer.toJson<String>(deviceToken),
-      'deviceType': serializer.toJson<String>(deviceType),
-      'alertType': serializer.toJson<String>(alertType),
-      'value': serializer.toJson<String>(value),
-      'threshold': serializer.toJson<String?>(threshold),
+      'type': serializer.toJson<String>(type),
+      'data': serializer.toJson<String?>(data),
       'timestamp': serializer.toJson<DateTime>(timestamp),
       'read': serializer.toJson<bool>(read),
     };
@@ -736,22 +643,16 @@ class NotificationRow extends DataClass implements Insertable<NotificationRow> {
     int? id,
     String? title,
     String? body,
-    String? deviceToken,
-    String? deviceType,
-    String? alertType,
-    String? value,
-    Value<String?> threshold = const Value.absent(),
+    String? type,
+    Value<String?> data = const Value.absent(),
     DateTime? timestamp,
     bool? read,
   }) => NotificationRow(
     id: id ?? this.id,
     title: title ?? this.title,
     body: body ?? this.body,
-    deviceToken: deviceToken ?? this.deviceToken,
-    deviceType: deviceType ?? this.deviceType,
-    alertType: alertType ?? this.alertType,
-    value: value ?? this.value,
-    threshold: threshold.present ? threshold.value : this.threshold,
+    type: type ?? this.type,
+    data: data.present ? data.value : this.data,
     timestamp: timestamp ?? this.timestamp,
     read: read ?? this.read,
   );
@@ -760,15 +661,8 @@ class NotificationRow extends DataClass implements Insertable<NotificationRow> {
       id: data.id.present ? data.id.value : this.id,
       title: data.title.present ? data.title.value : this.title,
       body: data.body.present ? data.body.value : this.body,
-      deviceToken: data.deviceToken.present
-          ? data.deviceToken.value
-          : this.deviceToken,
-      deviceType: data.deviceType.present
-          ? data.deviceType.value
-          : this.deviceType,
-      alertType: data.alertType.present ? data.alertType.value : this.alertType,
-      value: data.value.present ? data.value.value : this.value,
-      threshold: data.threshold.present ? data.threshold.value : this.threshold,
+      type: data.type.present ? data.type.value : this.type,
+      data: data.data.present ? data.data.value : this.data,
       timestamp: data.timestamp.present ? data.timestamp.value : this.timestamp,
       read: data.read.present ? data.read.value : this.read,
     );
@@ -780,11 +674,8 @@ class NotificationRow extends DataClass implements Insertable<NotificationRow> {
           ..write('id: $id, ')
           ..write('title: $title, ')
           ..write('body: $body, ')
-          ..write('deviceToken: $deviceToken, ')
-          ..write('deviceType: $deviceType, ')
-          ..write('alertType: $alertType, ')
-          ..write('value: $value, ')
-          ..write('threshold: $threshold, ')
+          ..write('type: $type, ')
+          ..write('data: $data, ')
           ..write('timestamp: $timestamp, ')
           ..write('read: $read')
           ..write(')'))
@@ -792,18 +683,7 @@ class NotificationRow extends DataClass implements Insertable<NotificationRow> {
   }
 
   @override
-  int get hashCode => Object.hash(
-    id,
-    title,
-    body,
-    deviceToken,
-    deviceType,
-    alertType,
-    value,
-    threshold,
-    timestamp,
-    read,
-  );
+  int get hashCode => Object.hash(id, title, body, type, data, timestamp, read);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -811,11 +691,8 @@ class NotificationRow extends DataClass implements Insertable<NotificationRow> {
           other.id == this.id &&
           other.title == this.title &&
           other.body == this.body &&
-          other.deviceToken == this.deviceToken &&
-          other.deviceType == this.deviceType &&
-          other.alertType == this.alertType &&
-          other.value == this.value &&
-          other.threshold == this.threshold &&
+          other.type == this.type &&
+          other.data == this.data &&
           other.timestamp == this.timestamp &&
           other.read == this.read);
 }
@@ -824,22 +701,16 @@ class NotificationsTableCompanion extends UpdateCompanion<NotificationRow> {
   final Value<int> id;
   final Value<String> title;
   final Value<String> body;
-  final Value<String> deviceToken;
-  final Value<String> deviceType;
-  final Value<String> alertType;
-  final Value<String> value;
-  final Value<String?> threshold;
+  final Value<String> type;
+  final Value<String?> data;
   final Value<DateTime> timestamp;
   final Value<bool> read;
   const NotificationsTableCompanion({
     this.id = const Value.absent(),
     this.title = const Value.absent(),
     this.body = const Value.absent(),
-    this.deviceToken = const Value.absent(),
-    this.deviceType = const Value.absent(),
-    this.alertType = const Value.absent(),
-    this.value = const Value.absent(),
-    this.threshold = const Value.absent(),
+    this.type = const Value.absent(),
+    this.data = const Value.absent(),
     this.timestamp = const Value.absent(),
     this.read = const Value.absent(),
   });
@@ -847,29 +718,20 @@ class NotificationsTableCompanion extends UpdateCompanion<NotificationRow> {
     this.id = const Value.absent(),
     required String title,
     required String body,
-    required String deviceToken,
-    required String deviceType,
-    required String alertType,
-    required String value,
-    this.threshold = const Value.absent(),
+    required String type,
+    this.data = const Value.absent(),
     required DateTime timestamp,
     this.read = const Value.absent(),
   }) : title = Value(title),
        body = Value(body),
-       deviceToken = Value(deviceToken),
-       deviceType = Value(deviceType),
-       alertType = Value(alertType),
-       value = Value(value),
+       type = Value(type),
        timestamp = Value(timestamp);
   static Insertable<NotificationRow> custom({
     Expression<int>? id,
     Expression<String>? title,
     Expression<String>? body,
-    Expression<String>? deviceToken,
-    Expression<String>? deviceType,
-    Expression<String>? alertType,
-    Expression<String>? value,
-    Expression<String>? threshold,
+    Expression<String>? type,
+    Expression<String>? data,
     Expression<DateTime>? timestamp,
     Expression<bool>? read,
   }) {
@@ -877,11 +739,8 @@ class NotificationsTableCompanion extends UpdateCompanion<NotificationRow> {
       if (id != null) 'id': id,
       if (title != null) 'title': title,
       if (body != null) 'body': body,
-      if (deviceToken != null) 'device_token': deviceToken,
-      if (deviceType != null) 'device_type': deviceType,
-      if (alertType != null) 'alert_type': alertType,
-      if (value != null) 'value': value,
-      if (threshold != null) 'threshold': threshold,
+      if (type != null) 'type': type,
+      if (data != null) 'data': data,
       if (timestamp != null) 'timestamp': timestamp,
       if (read != null) 'read': read,
     });
@@ -891,11 +750,8 @@ class NotificationsTableCompanion extends UpdateCompanion<NotificationRow> {
     Value<int>? id,
     Value<String>? title,
     Value<String>? body,
-    Value<String>? deviceToken,
-    Value<String>? deviceType,
-    Value<String>? alertType,
-    Value<String>? value,
-    Value<String?>? threshold,
+    Value<String>? type,
+    Value<String?>? data,
     Value<DateTime>? timestamp,
     Value<bool>? read,
   }) {
@@ -903,11 +759,8 @@ class NotificationsTableCompanion extends UpdateCompanion<NotificationRow> {
       id: id ?? this.id,
       title: title ?? this.title,
       body: body ?? this.body,
-      deviceToken: deviceToken ?? this.deviceToken,
-      deviceType: deviceType ?? this.deviceType,
-      alertType: alertType ?? this.alertType,
-      value: value ?? this.value,
-      threshold: threshold ?? this.threshold,
+      type: type ?? this.type,
+      data: data ?? this.data,
       timestamp: timestamp ?? this.timestamp,
       read: read ?? this.read,
     );
@@ -925,20 +778,11 @@ class NotificationsTableCompanion extends UpdateCompanion<NotificationRow> {
     if (body.present) {
       map['body'] = Variable<String>(body.value);
     }
-    if (deviceToken.present) {
-      map['device_token'] = Variable<String>(deviceToken.value);
+    if (type.present) {
+      map['type'] = Variable<String>(type.value);
     }
-    if (deviceType.present) {
-      map['device_type'] = Variable<String>(deviceType.value);
-    }
-    if (alertType.present) {
-      map['alert_type'] = Variable<String>(alertType.value);
-    }
-    if (value.present) {
-      map['value'] = Variable<String>(value.value);
-    }
-    if (threshold.present) {
-      map['threshold'] = Variable<String>(threshold.value);
+    if (data.present) {
+      map['data'] = Variable<String>(data.value);
     }
     if (timestamp.present) {
       map['timestamp'] = Variable<DateTime>(timestamp.value);
@@ -955,11 +799,8 @@ class NotificationsTableCompanion extends UpdateCompanion<NotificationRow> {
           ..write('id: $id, ')
           ..write('title: $title, ')
           ..write('body: $body, ')
-          ..write('deviceToken: $deviceToken, ')
-          ..write('deviceType: $deviceType, ')
-          ..write('alertType: $alertType, ')
-          ..write('value: $value, ')
-          ..write('threshold: $threshold, ')
+          ..write('type: $type, ')
+          ..write('data: $data, ')
           ..write('timestamp: $timestamp, ')
           ..write('read: $read')
           ..write(')'))
@@ -1198,11 +1039,8 @@ typedef $$NotificationsTableTableCreateCompanionBuilder =
       Value<int> id,
       required String title,
       required String body,
-      required String deviceToken,
-      required String deviceType,
-      required String alertType,
-      required String value,
-      Value<String?> threshold,
+      required String type,
+      Value<String?> data,
       required DateTime timestamp,
       Value<bool> read,
     });
@@ -1211,11 +1049,8 @@ typedef $$NotificationsTableTableUpdateCompanionBuilder =
       Value<int> id,
       Value<String> title,
       Value<String> body,
-      Value<String> deviceToken,
-      Value<String> deviceType,
-      Value<String> alertType,
-      Value<String> value,
-      Value<String?> threshold,
+      Value<String> type,
+      Value<String?> data,
       Value<DateTime> timestamp,
       Value<bool> read,
     });
@@ -1244,28 +1079,13 @@ class $$NotificationsTableTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<String> get deviceToken => $composableBuilder(
-    column: $table.deviceToken,
+  ColumnFilters<String> get type => $composableBuilder(
+    column: $table.type,
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<String> get deviceType => $composableBuilder(
-    column: $table.deviceType,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<String> get alertType => $composableBuilder(
-    column: $table.alertType,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<String> get value => $composableBuilder(
-    column: $table.value,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<String> get threshold => $composableBuilder(
-    column: $table.threshold,
+  ColumnFilters<String> get data => $composableBuilder(
+    column: $table.data,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -1304,28 +1124,13 @@ class $$NotificationsTableTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<String> get deviceToken => $composableBuilder(
-    column: $table.deviceToken,
+  ColumnOrderings<String> get type => $composableBuilder(
+    column: $table.type,
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<String> get deviceType => $composableBuilder(
-    column: $table.deviceType,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<String> get alertType => $composableBuilder(
-    column: $table.alertType,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<String> get value => $composableBuilder(
-    column: $table.value,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<String> get threshold => $composableBuilder(
-    column: $table.threshold,
+  ColumnOrderings<String> get data => $composableBuilder(
+    column: $table.data,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -1358,24 +1163,11 @@ class $$NotificationsTableTableAnnotationComposer
   GeneratedColumn<String> get body =>
       $composableBuilder(column: $table.body, builder: (column) => column);
 
-  GeneratedColumn<String> get deviceToken => $composableBuilder(
-    column: $table.deviceToken,
-    builder: (column) => column,
-  );
+  GeneratedColumn<String> get type =>
+      $composableBuilder(column: $table.type, builder: (column) => column);
 
-  GeneratedColumn<String> get deviceType => $composableBuilder(
-    column: $table.deviceType,
-    builder: (column) => column,
-  );
-
-  GeneratedColumn<String> get alertType =>
-      $composableBuilder(column: $table.alertType, builder: (column) => column);
-
-  GeneratedColumn<String> get value =>
-      $composableBuilder(column: $table.value, builder: (column) => column);
-
-  GeneratedColumn<String> get threshold =>
-      $composableBuilder(column: $table.threshold, builder: (column) => column);
+  GeneratedColumn<String> get data =>
+      $composableBuilder(column: $table.data, builder: (column) => column);
 
   GeneratedColumn<DateTime> get timestamp =>
       $composableBuilder(column: $table.timestamp, builder: (column) => column);
@@ -1427,22 +1219,16 @@ class $$NotificationsTableTableTableManager
                 Value<int> id = const Value.absent(),
                 Value<String> title = const Value.absent(),
                 Value<String> body = const Value.absent(),
-                Value<String> deviceToken = const Value.absent(),
-                Value<String> deviceType = const Value.absent(),
-                Value<String> alertType = const Value.absent(),
-                Value<String> value = const Value.absent(),
-                Value<String?> threshold = const Value.absent(),
+                Value<String> type = const Value.absent(),
+                Value<String?> data = const Value.absent(),
                 Value<DateTime> timestamp = const Value.absent(),
                 Value<bool> read = const Value.absent(),
               }) => NotificationsTableCompanion(
                 id: id,
                 title: title,
                 body: body,
-                deviceToken: deviceToken,
-                deviceType: deviceType,
-                alertType: alertType,
-                value: value,
-                threshold: threshold,
+                type: type,
+                data: data,
                 timestamp: timestamp,
                 read: read,
               ),
@@ -1451,22 +1237,16 @@ class $$NotificationsTableTableTableManager
                 Value<int> id = const Value.absent(),
                 required String title,
                 required String body,
-                required String deviceToken,
-                required String deviceType,
-                required String alertType,
-                required String value,
-                Value<String?> threshold = const Value.absent(),
+                required String type,
+                Value<String?> data = const Value.absent(),
                 required DateTime timestamp,
                 Value<bool> read = const Value.absent(),
               }) => NotificationsTableCompanion.insert(
                 id: id,
                 title: title,
                 body: body,
-                deviceToken: deviceToken,
-                deviceType: deviceType,
-                alertType: alertType,
-                value: value,
-                threshold: threshold,
+                type: type,
+                data: data,
                 timestamp: timestamp,
                 read: read,
               ),

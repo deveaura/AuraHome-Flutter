@@ -47,21 +47,15 @@ class NotificationsRepositoryImpl implements NotificationsRepository {
   TaskEither<Failure, int> insertNotification({
     required String title,
     required String body,
-    required String deviceToken,
-    required String deviceType,
-    required String alertType,
-    required String value,
-    String? threshold,
+    required String type,
+    String? data,
   }) {
     return TaskEither.tryCatch(() async {
       final companion = NotificationsTableCompanion.insert(
         title: title,
         body: body,
-        deviceToken: deviceToken,
-        deviceType: deviceType,
-        alertType: alertType,
-        value: value,
-        threshold: threshold != null ? Value(threshold) : const Value.absent(),
+        type: type,
+        data: data != null ? Value(data) : const Value.absent(),
         timestamp: DateTime.now(),
       );
       return await _localDataSource.insertNotification(companion);

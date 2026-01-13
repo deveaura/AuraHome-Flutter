@@ -4,7 +4,8 @@ part of 'firebase_topics_cubit.dart';
 class FirebaseTopicsState with _$FirebaseTopicsState {
   const factory FirebaseTopicsState.initial() = _Initial;
   const factory FirebaseTopicsState.loading() = _Loading;
-  const factory FirebaseTopicsState.loaded(List<FirebaseTopicRow> topics) = _Loaded;
+  const factory FirebaseTopicsState.loaded(List<FirebaseTopicRow> topics) =
+      _Loaded;
   const factory FirebaseTopicsState.subscribing() = _Subscribing;
   const factory FirebaseTopicsState.subscribeSuccess() = _SubscribeSuccess;
   const factory FirebaseTopicsState.unsubscribing() = _Unsubscribing;

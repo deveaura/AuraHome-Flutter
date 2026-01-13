@@ -25,10 +25,17 @@ class RecentEventsSection extends StatelessWidget {
         // Filter notifications for this specific device and take most recent 5
         final deviceNotifications = snapshot.hasData
             ? snapshot.data!
-                  .where(
-                    (notification) =>
-                        notification.data.deviceToken == device.deviceToken,
-                  )
+                  .where((notification) {
+                    // Only include device notifications that match this device
+                    if (notification.type != NotificationType.device) {
+                      return false;
+                    }
+                    final data = notification.data;
+                    if (data is DeviceData) {
+                      return data.deviceToken == device.deviceToken;
+                    }
+                    return false;
+                  })
                   .toList()
                   .reversed
                   .take(5)
