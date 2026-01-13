@@ -11,6 +11,8 @@ _UserModel _$UserModelFromJson(Map<String, dynamic> json) => _UserModel(
   name: json['name'] as String,
   username: json['username'] as String,
   email: json['email'] as String,
+  phone: json['phone'] as String,
+  address: json['address'] as String,
   roles: (json['roles'] as List<dynamic>).map((e) => e as String).toList(),
   permissions: (json['permissions'] as List<dynamic>)
       .map((e) => e as String)
@@ -32,6 +34,8 @@ Map<String, dynamic> _$UserModelToJson(_UserModel instance) =>
       'name': instance.name,
       'username': instance.username,
       'email': instance.email,
+      'phone': instance.phone,
+      'address': instance.address,
       'roles': instance.roles,
       'permissions': instance.permissions,
       'two_factor_enabled': instance.twoFactorEnabled,

@@ -9,6 +9,9 @@ class AppStrings {
   static const invalidLoginCredentials =
       "The username or password is incorrect.";
   static const email = "Email";
+  static const phone = "Phone";
+  static const address = "Address";
+  static const accountCreated = "Account Created";
   static const invalidEmailError = "Email format is invalid";
   static const password = "Password";
   static const forgotPassword = "Forgot password?";

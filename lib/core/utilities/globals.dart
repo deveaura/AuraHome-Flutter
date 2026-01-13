@@ -11,7 +11,7 @@ String formatPrice(dynamic price) {
 }
 
 String formatDate(DateTime date) {
-  return DateFormat('dd-MM-y', 'en_US').format(date);
+  return DateFormat('y/MM/dd', 'en_US').format(date);
 }
 
 void closeApp() {

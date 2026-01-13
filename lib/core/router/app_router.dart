@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../features/auth/auth.dart';
 import '../../features/device/device.dart';
@@ -15,7 +14,6 @@ import '../../features/splash/splash.dart';
 import '../../features/subscription/presentation/cubit/subscription_cubit.dart';
 import '../../shared/presentation/cubit/session/session_cubit.dart';
 import '../../shared/presentation/widgets/quit_on_double_back.dart';
-import '../constants/app_preferences.dart';
 import '../dependencies/injection_container.dart';
 import '../constants/app_routes.dart';
 import '../utilities/transition_factory.dart';
@@ -85,12 +83,9 @@ class AppRouter {
         ],
       ),
     ],
-    redirect: (context, state) {
+    redirect: (context, state) async {
       final shouldRedirectToHome =
-          getIt<SharedPreferencesWithCache>().getBool(
-            AppPreferences.shouldRedirectToHome,
-          ) ??
-          false;
+          await getIt<GetTokens>().accessToken() != null;
       final loc = state.uri.path;
 
       final splashPath = '/${AppRoutes.splashScreen}';

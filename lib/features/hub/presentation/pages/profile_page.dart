@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/constants/app_routes.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_styles.dart';
+import '../../../../core/utilities/globals.dart';
 import '../../../../shared/presentation/cubit/session/session_cubit.dart';
 
 class ProfilePage extends StatelessWidget {
@@ -44,6 +45,27 @@ class ProfilePage extends StatelessWidget {
                           AppStrings.email,
                           user.email,
                           LucideIcons.mail,
+                        ),
+                        _buildDivider(context),
+                        _buildInfoRow(
+                          context,
+                          AppStrings.phone,
+                          user.phone,
+                          LucideIcons.phone,
+                        ),
+                        _buildDivider(context),
+                        _buildInfoRow(
+                          context,
+                          AppStrings.address,
+                          user.address,
+                          LucideIcons.mapPin,
+                        ),
+                        _buildDivider(context),
+                        _buildInfoRow(
+                          context,
+                          AppStrings.accountCreated,
+                          formatDate(user.createdAt),
+                          LucideIcons.calendarDays,
                         ),
                       ],
                     ),

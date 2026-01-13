@@ -3,6 +3,8 @@ class User {
   final String name;
   final String username;
   final String email;
+  final String phone;
+  final String address;
   final List<String> roles;
   final List<String> permissions;
   final bool twoFactorEnabled;
@@ -18,6 +20,8 @@ class User {
     required this.name,
     required this.username,
     required this.email,
+    required this.phone,
+    required this.address,
     required this.roles,
     required this.permissions,
     required this.twoFactorEnabled,

@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$UserModel {
 
- int get id; String get name; String get username; String get email; List<String> get roles; List<String> get permissions; bool get twoFactorEnabled; String? get twoFactorMethod; bool get requiresPasswordChange; String get mqttUsername; String get mqttPassword; bool get isSubscribed; String? get emailVerifiedAt; String get createdAt; String get updatedAt;
+ int get id; String get name; String get username; String get email; String get phone; String get address; List<String> get roles; List<String> get permissions; bool get twoFactorEnabled; String? get twoFactorMethod; bool get requiresPasswordChange; String get mqttUsername; String get mqttPassword; bool get isSubscribed; String? get emailVerifiedAt; String get createdAt; String get updatedAt;
 /// Create a copy of UserModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $UserModelCopyWith<UserModel> get copyWith => _$UserModelCopyWithImpl<UserModel>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserModel&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.username, username) || other.username == username)&&(identical(other.email, email) || other.email == email)&&const DeepCollectionEquality().equals(other.roles, roles)&&const DeepCollectionEquality().equals(other.permissions, permissions)&&(identical(other.twoFactorEnabled, twoFactorEnabled) || other.twoFactorEnabled == twoFactorEnabled)&&(identical(other.twoFactorMethod, twoFactorMethod) || other.twoFactorMethod == twoFactorMethod)&&(identical(other.requiresPasswordChange, requiresPasswordChange) || other.requiresPasswordChange == requiresPasswordChange)&&(identical(other.mqttUsername, mqttUsername) || other.mqttUsername == mqttUsername)&&(identical(other.mqttPassword, mqttPassword) || other.mqttPassword == mqttPassword)&&(identical(other.isSubscribed, isSubscribed) || other.isSubscribed == isSubscribed)&&(identical(other.emailVerifiedAt, emailVerifiedAt) || other.emailVerifiedAt == emailVerifiedAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserModel&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.username, username) || other.username == username)&&(identical(other.email, email) || other.email == email)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.address, address) || other.address == address)&&const DeepCollectionEquality().equals(other.roles, roles)&&const DeepCollectionEquality().equals(other.permissions, permissions)&&(identical(other.twoFactorEnabled, twoFactorEnabled) || other.twoFactorEnabled == twoFactorEnabled)&&(identical(other.twoFactorMethod, twoFactorMethod) || other.twoFactorMethod == twoFactorMethod)&&(identical(other.requiresPasswordChange, requiresPasswordChange) || other.requiresPasswordChange == requiresPasswordChange)&&(identical(other.mqttUsername, mqttUsername) || other.mqttUsername == mqttUsername)&&(identical(other.mqttPassword, mqttPassword) || other.mqttPassword == mqttPassword)&&(identical(other.isSubscribed, isSubscribed) || other.isSubscribed == isSubscribed)&&(identical(other.emailVerifiedAt, emailVerifiedAt) || other.emailVerifiedAt == emailVerifiedAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,username,email,const DeepCollectionEquality().hash(roles),const DeepCollectionEquality().hash(permissions),twoFactorEnabled,twoFactorMethod,requiresPasswordChange,mqttUsername,mqttPassword,isSubscribed,emailVerifiedAt,createdAt,updatedAt);
+int get hashCode => Object.hash(runtimeType,id,name,username,email,phone,address,const DeepCollectionEquality().hash(roles),const DeepCollectionEquality().hash(permissions),twoFactorEnabled,twoFactorMethod,requiresPasswordChange,mqttUsername,mqttPassword,isSubscribed,emailVerifiedAt,createdAt,updatedAt);
 
 @override
 String toString() {
-  return 'UserModel(id: $id, name: $name, username: $username, email: $email, roles: $roles, permissions: $permissions, twoFactorEnabled: $twoFactorEnabled, twoFactorMethod: $twoFactorMethod, requiresPasswordChange: $requiresPasswordChange, mqttUsername: $mqttUsername, mqttPassword: $mqttPassword, isSubscribed: $isSubscribed, emailVerifiedAt: $emailVerifiedAt, createdAt: $createdAt, updatedAt: $updatedAt)';
+  return 'UserModel(id: $id, name: $name, username: $username, email: $email, phone: $phone, address: $address, roles: $roles, permissions: $permissions, twoFactorEnabled: $twoFactorEnabled, twoFactorMethod: $twoFactorMethod, requiresPasswordChange: $requiresPasswordChange, mqttUsername: $mqttUsername, mqttPassword: $mqttPassword, isSubscribed: $isSubscribed, emailVerifiedAt: $emailVerifiedAt, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $UserModelCopyWith<$Res>  {
   factory $UserModelCopyWith(UserModel value, $Res Function(UserModel) _then) = _$UserModelCopyWithImpl;
 @useResult
 $Res call({
- int id, String name, String username, String email, List<String> roles, List<String> permissions, bool twoFactorEnabled, String? twoFactorMethod, bool requiresPasswordChange, String mqttUsername, String mqttPassword, bool isSubscribed, String? emailVerifiedAt, String createdAt, String updatedAt
+ int id, String name, String username, String email, String phone, String address, List<String> roles, List<String> permissions, bool twoFactorEnabled, String? twoFactorMethod, bool requiresPasswordChange, String mqttUsername, String mqttPassword, bool isSubscribed, String? emailVerifiedAt, String createdAt, String updatedAt
 });
 
 
@@ -65,12 +65,14 @@ class _$UserModelCopyWithImpl<$Res>
 
 /// Create a copy of UserModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? username = null,Object? email = null,Object? roles = null,Object? permissions = null,Object? twoFactorEnabled = null,Object? twoFactorMethod = freezed,Object? requiresPasswordChange = null,Object? mqttUsername = null,Object? mqttPassword = null,Object? isSubscribed = null,Object? emailVerifiedAt = freezed,Object? createdAt = null,Object? updatedAt = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? username = null,Object? email = null,Object? phone = null,Object? address = null,Object? roles = null,Object? permissions = null,Object? twoFactorEnabled = null,Object? twoFactorMethod = freezed,Object? requiresPasswordChange = null,Object? mqttUsername = null,Object? mqttPassword = null,Object? isSubscribed = null,Object? emailVerifiedAt = freezed,Object? createdAt = null,Object? updatedAt = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,username: null == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
+as String,phone: null == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
+as String,address: null == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
 as String,roles: null == roles ? _self.roles : roles // ignore: cast_nullable_to_non_nullable
 as List<String>,permissions: null == permissions ? _self.permissions : permissions // ignore: cast_nullable_to_non_nullable
 as List<String>,twoFactorEnabled: null == twoFactorEnabled ? _self.twoFactorEnabled : twoFactorEnabled // ignore: cast_nullable_to_non_nullable
@@ -167,10 +169,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  String username,  String email,  List<String> roles,  List<String> permissions,  bool twoFactorEnabled,  String? twoFactorMethod,  bool requiresPasswordChange,  String mqttUsername,  String mqttPassword,  bool isSubscribed,  String? emailVerifiedAt,  String createdAt,  String updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  String username,  String email,  String phone,  String address,  List<String> roles,  List<String> permissions,  bool twoFactorEnabled,  String? twoFactorMethod,  bool requiresPasswordChange,  String mqttUsername,  String mqttPassword,  bool isSubscribed,  String? emailVerifiedAt,  String createdAt,  String updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _UserModel() when $default != null:
-return $default(_that.id,_that.name,_that.username,_that.email,_that.roles,_that.permissions,_that.twoFactorEnabled,_that.twoFactorMethod,_that.requiresPasswordChange,_that.mqttUsername,_that.mqttPassword,_that.isSubscribed,_that.emailVerifiedAt,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.name,_that.username,_that.email,_that.phone,_that.address,_that.roles,_that.permissions,_that.twoFactorEnabled,_that.twoFactorMethod,_that.requiresPasswordChange,_that.mqttUsername,_that.mqttPassword,_that.isSubscribed,_that.emailVerifiedAt,_that.createdAt,_that.updatedAt);case _:
   return orElse();
 
 }
@@ -188,10 +190,10 @@ return $default(_that.id,_that.name,_that.username,_that.email,_that.roles,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  String username,  String email,  List<String> roles,  List<String> permissions,  bool twoFactorEnabled,  String? twoFactorMethod,  bool requiresPasswordChange,  String mqttUsername,  String mqttPassword,  bool isSubscribed,  String? emailVerifiedAt,  String createdAt,  String updatedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  String username,  String email,  String phone,  String address,  List<String> roles,  List<String> permissions,  bool twoFactorEnabled,  String? twoFactorMethod,  bool requiresPasswordChange,  String mqttUsername,  String mqttPassword,  bool isSubscribed,  String? emailVerifiedAt,  String createdAt,  String updatedAt)  $default,) {final _that = this;
 switch (_that) {
 case _UserModel():
-return $default(_that.id,_that.name,_that.username,_that.email,_that.roles,_that.permissions,_that.twoFactorEnabled,_that.twoFactorMethod,_that.requiresPasswordChange,_that.mqttUsername,_that.mqttPassword,_that.isSubscribed,_that.emailVerifiedAt,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.name,_that.username,_that.email,_that.phone,_that.address,_that.roles,_that.permissions,_that.twoFactorEnabled,_that.twoFactorMethod,_that.requiresPasswordChange,_that.mqttUsername,_that.mqttPassword,_that.isSubscribed,_that.emailVerifiedAt,_that.createdAt,_that.updatedAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -208,10 +210,10 @@ return $default(_that.id,_that.name,_that.username,_that.email,_that.roles,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  String username,  String email,  List<String> roles,  List<String> permissions,  bool twoFactorEnabled,  String? twoFactorMethod,  bool requiresPasswordChange,  String mqttUsername,  String mqttPassword,  bool isSubscribed,  String? emailVerifiedAt,  String createdAt,  String updatedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  String username,  String email,  String phone,  String address,  List<String> roles,  List<String> permissions,  bool twoFactorEnabled,  String? twoFactorMethod,  bool requiresPasswordChange,  String mqttUsername,  String mqttPassword,  bool isSubscribed,  String? emailVerifiedAt,  String createdAt,  String updatedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _UserModel() when $default != null:
-return $default(_that.id,_that.name,_that.username,_that.email,_that.roles,_that.permissions,_that.twoFactorEnabled,_that.twoFactorMethod,_that.requiresPasswordChange,_that.mqttUsername,_that.mqttPassword,_that.isSubscribed,_that.emailVerifiedAt,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.name,_that.username,_that.email,_that.phone,_that.address,_that.roles,_that.permissions,_that.twoFactorEnabled,_that.twoFactorMethod,_that.requiresPasswordChange,_that.mqttUsername,_that.mqttPassword,_that.isSubscribed,_that.emailVerifiedAt,_that.createdAt,_that.updatedAt);case _:
   return null;
 
 }
@@ -223,13 +225,15 @@ return $default(_that.id,_that.name,_that.username,_that.email,_that.roles,_that
 @JsonSerializable()
 
 class _UserModel extends UserModel {
-  const _UserModel({required this.id, required this.name, required this.username, required this.email, required final  List<String> roles, required final  List<String> permissions, required this.twoFactorEnabled, required this.twoFactorMethod, required this.requiresPasswordChange, required this.mqttUsername, required this.mqttPassword, required this.isSubscribed, required this.emailVerifiedAt, required this.createdAt, required this.updatedAt}): _roles = roles,_permissions = permissions,super._();
+  const _UserModel({required this.id, required this.name, required this.username, required this.email, required this.phone, required this.address, required final  List<String> roles, required final  List<String> permissions, required this.twoFactorEnabled, required this.twoFactorMethod, required this.requiresPasswordChange, required this.mqttUsername, required this.mqttPassword, required this.isSubscribed, required this.emailVerifiedAt, required this.createdAt, required this.updatedAt}): _roles = roles,_permissions = permissions,super._();
   factory _UserModel.fromJson(Map<String, dynamic> json) => _$UserModelFromJson(json);
 
 @override final  int id;
 @override final  String name;
 @override final  String username;
 @override final  String email;
+@override final  String phone;
+@override final  String address;
  final  List<String> _roles;
 @override List<String> get roles {
   if (_roles is EqualUnmodifiableListView) return _roles;
@@ -267,16 +271,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserModel&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.username, username) || other.username == username)&&(identical(other.email, email) || other.email == email)&&const DeepCollectionEquality().equals(other._roles, _roles)&&const DeepCollectionEquality().equals(other._permissions, _permissions)&&(identical(other.twoFactorEnabled, twoFactorEnabled) || other.twoFactorEnabled == twoFactorEnabled)&&(identical(other.twoFactorMethod, twoFactorMethod) || other.twoFactorMethod == twoFactorMethod)&&(identical(other.requiresPasswordChange, requiresPasswordChange) || other.requiresPasswordChange == requiresPasswordChange)&&(identical(other.mqttUsername, mqttUsername) || other.mqttUsername == mqttUsername)&&(identical(other.mqttPassword, mqttPassword) || other.mqttPassword == mqttPassword)&&(identical(other.isSubscribed, isSubscribed) || other.isSubscribed == isSubscribed)&&(identical(other.emailVerifiedAt, emailVerifiedAt) || other.emailVerifiedAt == emailVerifiedAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserModel&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.username, username) || other.username == username)&&(identical(other.email, email) || other.email == email)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.address, address) || other.address == address)&&const DeepCollectionEquality().equals(other._roles, _roles)&&const DeepCollectionEquality().equals(other._permissions, _permissions)&&(identical(other.twoFactorEnabled, twoFactorEnabled) || other.twoFactorEnabled == twoFactorEnabled)&&(identical(other.twoFactorMethod, twoFactorMethod) || other.twoFactorMethod == twoFactorMethod)&&(identical(other.requiresPasswordChange, requiresPasswordChange) || other.requiresPasswordChange == requiresPasswordChange)&&(identical(other.mqttUsername, mqttUsername) || other.mqttUsername == mqttUsername)&&(identical(other.mqttPassword, mqttPassword) || other.mqttPassword == mqttPassword)&&(identical(other.isSubscribed, isSubscribed) || other.isSubscribed == isSubscribed)&&(identical(other.emailVerifiedAt, emailVerifiedAt) || other.emailVerifiedAt == emailVerifiedAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,username,email,const DeepCollectionEquality().hash(_roles),const DeepCollectionEquality().hash(_permissions),twoFactorEnabled,twoFactorMethod,requiresPasswordChange,mqttUsername,mqttPassword,isSubscribed,emailVerifiedAt,createdAt,updatedAt);
+int get hashCode => Object.hash(runtimeType,id,name,username,email,phone,address,const DeepCollectionEquality().hash(_roles),const DeepCollectionEquality().hash(_permissions),twoFactorEnabled,twoFactorMethod,requiresPasswordChange,mqttUsername,mqttPassword,isSubscribed,emailVerifiedAt,createdAt,updatedAt);
 
 @override
 String toString() {
-  return 'UserModel(id: $id, name: $name, username: $username, email: $email, roles: $roles, permissions: $permissions, twoFactorEnabled: $twoFactorEnabled, twoFactorMethod: $twoFactorMethod, requiresPasswordChange: $requiresPasswordChange, mqttUsername: $mqttUsername, mqttPassword: $mqttPassword, isSubscribed: $isSubscribed, emailVerifiedAt: $emailVerifiedAt, createdAt: $createdAt, updatedAt: $updatedAt)';
+  return 'UserModel(id: $id, name: $name, username: $username, email: $email, phone: $phone, address: $address, roles: $roles, permissions: $permissions, twoFactorEnabled: $twoFactorEnabled, twoFactorMethod: $twoFactorMethod, requiresPasswordChange: $requiresPasswordChange, mqttUsername: $mqttUsername, mqttPassword: $mqttPassword, isSubscribed: $isSubscribed, emailVerifiedAt: $emailVerifiedAt, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 
@@ -287,7 +291,7 @@ abstract mixin class _$UserModelCopyWith<$Res> implements $UserModelCopyWith<$Re
   factory _$UserModelCopyWith(_UserModel value, $Res Function(_UserModel) _then) = __$UserModelCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String name, String username, String email, List<String> roles, List<String> permissions, bool twoFactorEnabled, String? twoFactorMethod, bool requiresPasswordChange, String mqttUsername, String mqttPassword, bool isSubscribed, String? emailVerifiedAt, String createdAt, String updatedAt
+ int id, String name, String username, String email, String phone, String address, List<String> roles, List<String> permissions, bool twoFactorEnabled, String? twoFactorMethod, bool requiresPasswordChange, String mqttUsername, String mqttPassword, bool isSubscribed, String? emailVerifiedAt, String createdAt, String updatedAt
 });
 
 
@@ -304,12 +308,14 @@ class __$UserModelCopyWithImpl<$Res>
 
 /// Create a copy of UserModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? username = null,Object? email = null,Object? roles = null,Object? permissions = null,Object? twoFactorEnabled = null,Object? twoFactorMethod = freezed,Object? requiresPasswordChange = null,Object? mqttUsername = null,Object? mqttPassword = null,Object? isSubscribed = null,Object? emailVerifiedAt = freezed,Object? createdAt = null,Object? updatedAt = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? username = null,Object? email = null,Object? phone = null,Object? address = null,Object? roles = null,Object? permissions = null,Object? twoFactorEnabled = null,Object? twoFactorMethod = freezed,Object? requiresPasswordChange = null,Object? mqttUsername = null,Object? mqttPassword = null,Object? isSubscribed = null,Object? emailVerifiedAt = freezed,Object? createdAt = null,Object? updatedAt = null,}) {
   return _then(_UserModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,username: null == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
+as String,phone: null == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
+as String,address: null == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
 as String,roles: null == roles ? _self._roles : roles // ignore: cast_nullable_to_non_nullable
 as List<String>,permissions: null == permissions ? _self._permissions : permissions // ignore: cast_nullable_to_non_nullable
 as List<String>,twoFactorEnabled: null == twoFactorEnabled ? _self.twoFactorEnabled : twoFactorEnabled // ignore: cast_nullable_to_non_nullable
