@@ -10,7 +10,10 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../features/notifications/data/datasources/notifications_local_datasource.dart';
 import '../../features/notifications/data/models/notification_model.dart';
+import '../../features/notifications/data/repositories/notifications_repository_impl.dart';
+import '../../features/notifications/domain/repositories/notifications_repository.dart';
 import '../dependencies/injection_container.dart' as di;
 import '../constants/app_preferences.dart';
 import '../utilities/logger.dart';
@@ -124,12 +127,59 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp();
   initLogger();
 
+  // Ensure database is available for background operations
+  // Only register if not already registered to prevent errors
   if (!di.getIt.isRegistered<AppDatabase>()) {
-    di.getIt.registerSingleton(await AppDatabase.create());
+    try {
+      final db = await AppDatabase.create();
+      di.getIt.registerSingleton<AppDatabase>(db);
+      logger.fine('Database registered in background handler');
+    } catch (e, st) {
+      logger.severe('Failed to register database in background handler', e, st);
+      // Continue without database - notification will still be shown
+    }
+  }
+
+  // Initialize minimal notification dependencies if not already registered
+  if (!di.getIt.isRegistered<NotificationsLocalDataSource>()) {
+    try {
+      di.getIt.registerLazySingleton<NotificationsLocalDataSource>(
+        () => NotificationsLocalDataSourceImpl(di.getIt<AppDatabase>()),
+      );
+      logger.fine('NotificationsLocalDataSource registered in background');
+    } catch (e, st) {
+      logger.warning(
+        'Failed to register NotificationsLocalDataSource in background',
+        e,
+        st,
+      );
+    }
+  }
+
+  if (!di.getIt.isRegistered<NotificationsRepository>()) {
+    try {
+      di.getIt.registerLazySingleton<NotificationsRepository>(
+        () => NotificationsRepositoryImpl(
+          di.getIt<NotificationsLocalDataSource>(),
+        ),
+      );
+      logger.fine('NotificationsRepository registered in background');
+    } catch (e, st) {
+      logger.warning(
+        'Failed to register NotificationsRepository in background',
+        e,
+        st,
+      );
+    }
   }
 
   // Save notification to database if possible
-  await saveNotificationToDatabase(message);
+  try {
+    await saveNotificationToDatabase(message);
+  } catch (e, st) {
+    logger.warning('Failed to save notification in background handler', e, st);
+    // Continue to show notification even if database save fails
+  }
 
   // IMPORTANT: If the message has a 'notification' field, Firebase will automatically
   // show it in the background. We should NOT show it again with flutter_local_notifications
