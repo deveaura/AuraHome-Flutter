@@ -68,7 +68,7 @@ class PlanCard extends StatelessWidget {
                         : (isDarkMode)
                         ? Theme.of(
                             context,
-                          ).colorScheme.primary.withValues(alpha: 0.1)
+                          ).colorScheme.secondary.withValues(alpha: 0.1)
                         : Theme.of(
                             context,
                           ).colorScheme.primary.withValues(alpha: 0.1),

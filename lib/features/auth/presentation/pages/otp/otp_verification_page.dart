@@ -128,7 +128,10 @@ class OtpVerificationPage extends StatelessWidget {
                     true,
                   );
 
-                  if (context.mounted) context.goNamed(AppRoutes.home);
+                  if (!context.mounted) return;
+
+                  context.read<SessionCubit>().setupSession();
+                  context.goNamed(AppRoutes.home);
                 },
                 orElse: () {},
               );

@@ -35,7 +35,7 @@ class _HomePageState extends State<HomePage> {
   void initState() {
     super.initState();
     context.read<HomeCubit>().initialize();
-    viewMode = ValueNotifier<_ViewMode>(_ViewMode.list);
+    viewMode = ValueNotifier<_ViewMode>(_ViewMode.grid);
   }
 
   @override

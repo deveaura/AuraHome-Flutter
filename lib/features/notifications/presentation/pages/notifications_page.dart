@@ -95,8 +95,26 @@ class _NotificationsPageContent extends StatelessWidget {
                     return ListView.builder(
                       itemCount: notifications.length,
                       itemBuilder: (context, index) {
-                        return _NotificationItem(
-                          notification: notifications[index],
+                        final notification = notifications[index];
+                        return Dismissible(
+                          key: Key('notification_${notification.id}'),
+                          direction: DismissDirection.endToStart,
+                          background: Container(
+                            alignment: Alignment.centerRight,
+                            padding: EdgeInsets.only(right: 20.w),
+                            color: Theme.of(context).colorScheme.error,
+                            child: Icon(
+                              LucideIcons.trash2,
+                              color: Theme.of(context).colorScheme.onError,
+                              size: 24.r,
+                            ),
+                          ),
+                          onDismissed: (direction) {
+                            context
+                                .read<NotificationsCubit>()
+                                .deleteNotification(notification.id);
+                          },
+                          child: _NotificationItem(notification: notification),
                         );
                       },
                     );

@@ -12,6 +12,7 @@ class DGPView extends StatefulWidget {
 
 class _DGPViewState extends State<DGPView> {
   bool _isAiDetectionEnabled = true;
+  bool _hasSubscribed = false;
   // bool _isScheduleEnabled = true;
   // bool _isFaceRecognitionScheduleEnabled = true;
   // bool _isWeaponDetectionScheduleEnabled = true;
@@ -25,6 +26,24 @@ class _DGPViewState extends State<DGPView> {
   void initState() {
     super.initState();
     _loadSavedTimes();
+    // Don't subscribe immediately - wait for MQTT connection
+  }
+
+  void _subscribeToSensors() {
+    if (_hasSubscribed) return; // Prevent duplicate subscriptions
+    _hasSubscribed = true;
+
+    final cubit = context.read<DeviceCubit>();
+
+    // Subscribe to all sensors for this device
+    for (final sensor in widget.device.sensors) {
+      cubit.subscribeToSensorTopic(
+        mqttTopic: sensor.mqttTopic,
+        sensorId: sensor.sensorId,
+        sensorType: sensor.type,
+        unit: sensor.unit,
+      );
+    }
   }
 
   @override
@@ -60,6 +79,7 @@ class _DGPViewState extends State<DGPView> {
 
   /// Sends time control command to MQTT
   void _sendTimeControl() async {
+    print("===== set ======");
     final startText = _startTimeController.text.trim();
     final endText = _endTimeController.text.trim();
 
@@ -67,7 +87,11 @@ class _DGPViewState extends State<DGPView> {
     if (startText.isEmpty || endText.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(AppStrings.dgpPleaseSetBothStartAndEndTime),
+          content: Text(
+            AppStrings.dgpPleaseSetBothStartAndEndTime,
+            style: AppStyles.f14w400.copyWith(color: AppColors.whiteColor),
+          ),
+
           backgroundColor: AppColors.signalRedColor,
         ),
       );
@@ -132,18 +156,44 @@ class _DGPViewState extends State<DGPView> {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          SizedBox(height: 24.h),
-          _buildAiDetectionCard(context),
-          SizedBox(height: 16.h),
-          // _buildDetectionScheduleCard(context),
-          SizedBox(height: 16.h),
-          _buildRecentEventsSection(context),
-          SizedBox(height: 24.h),
-        ],
+    return BlocBuilder<DeviceCubit, DeviceState>(
+      buildWhen: (previous, current) => current.maybeWhen(
+        mqttConnecting: () => true,
+        mqttConnected: () => true,
+        sensorReadingReceived: (_, _) => true,
+        orElse: () => false,
       ),
+      builder: (context, state) {
+        // Check if MQTT is connected
+        final isLoading = state.maybeWhen(
+          mqttConnecting: () => true,
+          mqttConnected: () {
+            // Subscribe once MQTT is connected
+            if (!_hasSubscribed) {
+              _subscribeToSensors();
+            }
+            // Connection established, no longer loading
+            return false;
+          },
+          orElse: () => false,
+        );
+
+        return Skeletonizer(
+          enabled: isLoading,
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                SizedBox(height: 24.h),
+                _buildAiDetectionCard(context),
+                SizedBox(height: 16.h),
+                SizedBox(height: 16.h),
+                _buildRecentEventsSection(context),
+                SizedBox(height: 24.h),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 
@@ -222,19 +272,21 @@ class _DGPViewState extends State<DGPView> {
 
   /// Builds the AI Detection toggle switch
   Widget _buildAiDetectionToggle(BuildContext context) {
-    return Switch(
-      value: _isAiDetectionEnabled,
-      onChanged: (value) {
-        setState(() {
-          _isAiDetectionEnabled = value;
-        });
-      },
-      activeThumbColor: Theme.of(context).colorScheme.surface,
-      activeTrackColor: Theme.of(context).colorScheme.onSurface,
-      inactiveThumbColor: Theme.of(context).colorScheme.surface,
-      inactiveTrackColor: Theme.of(
-        context,
-      ).colorScheme.onSurface.withValues(alpha: 0.3),
+    return Skeleton.unite(
+      child: Switch(
+        value: _isAiDetectionEnabled,
+        onChanged: (value) {
+          setState(() {
+            _isAiDetectionEnabled = value;
+          });
+        },
+        activeThumbColor: Theme.of(context).colorScheme.surface,
+        activeTrackColor: Theme.of(context).colorScheme.onSurface,
+        inactiveThumbColor: Theme.of(context).colorScheme.surface,
+        inactiveTrackColor: Theme.of(
+          context,
+        ).colorScheme.onSurface.withValues(alpha: 0.3),
+      ),
     );
   }
 
@@ -376,6 +428,10 @@ class _DGPViewState extends State<DGPView> {
                 controller: hourController,
                 keyboardType: TextInputType.number,
                 autofocus: true,
+                style: AppStyles.f14w400.copyWith(
+                  color: Theme.of(context).colorScheme.onSurface,
+                ),
+                cursorColor: Theme.of(context).colorScheme.secondary,
                 decoration: InputDecoration(
                   hintText: '0-23',
                   border: OutlineInputBorder(
@@ -441,69 +497,71 @@ class _DGPViewState extends State<DGPView> {
           ),
         ),
         SizedBox(height: 4.h),
-        TextField(
-          controller: controller,
-          readOnly: true,
-          onTap: () async {
-            final pickedHour = await _showHourPicker(context);
+        Skeleton.unite(
+          child: TextField(
+            controller: controller,
+            readOnly: true,
+            onTap: () async {
+              final pickedHour = await _showHourPicker(context);
 
-            if (pickedHour != null) {
-              controller.text = pickedHour.toString().padLeft(2, '0');
-            }
-          },
-          decoration: InputDecoration(
-            filled: true,
-            fillColor: Theme.of(
-              context,
-            ).colorScheme.onSurface.withValues(alpha: 0.05),
-            hintText: AppStrings.dgpHourHint,
-            hintStyle: AppStyles.f14w400.copyWith(
-              color: Theme.of(
+              if (pickedHour != null) {
+                controller.text = pickedHour.toString().padLeft(2, '0');
+              }
+            },
+            decoration: InputDecoration(
+              filled: true,
+              fillColor: Theme.of(
                 context,
-              ).colorScheme.onSurface.withValues(alpha: 0.4),
+              ).colorScheme.onSurface.withValues(alpha: 0.05),
+              hintText: AppStrings.dgpHourHint,
+              hintStyle: AppStyles.f14w400.copyWith(
+                color: Theme.of(
+                  context,
+                ).colorScheme.onSurface.withValues(alpha: 0.4),
+              ),
+              suffixIcon: Icon(
+                LucideIcons.clock,
+                size: 16.sp,
+                color: Theme.of(
+                  context,
+                ).colorScheme.onSurface.withValues(alpha: 0.6),
+              ),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(6.r),
+                borderSide: BorderSide(
+                  color: Theme.of(
+                    context,
+                  ).colorScheme.onSurface.withValues(alpha: 0.1),
+                  width: 0.8.r,
+                ),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(6.r),
+                borderSide: BorderSide(
+                  color: Theme.of(
+                    context,
+                  ).colorScheme.onSurface.withValues(alpha: 0.1),
+                  width: 0.8.r,
+                ),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(6.r),
+                borderSide: BorderSide(
+                  color: Theme.of(context).colorScheme.onSurface,
+                  width: 0.8.r,
+                ),
+              ),
+              contentPadding: EdgeInsets.symmetric(
+                horizontal: 12.w,
+                vertical: 8.h,
+              ),
+              isDense: true,
             ),
-            suffixIcon: Icon(
-              LucideIcons.clock,
-              size: 16.sp,
+            style: AppStyles.f14w400.copyWith(
               color: Theme.of(
                 context,
               ).colorScheme.onSurface.withValues(alpha: 0.6),
             ),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(6.r),
-              borderSide: BorderSide(
-                color: Theme.of(
-                  context,
-                ).colorScheme.onSurface.withValues(alpha: 0.1),
-                width: 0.8.r,
-              ),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(6.r),
-              borderSide: BorderSide(
-                color: Theme.of(
-                  context,
-                ).colorScheme.onSurface.withValues(alpha: 0.1),
-                width: 0.8.r,
-              ),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(6.r),
-              borderSide: BorderSide(
-                color: Theme.of(context).colorScheme.onSurface,
-                width: 0.8.r,
-              ),
-            ),
-            contentPadding: EdgeInsets.symmetric(
-              horizontal: 12.w,
-              vertical: 8.h,
-            ),
-            isDense: true,
-          ),
-          style: AppStyles.f14w400.copyWith(
-            color: Theme.of(
-              context,
-            ).colorScheme.onSurface.withValues(alpha: 0.6),
           ),
         ),
       ],

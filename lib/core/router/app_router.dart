@@ -86,7 +86,6 @@ class AppRouter {
     redirect: (context, state) async {
       final shouldRedirectToHome =
           await getIt<GetTokens>().accessToken() != null;
-      final loc = state.uri.path;
 
       final splashPath = '/${AppRoutes.splashScreen}';
       final loginPath = '/${AppRoutes.login}';
@@ -94,6 +93,7 @@ class AppRouter {
           '/${AppRoutes.login}/${AppRoutes.changePassword}';
       final homePath = state.namedLocation(AppRoutes.home);
 
+      final loc = state.uri.path;
       final isInLogin = loc.startsWith(loginPath);
       final isChangePassword = loc == changePasswordPath;
 
@@ -119,6 +119,6 @@ class AppRouter {
 
       return null;
     },
-    // onException: (context, state, router) => '/',
+    onException: (context, state, router) => '/',
   );
 }

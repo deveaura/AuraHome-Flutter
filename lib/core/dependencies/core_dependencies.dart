@@ -22,26 +22,26 @@ Future<void> initCoreDependencies() async {
 
   _registerSingletonIfAbsent<Dio>(ApiService.initDio());
   getIt<Dio>().interceptors.add(AuthInterceptor.fromGetIt());
-  getIt<Dio>().interceptors.add(
-    PrettyDioLogger(
-      requestHeader: false,
-      requestBody: false,
-      responseBody: true,
-      responseHeader: false,
-      error: true,
-      compact: true,
-      maxWidth: 90,
-      enabled: kDebugMode,
-      filter: (options, args) {
-        // don't print requests with uris containing '/posts'
-        if (options.path.contains('/posts')) {
-          return false;
-        }
-        // don't print responses with unit8 list data
-        return !args.isResponse || !args.hasUint8ListData;
-      },
-    ),
-  );
+  // getIt<Dio>().interceptors.add(
+  //   PrettyDioLogger(
+  //     requestHeader: false,
+  //     requestBody: false,
+  //     responseBody: true,
+  //     responseHeader: false,
+  //     error: true,
+  //     compact: true,
+  //     maxWidth: 90,
+  //     enabled: kDebugMode,
+  //     filter: (options, args) {
+  //       // don't print requests with uris containing '/posts'
+  //       if (options.path.contains('/posts')) {
+  //         return false;
+  //       }
+  //       // don't print responses with unit8 list data
+  //       return !args.isResponse || !args.hasUint8ListData;
+  //     },
+  //   ),
+  // );
   getIt<Dio>().addSentry();
 
   _registerSingletonIfAbsent<SessionCubit>(

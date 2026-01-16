@@ -90,7 +90,7 @@ class CurrentPlanCard extends StatelessWidget {
             ],
           ),
           SizedBox(height: 24.h),
-          _buildFeatureRow(context, 'Annual subscription with 2 months free'),
+          _buildFeatureRow(context, subscription.plan.description),
           SizedBox(height: 8.h),
           _buildFeatureRow(
             context,

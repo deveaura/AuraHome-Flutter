@@ -45,6 +45,11 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     await _repository.markAsRead(id).run();
   }
 
+  /// Delete a notification
+  Future<void> deleteNotification(int id) async {
+    await _repository.deleteNotification(id).run();
+  }
+
   void _applyFilter() {
     if (isClosed) return;
 

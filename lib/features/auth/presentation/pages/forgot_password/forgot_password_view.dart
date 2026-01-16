@@ -7,19 +7,17 @@ class _ForgotPasswordView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          Padding(
+    return Column(
+      children: [
+        16.verticalSpace,
+        _buildBackButton(context),
+        Expanded(
+          child: SingleChildScrollView(
             padding: EdgeInsets.symmetric(horizontal: 24.w),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                16.verticalSpace,
-                _buildBackButton(context),
-                16.verticalSpace,
-                _buildLockIcon(context),
-                16.verticalSpace,
+                48.verticalSpace,
                 _buildTitle(context),
                 8.verticalSpace,
                 _buildSubtitle(context),
@@ -37,42 +35,29 @@ class _ForgotPasswordView extends StatelessWidget {
               ],
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
   Widget _buildBackButton(BuildContext context) {
-    return GestureDetector(
-      onTap: () => context.pop(),
-      child: Container(
-        width: 40.w,
-        height: 40.h,
-        padding: EdgeInsets.all(8.r),
-        child: Icon(
-          LucideIcons.arrowLeft,
-          size: 24.r,
-          color: Theme.of(context).colorScheme.onSurface,
+    return Row(
+      children: [
+        12.horizontalSpace,
+        GestureDetector(
+          onTap: () => context.pop(),
+          child: Container(
+            width: 40.w,
+            height: 40.h,
+            padding: EdgeInsets.all(8.r),
+            child: Icon(
+              LucideIcons.arrowLeft,
+              size: 24.r,
+              color: Theme.of(context).colorScheme.onSurface,
+            ),
+          ),
         ),
-      ),
-    );
-  }
-
-  Widget _buildLockIcon(BuildContext context) {
-    return Container(
-      width: 64.w,
-      height: 64.h,
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.1),
-        shape: BoxShape.circle,
-      ),
-      child: Center(
-        child: Icon(
-          LucideIcons.lock,
-          size: 32.r,
-          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
-        ),
-      ),
+      ],
     );
   }
 
@@ -206,13 +191,26 @@ class _ForgotPasswordView extends StatelessWidget {
 
   Widget _buildHelpText(BuildContext context) {
     return Center(
-      child: Text(
-        AppStrings.needHelpContactAdmin,
-        style: AppStyles.f12w400.copyWith(
-          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
+      child: TextButton(
+        onPressed: () => UrlUtils.openUrl(
+          context,
+          Uri.parse('mailto:naaim.0000000@gmail.com'),
         ),
-        textAlign: TextAlign.center,
-      ).tr(),
+        style: TextButton.styleFrom(
+          padding: EdgeInsets.symmetric(horizontal: 2.w, vertical: 2.h),
+          minimumSize: Size.zero,
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        ),
+        child: Text(
+          AppStrings.needHelpContactAdmin,
+          style: AppStyles.f12w400.copyWith(
+            color: Theme.of(
+              context,
+            ).colorScheme.onSurface.withValues(alpha: 0.5),
+          ),
+          textAlign: TextAlign.center,
+        ).tr(),
+      ),
     );
   }
 }

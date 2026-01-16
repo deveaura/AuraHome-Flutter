@@ -3,30 +3,27 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../features/auth/auth.dart';
-import '../dependencies/injection_container.dart';
 import '../../shared/presentation/widgets/session_expired_dialog.dart';
+import '../dependencies/injection_container.dart';
 import '../constants/api_urls.dart';
-import '../constants/app_preferences.dart';
 import '../constants/app_routes.dart';
 import '../router/app_router.dart';
-import '../services/notifications_service.dart';
-import '../utilities/logger.dart';
 
 /// Robust AuthInterceptor:
 /// - Attaches access token to requests.
 /// - On 401, attempts a single refresh flow.
 /// - Queues concurrent failed requests while refresh is in-flight.
 /// - Retries original requests after successful refresh.
-/// - If refresh fails, clears tokens and calls optional onLogout.
+/// - If refresh fails, clears tokens.
 class AuthInterceptor extends Interceptor {
   final GetTokens _getTokens;
   final RefreshTokens _refreshTokens;
   final Dio _dio;
 
   bool _isRefreshing = false;
+  bool _isHandlingRefreshFailure = false;
   final List<QueuedRequest> _queue = [];
 
   AuthInterceptor({
@@ -42,14 +39,23 @@ class AuthInterceptor extends Interceptor {
       AuthInterceptor(getTokens: getIt(), refreshTokens: getIt(), dio: getIt());
 
   @override
-  void onRequest(
+  Future<void> onRequest(
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
     if (!_isRefreshRequest(options)) {
       try {
         final token = await _getTokens.accessToken();
-        if (token != null && token.isNotEmpty) {
+        // Check if any Authorization header key already exists (case-insensitive)
+        final hasAuthHeader = options.headers.entries.any((e) {
+          final key = e.key.toString().toLowerCase();
+          final value = e.value;
+          return key == 'authorization' &&
+              value != null &&
+              value.toString().isNotEmpty;
+        });
+
+        if (token != null && token.isNotEmpty && !hasAuthHeader) {
           options.headers['Authorization'] = 'Bearer $token';
         }
       } catch (_) {
@@ -60,15 +66,13 @@ class AuthInterceptor extends Interceptor {
   }
 
   @override
-  void onError(DioException err, ErrorInterceptorHandler handler) async {
+  Future<void> onError(
+    DioException err,
+    ErrorInterceptorHandler handler,
+  ) async {
     final reqOptions = err.requestOptions;
     final isRefreshRequest = _isRefreshRequest(reqOptions);
     final is401 = _is401Error(err);
-
-    if (is401 && _isWhiteListedEndPoint(reqOptions)) {
-      handler.next(err);
-      return;
-    }
 
     // If the error is not 401 or the request already has retry flag, forward error
     if (!is401 || reqOptions.extra['__retry'] == true) {
@@ -136,18 +140,6 @@ class AuthInterceptor extends Interceptor {
     return options.path.endsWith(ApiUrls.refreshToken);
   }
 
-  bool _isWhiteListedEndPoint(RequestOptions options) {
-    bool isWhiteListed;
-
-    isWhiteListed = options.path.endsWith(ApiUrls.logout);
-    if (isWhiteListed) return true;
-
-    isWhiteListed = options.path.endsWith(ApiUrls.login);
-    if (isWhiteListed) return true;
-
-    return false;
-  }
-
   Future<Response<dynamic>> _retryRequestWithNewToken(
     RequestOptions requestOptions,
     String newAccess,
@@ -200,30 +192,30 @@ class AuthInterceptor extends Interceptor {
   }
 
   Future<void> _handleRefreshFailure() async {
+    // If already handling refresh failure, skip to avoid multiple dialogs
+    if (_isHandlingRefreshFailure) return;
+    _isHandlingRefreshFailure = true;
+
     Future<void> executeRefreshFailureFlow() async {
-      // Unsubscribe from user FCM topic before clearing tokens
-      await _unsubscribeFromUserTopic();
+      try {
+        // Clear stored tokens
+        await _getTokens.clearTokens();
 
-      // Clear stored tokens
-      await _getTokens.clearTokens();
-
-      // Reset redirect flag so user goes through welcome/onboarding
-      await getIt<SharedPreferencesWithCache>().setBool(
-        AppPreferences.shouldRedirectToHome,
-        false,
-      );
-
-      // Navigate to welcome screen
-      // Using root navigator's context to ensure navigation works
-      // from anywhere in the app, even if no BuildContext is available.
-      final navContext = AppRouter.rootNavKey.currentContext;
-      if (navContext != null && navContext.mounted) {
-        navContext.goNamed(AppRoutes.login);
-      } else {
-        AppRouter.rootNavKey.currentState?.pushNamedAndRemoveUntil(
-          AppRoutes.login,
-          (route) => false,
-        );
+        // Navigate to welcome screen
+        // Using root navigator's context to ensure navigation works
+        // from anywhere in the app, even if no BuildContext is available.
+        final navContext = AppRouter.rootNavKey.currentContext;
+        if (navContext != null && navContext.mounted) {
+          navContext.goNamed(AppRoutes.login);
+        } else {
+          AppRouter.rootNavKey.currentState?.pushNamedAndRemoveUntil(
+            AppRoutes.login,
+            (route) => false,
+          );
+        }
+      } finally {
+        // Reset the flag after the flow completes or if any failure happens
+        _isHandlingRefreshFailure = false;
       }
     }
 
@@ -247,29 +239,4 @@ class QueuedRequest {
   final Completer<Response<dynamic>> completer;
 
   QueuedRequest({required this.requestOptions, required this.completer});
-}
-
-/// Unsubscribes from the user's FCM topic.
-/// Used when session expires and user is logged out.
-Future<void> _unsubscribeFromUserTopic() async {
-  try {
-    final user = await getIt<GetUser>()();
-    if (user == null) {
-      logger.warning('No user found, skipping FCM topic subscription removal');
-      return;
-    }
-
-    // Unsubscribe from user-specific topic
-    final topic = 'user_${user.id}_${user.mqttUsername}';
-    await NotificationsService.instance.unsubscribeFromTopic(topic);
-    logger.fine('Unsubscribed from FCM topic: $topic');
-
-    // Unsubscribe from system-wide topic
-    const systemTopic = 'system_notifications';
-    await NotificationsService.instance.unsubscribeFromTopic(systemTopic);
-    logger.fine('Unsubscribed from FCM topic: $systemTopic');
-  } catch (e, st) {
-    // Log but don't block logout flow
-    logger.warning('Failed to unsubscribe from FCM topic', e, st);
-  }
 }

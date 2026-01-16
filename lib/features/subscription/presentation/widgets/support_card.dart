@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../../core/utils/url_utils.dart';
 
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_styles.dart';
@@ -60,9 +61,10 @@ class SupportCard extends StatelessWidget {
                 ),
                 SizedBox(height: 12.h),
                 OutlinedButton.icon(
-                  onPressed: () {
-                    // TODO: Contact support
-                  },
+                  onPressed: () => UrlUtils.openUrl(
+                    context,
+                    Uri.parse('mailto:naaim.0000000@gmail.com'),
+                  ),
                   icon: Icon(LucideIcons.messageCircle, size: 16.sp),
                   label: FittedBox(
                     fit: BoxFit.scaleDown,

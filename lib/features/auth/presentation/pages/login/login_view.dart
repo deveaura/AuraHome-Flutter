@@ -176,7 +176,10 @@ class _LoginView extends StatelessWidget {
 
   Widget _buildContactAdministratorTextButton(BuildContext context) {
     return TextButton(
-      onPressed: () {},
+      onPressed: () => UrlUtils.openUrl(
+        context,
+        Uri.parse('mailto:naaim.0000000@gmail.com'),
+      ),
       style: TextButton.styleFrom(
         padding: EdgeInsets.symmetric(horizontal: 2.w, vertical: 2.h),
         minimumSize: Size.zero,

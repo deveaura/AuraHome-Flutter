@@ -23,7 +23,7 @@ class AppStrings {
   static const continueText = "Continue";
 
   // Forgot Password strings
-  static const forgotPasswordTitle = "Forgot Password?";
+  static const forgotPasswordTitle = "Forgot Your Password?";
   static const forgotPasswordSubtitle =
       "No worries! Enter your email address and we'll send you instructions to reset your password.";
   static const forgotPasswordAlert =

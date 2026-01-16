@@ -55,7 +55,14 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
         return state.when(
           initial: () => const SizedBox.shrink(),
           loading: () => _buildContent(context, isLoading: true),
-          error: (message) => Center(child: Text(message)),
+          error: (message) => Center(
+            child: Text(
+              message,
+              style: AppStyles.f16w500.copyWith(
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
+            ),
+          ),
           loaded: (plans, history, currentSubscription, deviceLimit) =>
               _buildContent(
                 context,

@@ -14,11 +14,15 @@ import '../../features/notifications/data/datasources/notifications_local_dataso
 import '../../features/notifications/data/models/notification_model.dart';
 import '../../features/notifications/data/repositories/notifications_repository_impl.dart';
 import '../../features/notifications/domain/repositories/notifications_repository.dart';
+import '../../features/notifications/domain/entities/app_notification.dart';
+import '../../shared/presentation/widgets/notification_detail_sheet.dart';
 import '../dependencies/injection_container.dart' as di;
 import '../constants/app_preferences.dart';
+import '../constants/app_routes.dart';
 import '../utilities/logger.dart';
 import '../../features/auth/auth.dart';
 import '../database/app_database.dart';
+import '../router/app_router.dart';
 
 /// IMPORTANT: How to send notifications from backend
 ///
@@ -36,7 +40,20 @@ import '../database/app_database.dart';
 ///     title: "Notification Title",
 ///     body: "Notification body text",
 ///     image: "https://example.com/image.jpg", // Optional
-///     route: "/some/route", // Optional for navigation
+///
+///     // For device notifications:
+///     device_token: "device_12345",
+///     device_type: "temperature_sensor",
+///     alert_type: "high_temperature",
+///     value: "35.5",
+///     threshold: "30", // Optional
+///
+///     // For subscription notifications:
+///     type: "subscription_expiring", // or "subscription_expired"
+///     subscription_id: "sub_12345",
+///     plan_name: "Premium",
+///     expires_at: "2026-02-15",
+///     days_remaining: "30", // Optional
 ///   },
 ///   android: { priority: "high" },
 /// });
@@ -50,39 +67,50 @@ import '../database/app_database.dart';
 /// ```javascript
 /// await admin.messaging().send({
 ///   notification: { title: "Title", body: "Body" },
-///   data: { route: "/some/route" }, // Optional data
+///   data: { /* same data fields as above */ },
 /// });
 /// ```
+///
+/// **NOTIFICATION INTERACTION:**
+/// When a user taps a notification (from background/terminated state), the app will:
+/// 1. Save the notification to the local database
+/// 2. Wait for the app to reach a steady state (context available)
+/// 3. Automatically show the NotificationDetailSheet with the notification content
+/// 4. Display the notification in the appropriate format (Device/Subscription/System)
 
 final _localNotifications = FlutterLocalNotificationsPlugin();
 bool _isFlutterLocalNotificationsInitialized = false;
 
-/// Stores last tap for deferred navigation
-String? _pendingTapPayload;
+/// Stores notification data from tap for deferred display
+Map<String, dynamic>? _pendingNotificationData;
 
 /// Track app lifecycle to prevent duplicate notifications
 bool _isAppInForeground = true;
 DateTime? _lastBackgroundTime;
 
-/// Optional external route handler (set from UI layer)
-typedef NotificationRouteHandler = void Function(String route, dynamic args);
-NotificationRouteHandler? _routeHandler;
-
-void setNotificationRouteHandler(NotificationRouteHandler handler) {
-  _routeHandler = handler;
-  _tryProcessPendingNavigation();
-}
-
 /// Saves a notification to the local database.
 /// Returns true if successful, false if the notification format is invalid.
 Future<bool> saveNotificationToDatabase(RemoteMessage message) async {
   try {
-    final notificationModel = NotificationModel.fromFirebase(message);
+    // Extract title and body with fallbacks for system notifications
+    final title =
+        message.notification?.title ??
+        message.data['title'] as String? ??
+        'Notification';
+    final body =
+        message.notification?.body ?? message.data['body'] as String? ?? '';
+
+    // Create notification model directly to handle null data gracefully
+    final notificationModel = NotificationModel(
+      title: title,
+      body: body,
+      data: message.data.isNotEmpty
+          ? Map<String, dynamic>.from(message.data)
+          : null,
+    );
+
     await notificationModel.insertToDatabase();
     return true;
-  } on ArgumentError catch (e) {
-    logger.fine('Invalid notification format, skipping storage: $e');
-    return false;
   } catch (e, st) {
     logger.warning('Failed to save notification to database', e, st);
     return false;
@@ -401,32 +429,131 @@ Future<String?> _downloadAndSaveFile(String url, String baseName) async {
 
 void _onNotificationResponse(NotificationResponse response) {
   logger.info('Notification tap: ${response.payload}');
-  _pendingTapPayload = response.payload;
-  _tryProcessPendingNavigation();
-}
 
-void _tryProcessPendingNavigation() {
-  if (_pendingTapPayload == null) return;
+  // Handle empty or null payload (system notifications with no data)
+  if (response.payload == null || response.payload!.isEmpty) {
+    logger.info(
+      'Notification has no payload data, treating as system notification',
+    );
+    _pendingNotificationData = <String, dynamic>{};
+    _showNotificationDetailSheet();
+    return;
+  }
+
   try {
-    final decoded = jsonDecode(_pendingTapPayload!);
+    final decoded = jsonDecode(response.payload!);
     if (decoded is Map<String, dynamic>) {
-      final route = decoded['route'] as String?;
-      final args = decoded['args'];
-      if (route != null) {
-        if (_routeHandler != null) {
-          _routeHandler!(route, args);
-        } else {
-          logger.warning('Route handler not set. Pending navigation: $route');
-        }
-      }
-    } else {
-      logger.warning('Notification payload is not a valid Map: $decoded');
+      _pendingNotificationData = decoded;
+      _showNotificationDetailSheet();
     }
   } catch (e) {
-    logger.warning('Failed to process navigation payload', e);
-  } finally {
-    _pendingTapPayload = null;
+    logger.warning('Failed to parse notification payload', e);
   }
+}
+
+/// Shows notification detail sheet when notification data is available
+void _showNotificationDetailSheet() {
+  if (_pendingNotificationData == null) return;
+
+  final context = AppRouter.rootNavKey.currentContext;
+  if (context == null) {
+    logger.fine('Context not ready, scheduling retry...');
+    // Context not ready yet, retry after a short delay
+    Future.delayed(const Duration(milliseconds: 500), () {
+      _showNotificationDetailSheet();
+    });
+    return;
+  }
+
+  // Check if we're on the home page (not splash or login screens)
+  final currentRoute = AppRouter.goRouter.routerDelegate.currentConfiguration;
+  final currentLocation = currentRoute.uri.path;
+
+  // Only show the sheet if user is on home page or its child routes
+  // Don't show during splash or auth screens
+  if (currentLocation.startsWith('/splash') ||
+      currentLocation.startsWith('/login') ||
+      currentLocation == '/${AppRoutes.splashScreen}') {
+    logger.fine('Not on home page yet ($currentLocation), scheduling retry...');
+    // Retry after a delay to wait for navigation to complete
+    Future.delayed(const Duration(milliseconds: 800), () {
+      _showNotificationDetailSheet();
+    });
+    return;
+  }
+
+  try {
+    // Convert the notification data to AppNotification entity
+    final notification = _buildAppNotificationFromData(
+      _pendingNotificationData!,
+    );
+
+    // Show the detail sheet
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (context) => NotificationDetailSheet(notification: notification),
+    );
+
+    logger.info('Notification detail sheet shown successfully');
+  } catch (e, st) {
+    logger.warning('Failed to show notification detail sheet', e, st);
+  } finally {
+    _pendingNotificationData = null;
+  }
+}
+
+/// Build AppNotification entity from notification data payload
+AppNotification _buildAppNotificationFromData(Map<String, dynamic> data) {
+  // Detect notification type
+  final typeString = data['type'] as String?;
+  final NotificationType type;
+
+  if (typeString == 'subscription_expiring' ||
+      typeString == 'subscription_expired') {
+    type = NotificationType.subscription;
+  } else if (data.containsKey('device_token') &&
+      data.containsKey('device_type') &&
+      data.containsKey('alert_type')) {
+    type = NotificationType.device;
+  } else {
+    type = NotificationType.system;
+  }
+
+  // Parse notification data based on type
+  NotificationData? notificationData;
+  try {
+    notificationData = switch (type) {
+      NotificationType.device => NotificationData.device(
+        deviceToken: data['device_token'] as String,
+        deviceType: data['device_type'] as String,
+        alertType: data['alert_type'] as String,
+        value: data['value'] as String,
+        threshold: data['threshold'] as String?,
+      ),
+      NotificationType.subscription => NotificationData.subscription(
+        subscriptionId: data['subscription_id'] as String,
+        planName: data['plan_name'] as String,
+        expiresAt: data['expires_at'] as String,
+        daysRemaining: data['days_remaining'] as String?,
+      ),
+      NotificationType.system => const NotificationData.system(),
+    };
+  } catch (e) {
+    logger.warning('Failed to parse notification data, using system type', e);
+    notificationData = const NotificationData.system();
+  }
+
+  return AppNotification(
+    id: 0, // Temporary ID for display purposes
+    title: data['title'] as String? ?? 'Notification',
+    body: data['body'] as String? ?? '',
+    read: true, // Mark as read since user is viewing it
+    type: type,
+    data: notificationData,
+    timestamp: DateTime.now(), // Use current time as fallback
+  );
 }
 
 class NotificationsService with WidgetsBindingObserver {
@@ -521,7 +648,8 @@ class NotificationsService with WidgetsBindingObserver {
       logger.fine("FCM Token: $token"); // Debug-only, won't log in production
     }
 
-    _tryProcessPendingNavigation();
+    // Try to show pending notification detail sheet if app was opened from notification
+    _showNotificationDetailSheet();
 
     return instance;
   }
@@ -576,10 +704,20 @@ class NotificationsService with WidgetsBindingObserver {
     // Save notification to database
     saveNotificationToDatabase(message);
 
-    if (message.data.isNotEmpty) {
-      _pendingTapPayload = jsonEncode(message.data);
-      _tryProcessPendingNavigation();
-    }
+    // Store notification data to show detail sheet
+    // Handle both data-rich notifications and simple notifications with null/empty data
+    final notificationData = message.data.isNotEmpty
+        ? Map<String, dynamic>.from(message.data)
+        : <String, dynamic>{};
+
+    // Add title and body to the data for complete notification display
+    notificationData['title'] =
+        message.notification?.title ?? message.data['title'] ?? 'Notification';
+    notificationData['body'] =
+        message.notification?.body ?? message.data['body'] ?? '';
+
+    _pendingNotificationData = notificationData;
+    _showNotificationDetailSheet();
   }
 
   Future<void> subscribeToTopic(String topic) =>

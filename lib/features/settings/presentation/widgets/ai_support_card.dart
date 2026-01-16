@@ -107,9 +107,11 @@ class _AISupportCard extends StatelessWidget {
                 ),
                 SizedBox(height: 14.h),
                 FilledButton.icon(
-                  onPressed: () {
-                    // TODO: Open AI support web page
-                  },
+                  onPressed: () => UrlUtils.openUrl(
+                    context,
+                    Uri.parse('https://chatbot.aurahome.deveaura.com/'),
+                    mode: LaunchMode.inAppWebView,
+                  ),
                   icon: Icon(LucideIcons.sparkles, size: 16.sp),
                   label: Text(AppStrings.askAIAssistant),
                   style: FilledButton.styleFrom(

@@ -27,7 +27,6 @@ class _PasswordResetOtpViewState extends State<_PasswordResetOtpView> {
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 24.w),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             32.verticalSpace,
             _buildLockIcon(context),
