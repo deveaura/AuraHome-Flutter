@@ -17,6 +17,7 @@ class _AccountSection extends StatelessWidget {
         leading: ProfileAvatar(fullName: user.name, size: 48.r),
         title: user.name,
         subtitle: user.email,
+        showTrailingArrow: false,
       ),
     );
   }

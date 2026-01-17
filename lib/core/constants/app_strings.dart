@@ -325,6 +325,7 @@ class AppStrings {
   static String get minutesAgo => "minutesAgo".tr();
   static String get minuteAgo => "minuteAgo".tr();
   static String get justNow => "justNow".tr();
+  static String get noNotifications => "noNotifications".tr();
 
   // Alert & Severity strings
   static String get alertGas => "alertGas".tr();

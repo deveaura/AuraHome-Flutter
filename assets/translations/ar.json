@@ -244,6 +244,7 @@
     "backupCodesCopied": "تم نسخ الرموز الاحتياطية إلى الحافظة",
     "backupCodesDownloaded": "تم حفظ ملف PDF للرموز الاحتياطية",
     "notifications": "الإشعارات",
+    "noNotifications": "لا توجد إشعارات",
     "all": "الكل",
     "security": "الأمان",
     "sensors": "المستشعرات",

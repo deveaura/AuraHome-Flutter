@@ -47,6 +47,7 @@ class _SectionCardListTile extends StatelessWidget {
   final Widget? leading;
   final Widget? trailing;
   final VoidCallback? onTap;
+  final bool showTrailingArrow;
 
   const _SectionCardListTile({
     required this.title,
@@ -54,6 +55,7 @@ class _SectionCardListTile extends StatelessWidget {
     this.leading,
     this.trailing,
     this.onTap,
+    this.showTrailingArrow = true,
   });
 
   @override
@@ -72,13 +74,30 @@ class _SectionCardListTile extends StatelessWidget {
           color: Theme.of(context).colorScheme.onSurface,
         ),
       ),
-      subtitle: Text(
-        subtitle,
-        style: AppStyles.f14w400.copyWith(
-          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
+      subtitle: FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: AlignmentDirectional.centerStart,
+        child: Text(
+          subtitle,
+          maxLines: 1,
+          style: AppStyles.f14w400.copyWith(
+            color: Theme.of(
+              context,
+            ).colorScheme.onSurface.withValues(alpha: 0.6),
+          ),
         ),
       ),
-      trailing: trailing,
+      trailing: (trailing != null)
+          ? trailing
+          : (showTrailingArrow)
+          ? Icon(
+              context.locale == AppLocals.arabicLocal
+                  ? LucideIcons.chevronLeft
+                  : LucideIcons.chevronRight,
+              size: 20.r,
+              color: Theme.of(context).colorScheme.onSurface,
+            )
+          : null,
     );
   }
 }

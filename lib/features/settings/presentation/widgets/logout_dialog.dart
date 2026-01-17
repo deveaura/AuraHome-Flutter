@@ -211,7 +211,9 @@ class _LogoutOption extends StatelessWidget {
                 ),
               ),
               Icon(
-                LucideIcons.chevronRight,
+                (context.locale == AppLocals.arabicLocal)
+                    ? LucideIcons.chevronLeft
+                    : LucideIcons.chevronRight,
                 size: 20.r,
                 color: colorScheme.onSurface.withValues(alpha: 0.3),
               ),

@@ -19,37 +19,10 @@ class _AppearanceSection extends StatelessWidget {
             onTap: () => _showLanguageBottomSheet(context),
             title: AppStrings.language,
             subtitle: AppStrings.selectLanguage,
-            trailing: Row(
-              mainAxisSize: MainAxisSize.min,
-              spacing: 8.w,
-              children: [
-                Text(
-                  _getCurrentLanguageName(context),
-                  style: AppStyles.f14w500.copyWith(
-                    color: Theme.of(
-                      context,
-                    ).colorScheme.onSurface.withValues(alpha: 0.6),
-                  ),
-                ),
-                Icon(
-                  LucideIcons.chevronRight,
-                  size: 20.r,
-                  color: Theme.of(
-                    context,
-                  ).colorScheme.onSurface.withValues(alpha: 0.4),
-                ),
-              ],
-            ),
           ),
         ],
       ),
     );
-  }
-
-  String _getCurrentLanguageName(BuildContext context) {
-    return context.locale == AppLocals.englishLocal
-        ? AppStrings.english
-        : AppStrings.arabic;
   }
 
   void _showLanguageBottomSheet(BuildContext context) {

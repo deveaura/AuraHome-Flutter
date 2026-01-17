@@ -81,7 +81,7 @@ class _NotificationsPageContent extends StatelessWidget {
                             ),
                             10.verticalSpace,
                             Text(
-                              'No notifications',
+                              AppStrings.noNotifications,
                               style: AppStyles.f16w400.copyWith(
                                 color: Theme.of(
                                   context,
