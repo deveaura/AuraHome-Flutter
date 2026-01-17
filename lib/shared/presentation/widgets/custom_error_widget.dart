@@ -9,7 +9,7 @@ import '../../../core/theme/app_styles.dart';
 class CustomErrorWidget extends StatelessWidget {
   final double maxHeight;
   final double maxWidth;
-  final String title, description;
+  final String? title, description;
   final IconData icon;
   final Color? color;
   final Color? backgroundColor;
@@ -20,8 +20,8 @@ class CustomErrorWidget extends StatelessWidget {
     this.maxHeight = 250,
     this.maxWidth = 320,
     this.icon = LucideIcons.memoryStick,
-    this.title = AppStrings.errorOccurred,
-    this.description = AppStrings.unexpectedError,
+    this.title,
+    this.description,
     this.color,
     this.backgroundColor,
     this.onRetry,
@@ -59,7 +59,7 @@ class CustomErrorWidget extends StatelessWidget {
               _buildIcon(context),
               6.verticalSpace,
               _buildTitleText(context),
-              if (description.isNotEmpty) ...[
+              if ((description ?? '').isNotEmpty) ...[
                 3.verticalSpace,
                 _buildDescriptionText(context),
               ],
@@ -86,7 +86,7 @@ class CustomErrorWidget extends StatelessWidget {
 
   Text _buildTitleText(BuildContext context) {
     return Text(
-      title,
+      title ?? AppStrings.errorOccurred,
       style: AppStyles.f18w700.copyWith(
         color: color ?? Theme.of(context).colorScheme.onSurface,
       ),
@@ -95,7 +95,7 @@ class CustomErrorWidget extends StatelessWidget {
 
   Text _buildDescriptionText(BuildContext context) {
     return Text(
-      description,
+      description ?? AppStrings.unexpectedError,
       textAlign: TextAlign.center,
       style: AppStyles.f16w400.copyWith(
         color:

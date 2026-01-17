@@ -1,45 +1,47 @@
 import 'package:flutter/widgets.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-
-import '../../../core/constants/app_strings.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 enum DeviceType {
   dlp(
     name: 'DLP',
-    fullName: AppStrings.deviceTypeDLP,
+    fullNameKey: 'deviceTypeDLP',
     color: Color(0xFFFFD745),
     icon: LucideIcons.lock,
   ),
   dgp(
     name: 'DGP',
-    fullName: AppStrings.deviceTypeDGP,
+    fullNameKey: 'deviceTypeDGP',
     color: Color(0xFF73FFF8),
     icon: LucideIcons.shield,
   ),
   tep(
     name: 'TEP',
-    fullName: AppStrings.deviceTypeTEP,
+    fullNameKey: 'deviceTypeTEP',
     color: Color(0xFFFF7C7C),
     icon: LucideIcons.siren,
   ),
   gtp(
     name: 'GTP',
-    fullName: AppStrings.deviceTypeGTP,
+    fullNameKey: 'deviceTypeGTP',
     color: Color(0xFFFF9A54),
     icon: LucideIcons.thermometer,
   );
 
   final String name;
-  final String fullName;
+  final String fullNameKey; // compile-time constant
   final Color color;
   final IconData icon;
 
   const DeviceType({
     required this.name,
-    required this.fullName,
+    required this.fullNameKey,
     required this.color,
     required this.icon,
   });
+
+  /// Localized display name (runtime)
+  String get fullName => fullNameKey.tr();
 
   /// Parse device type from string name (case-insensitive)
   /// Returns null if the string doesn't match any device type

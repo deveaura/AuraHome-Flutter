@@ -108,7 +108,10 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
               if (currentSubscription == null)
                 const _NoSubscriptionCard()
               else ...[
-                _buildSectionTitle(context, title: 'Current Plan'),
+                _buildSectionTitle(
+                  context,
+                  title: AppStrings.subscriptionCurrentPlan,
+                ),
                 SizedBox(height: 16.h),
                 CurrentPlanCard(
                   subscription: currentSubscription,
@@ -118,19 +121,28 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                       ?.priceFormatted,
                 ),
                 SizedBox(height: 24.h),
-                _buildSectionTitle(context, title: 'Usage This Month'),
+                _buildSectionTitle(
+                  context,
+                  title: AppStrings.subscriptionUsageThisMonth,
+                ),
                 SizedBox(height: 16.h),
                 UsageCard(
                   subscription: currentSubscription,
                   deviceLimit: displayDeviceLimit,
                 ),
                 SizedBox(height: 24.h),
-                _buildSectionTitle(context, title: 'Manage Subscription'),
+                _buildSectionTitle(
+                  context,
+                  title: AppStrings.manageSubscription,
+                ),
                 SizedBox(height: 16.h),
                 ManageSubscriptionCard(subscription: currentSubscription),
               ],
               SizedBox(height: 24.h),
-              _buildSectionTitle(context, title: 'Available Plans'),
+              _buildSectionTitle(
+                context,
+                title: AppStrings.subscriptionAvailablePlans,
+              ),
               SizedBox(height: 16.h),
               ...displayPlans.map(
                 (plan) => Padding(
@@ -145,7 +157,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
               SizedBox(height: 24.h),
               _buildSectionTitle(
                 context,
-                title: 'Billing History',
+                title: AppStrings.billingHistory,
                 onViewAllPressed: () {
                   _BillingHistoryModal.show(context, displayHistory);
                 },
@@ -154,7 +166,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                 BillingHistoryCard(subscription: displayHistory.first)
               else
                 Text(
-                  'No billing history available.',
+                  AppStrings.noBillingHistoryAvailable,
                   style: AppStyles.f14w400.copyWith(
                     color: Theme.of(
                       context,
@@ -189,7 +201,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
           TextButton(
             onPressed: onViewAllPressed,
             child: Text(
-              'View All',
+              AppStrings.viewAll,
               style: AppStyles.f14w500.copyWith(
                 color: Theme.of(context).colorScheme.onSurface,
               ),

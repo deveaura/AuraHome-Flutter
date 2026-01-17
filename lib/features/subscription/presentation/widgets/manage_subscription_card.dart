@@ -255,7 +255,7 @@ class ManageSubscriptionCard extends StatelessWidget {
                       dialogContext,
                     ).colorScheme.secondary,
                   ),
-                  child: const Text(AppStrings.cancel),
+                  child: Text(AppStrings.cancel),
                 ),
               ),
               ValueListenableBuilder<bool>(
@@ -294,7 +294,7 @@ class ManageSubscriptionCard extends StatelessWidget {
                                   ).colorScheme.secondary,
                                 ),
                               )
-                            : const Text(AppStrings.confirm),
+                            : Text(AppStrings.confirm),
                       ),
                     ),
               ),

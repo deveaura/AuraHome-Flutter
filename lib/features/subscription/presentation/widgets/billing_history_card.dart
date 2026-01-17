@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_styles.dart';
 import '../../domain/entities/subscription/subscription.dart';
 
@@ -62,19 +63,19 @@ class BillingHistoryCard extends StatelessWidget {
           SizedBox(height: 12.h),
           _buildDetailRow(
             context,
-            'Max Devices',
-            '${subscription.plan.maxDevices} devices',
+            AppStrings.subscriptionMaxDevices,
+            '${subscription.plan.maxDevices} ${AppStrings.devices}',
           ),
           SizedBox(height: 8.h),
           _buildDetailRow(
             context,
-            'Payment Method',
+            AppStrings.subscriptionPaymentMethod,
             subscription.paymentMethod,
           ),
           SizedBox(height: 8.h),
           _buildDetailRow(
             context,
-            'Subscription Period',
+            AppStrings.subscriptionPeriod,
             '${subscription.startsAt.toString().split(' ')[0]}\n${subscription.endsAt.toString().split(' ')[0]}',
             isMultiLine: true,
           ),

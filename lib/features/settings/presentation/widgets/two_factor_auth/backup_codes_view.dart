@@ -361,7 +361,7 @@ class _BackupCodesViewState extends State<_BackupCodesView> {
               crossAxisAlignment: pw.CrossAxisAlignment.start,
               children: [
                 pw.Text(
-                  'AuraHome - Backup Codes',
+                  AppStrings.backupCodesPdfTitle,
                   style: pw.TextStyle(
                     fontSize: 24,
                     fontWeight: pw.FontWeight.bold,
@@ -369,7 +369,7 @@ class _BackupCodesViewState extends State<_BackupCodesView> {
                 ),
                 pw.SizedBox(height: 10),
                 pw.Text(
-                  'Two-Factor Authentication Backup Codes',
+                  AppStrings.backupCodesPdfSubtitle,
                   style: pw.TextStyle(fontSize: 16, color: PdfColors.grey700),
                 ),
                 pw.SizedBox(height: 30),
@@ -386,7 +386,7 @@ class _BackupCodesViewState extends State<_BackupCodesView> {
                     crossAxisAlignment: pw.CrossAxisAlignment.start,
                     children: [
                       pw.Text(
-                        'Important',
+                        AppStrings.important,
                         style: pw.TextStyle(
                           fontSize: 14,
                           fontWeight: pw.FontWeight.bold,
@@ -395,21 +395,30 @@ class _BackupCodesViewState extends State<_BackupCodesView> {
                       ),
                       pw.SizedBox(height: 8),
                       pw.Text(
-                        '- Each code can only be used once',
+                        AppStrings.eachCodeCanOnlyBeUsedOnce.replaceFirst(
+                          '•',
+                          '-',
+                        ),
                         style: pw.TextStyle(
                           fontSize: 12,
                           color: PdfColors.red900,
                         ),
                       ),
                       pw.Text(
-                        '- These codes won\'t be shown again',
+                        AppStrings.theseCodesWontBeShownAgain.replaceFirst(
+                          '•',
+                          '-',
+                        ),
                         style: pw.TextStyle(
                           fontSize: 12,
                           color: PdfColors.red900,
                         ),
                       ),
                       pw.Text(
-                        '- Keep them as secure as your password',
+                        AppStrings.keepThemAsSecureAsPassword.replaceFirst(
+                          '•',
+                          '-',
+                        ),
                         style: pw.TextStyle(
                           fontSize: 12,
                           color: PdfColors.red900,
@@ -420,7 +429,7 @@ class _BackupCodesViewState extends State<_BackupCodesView> {
                 ),
                 pw.SizedBox(height: 30),
                 pw.Text(
-                  'Your Backup Codes:',
+                  AppStrings.backupCodesYourBackupCodes,
                   style: pw.TextStyle(
                     fontSize: 16,
                     fontWeight: pw.FontWeight.bold,
@@ -527,7 +536,7 @@ class _BackupCodesViewState extends State<_BackupCodesView> {
                 ),
                 pw.SizedBox(height: 30),
                 pw.Text(
-                  'How to Use Backup Codes:',
+                  AppStrings.backupCodesHowToUseTitle,
                   style: pw.TextStyle(
                     fontSize: 14,
                     fontWeight: pw.FontWeight.bold,
@@ -535,17 +544,17 @@ class _BackupCodesViewState extends State<_BackupCodesView> {
                 ),
                 pw.SizedBox(height: 10),
                 pw.Text(
-                  '1. When signing in, you\'ll be asked for your authenticator code',
+                  '1. ${AppStrings.backupCodesStep1}',
                   style: pw.TextStyle(fontSize: 12),
                 ),
                 pw.SizedBox(height: 5),
                 pw.Text(
-                  '2. If you can\'t access your authenticator, tap "Use backup code"',
+                  '2. ${AppStrings.backupCodesStep2}',
                   style: pw.TextStyle(fontSize: 12),
                 ),
                 pw.SizedBox(height: 5),
                 pw.Text(
-                  '3. Enter one of these codes to sign in (each code works once)',
+                  '3. ${AppStrings.backupCodesStep3}',
                   style: pw.TextStyle(fontSize: 12),
                 ),
               ],

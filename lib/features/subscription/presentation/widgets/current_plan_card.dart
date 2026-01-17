@@ -94,7 +94,10 @@ class CurrentPlanCard extends StatelessWidget {
           SizedBox(height: 8.h),
           _buildFeatureRow(
             context,
-            'Up to ${subscription.plan.maxDevices} devices',
+            AppStrings.subscriptionPlanUpToDevices.replaceFirst(
+              '{count}',
+              subscription.plan.maxDevices.toString(),
+            ),
           ),
           SizedBox(height: 16.h),
           Divider(color: Theme.of(context).colorScheme.outlineVariant),
@@ -102,7 +105,7 @@ class CurrentPlanCard extends StatelessWidget {
           Row(
             children: [
               Text(
-                'Next billing date: ',
+                AppStrings.subscriptionNextBillingDate,
                 style: AppStyles.f14w400.copyWith(
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),

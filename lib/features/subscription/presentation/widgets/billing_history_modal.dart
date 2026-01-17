@@ -54,7 +54,7 @@ class _BillingHistoryModal extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Billing History',
+                          AppStrings.billingHistory,
                           style: AppStyles.f18w700.copyWith(
                             color: colorScheme.onSurface,
                           ),
@@ -135,13 +135,13 @@ class _BillingHistoryModal extends StatelessWidget {
           ),
           SizedBox(height: 20.h),
           Text(
-            'No Billing History',
+            AppStrings.subscriptionNoBillingHistoryTitle,
             style: AppStyles.f16w700.copyWith(color: colorScheme.onSurface),
             textAlign: TextAlign.center,
           ),
           SizedBox(height: 8.h),
           Text(
-            'Your billing transactions will appear here once you subscribe to a plan.',
+            AppStrings.billingHistoryEmptyMessage,
             style: AppStyles.f14w400.copyWith(
               color: colorScheme.onSurface.withValues(alpha: 0.6),
               height: 1.5,

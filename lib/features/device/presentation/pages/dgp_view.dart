@@ -391,7 +391,7 @@ class _DGPViewState extends State<DGPView> {
               borderRadius: BorderRadius.circular(6.r),
             ),
           ),
-          child: Text('Set', style: AppStyles.f14w500),
+          child: Text(AppStrings.dgpSet, style: AppStyles.f14w500),
         ),
       ],
     );

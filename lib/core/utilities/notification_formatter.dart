@@ -19,49 +19,49 @@ AlertTypeConfig getAlertTypeConfig(String alertType) {
   final type = alertType.toLowerCase();
 
   if (type.contains('gas')) {
-    return const AlertTypeConfig(
+    return AlertTypeConfig(
       label: AppStrings.alertGas,
       color: Color(0xFFFF4444),
       icon: Icons.warning_amber_rounded,
     );
   } else if (type.contains('temp')) {
-    return const AlertTypeConfig(
+    return AlertTypeConfig(
       label: AppStrings.alertTemperature,
       color: Color(0xFFFF6B35),
       icon: Icons.thermostat_rounded,
     );
   } else if (type.contains('door')) {
-    return const AlertTypeConfig(
+    return AlertTypeConfig(
       label: AppStrings.alertDoor,
       color: Color(0xFF4A90E2),
       icon: Icons.door_front_door_rounded,
     );
   } else if (type.contains('face')) {
-    return const AlertTypeConfig(
+    return AlertTypeConfig(
       label: AppStrings.alertFaceRecognition,
       color: Color(0xFF9B59B6),
       icon: Icons.face_rounded,
     );
   } else if (type.contains('threat')) {
-    return const AlertTypeConfig(
+    return AlertTypeConfig(
       label: AppStrings.alertThreat,
       color: Color(0xFFE74C3C),
       icon: Icons.shield_rounded,
     );
   } else if (type.contains('emergency')) {
-    return const AlertTypeConfig(
+    return AlertTypeConfig(
       label: AppStrings.emergency,
       color: Color(0xFFDC143C),
       icon: Icons.emergency_rounded,
     );
   } else if (type.contains('motion') || type.contains('movement')) {
-    return const AlertTypeConfig(
+    return AlertTypeConfig(
       label: AppStrings.alertMotion,
       color: Color(0xFF3498DB),
       icon: Icons.sensors_rounded,
     );
   } else {
-    return const AlertTypeConfig(
+    return AlertTypeConfig(
       label: AppStrings.alertGeneral,
       color: Color(0xFF95A5A6),
       icon: Icons.notifications_rounded,
@@ -106,8 +106,21 @@ String formatNotificationValue(
       return AppStrings.notificationMovementDetected;
     }
   } else if (type.contains('emergency')) {
-    if (value.toLowerCase() == 'fear') {
+    final v = value.toLowerCase();
+    if (v == 'fear') {
       return AppStrings.notificationFear;
+    } else if (v == 'disgust') {
+      return AppStrings.notificationEmotionDisgust;
+    } else if (v == 'neutral') {
+      return AppStrings.notificationEmotionNeutral;
+    } else if (v == 'sad') {
+      return AppStrings.notificationEmotionSad;
+    } else if (v == 'happy') {
+      return AppStrings.notificationEmotionHappy;
+    } else if (v == 'angry') {
+      return AppStrings.notificationEmotionAngry;
+    } else if (v == 'surprise') {
+      return AppStrings.notificationEmotionSurprise;
     } else {
       return AppStrings.notificationEmergency;
     }
@@ -148,16 +161,15 @@ String getSeverityLevel(String alertType, String value, String? threshold) {
 
 /// Get severity color
 Color getSeverityColor(String severity) {
-  switch (severity) {
-    case AppStrings.severityCritical:
-      return const Color(0xFFDC143C);
-    case AppStrings.severityHigh:
-      return const Color(0xFFFF4444);
-    case AppStrings.severityMedium:
-      return const Color(0xFFFFA726);
-    case AppStrings.severityLow:
-      return const Color(0xFF66BB6A);
-    default:
-      return const Color(0xFF95A5A6);
+  if (severity == AppStrings.severityCritical) {
+    return const Color(0xFFDC143C);
+  } else if (severity == AppStrings.severityHigh) {
+    return const Color(0xFFFF4444);
+  } else if (severity == AppStrings.severityMedium) {
+    return const Color(0xFFFFA726);
+  } else if (severity == AppStrings.severityLow) {
+    return const Color(0xFF66BB6A);
+  } else {
+    return const Color(0xFF95A5A6);
   }
 }

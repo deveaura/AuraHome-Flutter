@@ -215,7 +215,7 @@ class _MethodSelectionView extends StatelessWidget {
       title: AppStrings.emailMethod,
       badge: _MethodBadge.easiest(),
       description: "${AppStrings.emailMethodDescription}\nsarah.j@example.com",
-      features: const [AppStrings.noSetupRequired],
+      features: [AppStrings.noSetupRequired],
       onTap: () {
         context.read<TwoFactorAuthCubit>().selectMethod(TwoFactorMethod.email);
       },
@@ -228,7 +228,7 @@ class _MethodSelectionView extends StatelessWidget {
       title: AppStrings.authenticatorMethod,
       badge: _MethodBadge.mostSecure(context),
       description: AppStrings.authenticatorMethodDescription,
-      features: const [AppStrings.worksOffline, AppStrings.timeBasedCodesTotp],
+      features: [AppStrings.worksOffline, AppStrings.timeBasedCodesTotp],
       onTap: () {
         context.read<TwoFactorAuthCubit>().selectMethod(
           TwoFactorMethod.authenticator,

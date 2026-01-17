@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_styles.dart';
 import '../../domain/entities/device_limit/device_limit.dart';
 import '../../domain/entities/subscription/subscription.dart';
@@ -36,7 +37,7 @@ class UsageCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Active Devices',
+                AppStrings.activeDevices,
                 style: AppStyles.f14w400.copyWith(
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),

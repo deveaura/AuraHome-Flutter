@@ -17,7 +17,7 @@ void main() async {
   initLogger();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await EasyLocalization.ensureInitialized();
-  EasyLocalization.logger.enableLevels = [];
+  // EasyLocalization.logger.enableLevels = [];
   await SentryFlutter.init(
     (options) {
       options.dsn = kReleaseMode
