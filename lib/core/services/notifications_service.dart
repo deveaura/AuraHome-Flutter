@@ -100,6 +100,15 @@ Future<bool> saveNotificationToDatabase(RemoteMessage message) async {
     final body =
         message.notification?.body ?? message.data['body'] as String? ?? '';
 
+    // Skip storing notifications with default placeholder values
+    // These are incomplete notifications that aren't useful to users
+    if (title == 'Notification' && body.isEmpty) {
+      logger.fine(
+        'Skipping notification storage: incomplete payload (default title with empty body)',
+      );
+      return false;
+    }
+
     // Create notification model directly to handle null data gracefully
     final notificationModel = NotificationModel(
       title: title,
