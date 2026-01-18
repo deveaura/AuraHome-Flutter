@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AuthTokensModel implements DiagnosticableTreeMixin {
 
- String get accessToken; DateTime get expiresAt; String get refreshToken; DateTime get refreshExpiresAt;
+ String get accessToken; DateTime get expiresAt; String? get refreshToken; DateTime? get refreshExpiresAt;
 /// Create a copy of AuthTokensModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -54,7 +54,7 @@ abstract mixin class $AuthTokensModelCopyWith<$Res>  {
   factory $AuthTokensModelCopyWith(AuthTokensModel value, $Res Function(AuthTokensModel) _then) = _$AuthTokensModelCopyWithImpl;
 @useResult
 $Res call({
- String accessToken, DateTime expiresAt, String refreshToken, DateTime refreshExpiresAt
+ String accessToken, DateTime expiresAt, String? refreshToken, DateTime? refreshExpiresAt
 });
 
 
@@ -71,13 +71,13 @@ class _$AuthTokensModelCopyWithImpl<$Res>
 
 /// Create a copy of AuthTokensModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? accessToken = null,Object? expiresAt = null,Object? refreshToken = null,Object? refreshExpiresAt = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? accessToken = null,Object? expiresAt = null,Object? refreshToken = freezed,Object? refreshExpiresAt = freezed,}) {
   return _then(_self.copyWith(
 accessToken: null == accessToken ? _self.accessToken : accessToken // ignore: cast_nullable_to_non_nullable
 as String,expiresAt: null == expiresAt ? _self.expiresAt : expiresAt // ignore: cast_nullable_to_non_nullable
-as DateTime,refreshToken: null == refreshToken ? _self.refreshToken : refreshToken // ignore: cast_nullable_to_non_nullable
-as String,refreshExpiresAt: null == refreshExpiresAt ? _self.refreshExpiresAt : refreshExpiresAt // ignore: cast_nullable_to_non_nullable
-as DateTime,
+as DateTime,refreshToken: freezed == refreshToken ? _self.refreshToken : refreshToken // ignore: cast_nullable_to_non_nullable
+as String?,refreshExpiresAt: freezed == refreshExpiresAt ? _self.refreshExpiresAt : refreshExpiresAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,
   ));
 }
 
@@ -162,7 +162,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String accessToken,  DateTime expiresAt,  String refreshToken,  DateTime refreshExpiresAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String accessToken,  DateTime expiresAt,  String? refreshToken,  DateTime? refreshExpiresAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AuthTokensModel() when $default != null:
 return $default(_that.accessToken,_that.expiresAt,_that.refreshToken,_that.refreshExpiresAt);case _:
@@ -183,7 +183,7 @@ return $default(_that.accessToken,_that.expiresAt,_that.refreshToken,_that.refre
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String accessToken,  DateTime expiresAt,  String refreshToken,  DateTime refreshExpiresAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String accessToken,  DateTime expiresAt,  String? refreshToken,  DateTime? refreshExpiresAt)  $default,) {final _that = this;
 switch (_that) {
 case _AuthTokensModel():
 return $default(_that.accessToken,_that.expiresAt,_that.refreshToken,_that.refreshExpiresAt);case _:
@@ -203,7 +203,7 @@ return $default(_that.accessToken,_that.expiresAt,_that.refreshToken,_that.refre
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String accessToken,  DateTime expiresAt,  String refreshToken,  DateTime refreshExpiresAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String accessToken,  DateTime expiresAt,  String? refreshToken,  DateTime? refreshExpiresAt)?  $default,) {final _that = this;
 switch (_that) {
 case _AuthTokensModel() when $default != null:
 return $default(_that.accessToken,_that.expiresAt,_that.refreshToken,_that.refreshExpiresAt);case _:
@@ -223,8 +223,8 @@ class _AuthTokensModel extends AuthTokensModel with DiagnosticableTreeMixin {
 
 @override final  String accessToken;
 @override final  DateTime expiresAt;
-@override final  String refreshToken;
-@override final  DateTime refreshExpiresAt;
+@override final  String? refreshToken;
+@override final  DateTime? refreshExpiresAt;
 
 /// Create a copy of AuthTokensModel
 /// with the given fields replaced by the non-null parameter values.
@@ -265,7 +265,7 @@ abstract mixin class _$AuthTokensModelCopyWith<$Res> implements $AuthTokensModel
   factory _$AuthTokensModelCopyWith(_AuthTokensModel value, $Res Function(_AuthTokensModel) _then) = __$AuthTokensModelCopyWithImpl;
 @override @useResult
 $Res call({
- String accessToken, DateTime expiresAt, String refreshToken, DateTime refreshExpiresAt
+ String accessToken, DateTime expiresAt, String? refreshToken, DateTime? refreshExpiresAt
 });
 
 
@@ -282,13 +282,13 @@ class __$AuthTokensModelCopyWithImpl<$Res>
 
 /// Create a copy of AuthTokensModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? accessToken = null,Object? expiresAt = null,Object? refreshToken = null,Object? refreshExpiresAt = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? accessToken = null,Object? expiresAt = null,Object? refreshToken = freezed,Object? refreshExpiresAt = freezed,}) {
   return _then(_AuthTokensModel(
 accessToken: null == accessToken ? _self.accessToken : accessToken // ignore: cast_nullable_to_non_nullable
 as String,expiresAt: null == expiresAt ? _self.expiresAt : expiresAt // ignore: cast_nullable_to_non_nullable
-as DateTime,refreshToken: null == refreshToken ? _self.refreshToken : refreshToken // ignore: cast_nullable_to_non_nullable
-as String,refreshExpiresAt: null == refreshExpiresAt ? _self.refreshExpiresAt : refreshExpiresAt // ignore: cast_nullable_to_non_nullable
-as DateTime,
+as DateTime,refreshToken: freezed == refreshToken ? _self.refreshToken : refreshToken // ignore: cast_nullable_to_non_nullable
+as String?,refreshExpiresAt: freezed == refreshExpiresAt ? _self.refreshExpiresAt : refreshExpiresAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,
   ));
 }
 

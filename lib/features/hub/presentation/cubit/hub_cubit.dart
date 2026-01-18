@@ -3,7 +3,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:geolocator/geolocator.dart';
 
 import '../../../../core/error/failure.dart';
-import '../../domain/entities/weather_summary/weather_summary.dart';
+import '../../domain/entities/weather_summary.dart';
 import '../../domain/usecases/get_weather.dart';
 
 part 'hub_state.dart';
@@ -28,7 +28,7 @@ class HubCubit extends Cubit<HubState> {
     emit(state.copyWith(pageIndex: index, shouldAnimateToPage: true));
   }
 
-  Future<void> fetchWeather() async {
+  Future<void> fetchWeather({required String language}) async {
     if (_isWeatherCacheValid) {
       emit(
         state.copyWith(weatherState: HubWeatherState.loaded(_cachedWeather!)),
@@ -82,6 +82,7 @@ class HubCubit extends Cubit<HubState> {
       final result = await _getWeather(
         latitude: position.latitude,
         longitude: position.longitude,
+        language: language,
       ).run();
 
       result.match(
@@ -102,10 +103,10 @@ class HubCubit extends Cubit<HubState> {
     }
   }
 
-  Future<void> refreshWeather() async {
+  Future<void> refreshWeather({required String local}) async {
     _cachedWeather = null;
     _weatherCacheTime = null;
-    await fetchWeather();
+    await fetchWeather(language: local);
   }
 
   bool get _isWeatherCacheValid {

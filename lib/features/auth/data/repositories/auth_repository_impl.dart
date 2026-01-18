@@ -221,11 +221,14 @@ class AuthRepositoryImpl implements AuthRepository {
         }
 
         final authTokensModel = await _remote.refreshToken(localRefreshToken);
+        final updatedAuthTokensModel = authTokensModel.copyWith(
+          refreshToken: localRefreshToken,
+        );
 
         // Persist new tokens
-        await _local.cacheTokens(authTokens: authTokensModel);
+        await _local.cacheTokens(authTokens: updatedAuthTokensModel);
 
-        return authTokensModel.toEntity();
+        return updatedAuthTokensModel.toEntity();
       },
       (error, stackTrace) {
         if (error is! DioException) {

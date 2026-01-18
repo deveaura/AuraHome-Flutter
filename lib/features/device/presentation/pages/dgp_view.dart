@@ -79,7 +79,6 @@ class _DGPViewState extends State<DGPView> {
 
   /// Sends time control command to MQTT
   void _sendTimeControl() async {
-    print("===== set ======");
     final startText = _startTimeController.text.trim();
     final endText = _endTimeController.text.trim();
 

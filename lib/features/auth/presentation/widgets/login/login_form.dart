@@ -40,10 +40,8 @@ class _LoginFormState extends State<_LoginForm> {
       keyboardType: TextInputType.emailAddress,
       textDirection: ui.TextDirection.ltr,
       validator: FormBuilderValidators.compose([
-        FormBuilderValidators.required(errorText: AppStrings.errorEmpty.tr()),
-        FormBuilderValidators.email(
-          errorText: AppStrings.invalidEmailError.tr(),
-        ),
+        FormBuilderValidators.required(errorText: AppStrings.errorEmpty),
+        FormBuilderValidators.email(errorText: AppStrings.invalidEmailError),
       ]),
       onSubmitted: (_) => passwordFocus.requestFocus(),
     );
@@ -58,10 +56,10 @@ class _LoginFormState extends State<_LoginForm> {
       obscureText: true,
       textDirection: ui.TextDirection.ltr,
       validator: FormBuilderValidators.compose([
-        FormBuilderValidators.required(errorText: AppStrings.errorEmpty.tr()),
+        FormBuilderValidators.required(errorText: AppStrings.errorEmpty),
         FormBuilderValidators.minLength(
           12,
-          errorText: AppStrings.errorPasswordLength.tr(),
+          errorText: AppStrings.errorPasswordLength,
         ),
       ]),
       onSubmitted: (_) => widget.onLoginButtonPressed(),

@@ -110,7 +110,7 @@ class _ResetPasswordViewState extends State<_ResetPasswordView> {
         color: Theme.of(context).colorScheme.onSurface,
         letterSpacing: -0.64,
       ),
-    ).tr();
+    );
   }
 
   Widget _buildSubtitle(BuildContext context) {
@@ -120,7 +120,7 @@ class _ResetPasswordViewState extends State<_ResetPasswordView> {
         color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
         height: 1.5,
       ),
-    ).tr();
+    );
   }
 
   Widget _buildPasswordFields(BuildContext context) {
@@ -131,8 +131,8 @@ class _ResetPasswordViewState extends State<_ResetPasswordView> {
           AuthTextFormField(
             controller: _newPasswordController,
             name: AppStrings.newPassword,
-            label: AppStrings.newPassword.tr(),
-            hint: AppStrings.enterNewPassword.tr(),
+            label: AppStrings.newPassword,
+            hint: AppStrings.enterNewPassword,
             obscureText: true,
             validator: FormBuilderValidators.compose([
               FormBuilderValidators.required(),
@@ -144,15 +144,15 @@ class _ResetPasswordViewState extends State<_ResetPasswordView> {
           AuthTextFormField(
             controller: _confirmPasswordController,
             name: AppStrings.confirmPassword,
-            label: AppStrings.confirmPassword.tr(),
-            hint: AppStrings.reEnterNewPassword.tr(),
+            label: AppStrings.confirmPassword,
+            hint: AppStrings.reEnterNewPassword,
             obscureText: true,
             validator: FormBuilderValidators.compose([
               FormBuilderValidators.required(),
               (value) {
                 final newPassword = _newPasswordController.text;
                 if (value != newPassword) {
-                  return AppStrings.errorPasswordMismatch.tr();
+                  return AppStrings.errorPasswordMismatch;
                 }
                 return null;
               },
@@ -177,7 +177,7 @@ class _ResetPasswordViewState extends State<_ResetPasswordView> {
                 context,
               ).colorScheme.onSurface.withValues(alpha: 0.5),
             ),
-          ).tr(),
+          ),
         ),
         12.verticalSpace,
         _buildRequirementItem(
@@ -264,7 +264,7 @@ class _ResetPasswordViewState extends State<_ResetPasswordView> {
                     context,
                   ).colorScheme.onSurface.withValues(alpha: 0.5),
           ),
-        ).tr(),
+        ),
       ],
     );
   }
@@ -303,7 +303,7 @@ class _ResetPasswordViewState extends State<_ResetPasswordView> {
                 ).colorScheme.onSurface.withValues(alpha: 0.5),
                 height: 1.43,
               ),
-            ).tr(),
+            ),
           ),
         ],
       ),
@@ -337,7 +337,7 @@ class _ResetPasswordViewState extends State<_ResetPasswordView> {
           );
           return AuthElevatedButton(
             onPressed: () => _onResetButtonPressed(context),
-            text: AppStrings.resetPassword.tr(),
+            text: AppStrings.resetPassword,
             textStyle: AppStyles.f14w500.copyWith(
               color: Theme.of(context).colorScheme.onPrimary,
             ),

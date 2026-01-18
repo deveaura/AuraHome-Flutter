@@ -69,7 +69,7 @@ class _LoginView extends StatelessWidget {
       style: AppStyles.f24w600.copyWith(
         color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
       ),
-    ).tr();
+    );
   }
 
   Container _buildDisclaimerText(BuildContext context) {
@@ -105,7 +105,7 @@ class _LoginView extends StatelessWidget {
                   context,
                 ).colorScheme.onSurface.withValues(alpha: 0.6),
               ),
-            ).tr(),
+            ),
           ),
         ],
       ),
@@ -129,7 +129,7 @@ class _LoginView extends StatelessWidget {
           style: AppStyles.f14w400.copyWith(
             color: Theme.of(context).colorScheme.onSurface,
           ),
-        ).tr(),
+        ),
       ),
     );
   }
@@ -139,7 +139,7 @@ class _LoginView extends StatelessWidget {
       builder: (context, state) {
         return AuthElevatedButton(
           onPressed: () => _onLoginButtonPressed(context),
-          text: AppStrings.login.tr(),
+          text: AppStrings.login,
           textStyle: AppStyles.f14w500.copyWith(
             color: Theme.of(context).colorScheme.onPrimary,
           ),
@@ -171,7 +171,7 @@ class _LoginView extends StatelessWidget {
       style: AppStyles.f14w400.copyWith(
         color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
       ),
-    ).tr();
+    );
   }
 
   Widget _buildContactAdministratorTextButton(BuildContext context) {
@@ -190,7 +190,7 @@ class _LoginView extends StatelessWidget {
         style: AppStyles.f14w500.copyWith(
           color: Theme.of(context).colorScheme.onSurface,
         ),
-      ).tr(),
+      ),
     );
   }
 }

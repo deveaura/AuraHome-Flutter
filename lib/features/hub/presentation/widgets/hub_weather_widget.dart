@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -11,7 +12,7 @@ import '../../../../core/constants/app_strings.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/theme/app_styles.dart';
 import '../../../../core/utilities/weather_icon_mapper.dart';
-import '../../domain/entities/weather_summary/weather_summary.dart';
+import '../../domain/entities/weather_summary.dart';
 import '../cubit/hub_cubit.dart';
 
 class HubWeatherWidget extends StatefulWidget {
@@ -41,7 +42,9 @@ class _HubWeatherWidgetState extends State<HubWeatherWidget>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed && _shouldRetryOnResume) {
       _shouldRetryOnResume = false;
-      context.read<HubCubit>().refreshWeather();
+      context.read<HubCubit>().refreshWeather(
+        local: context.locale.toLanguageTag(),
+      );
     }
   }
 
@@ -281,7 +284,9 @@ class _LocationPermissionDeniedError extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        context.read<HubCubit>().fetchWeather();
+        context.read<HubCubit>().fetchWeather(
+          language: context.locale.toLanguageTag(),
+        );
       },
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
@@ -409,7 +414,9 @@ class _GenericWeatherError extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () => context.read<HubCubit>().refreshWeather(),
+      onTap: () => context.read<HubCubit>().refreshWeather(
+        local: context.locale.toLanguageTag(),
+      ),
       child: Row(
         spacing: 12.w,
         children: [

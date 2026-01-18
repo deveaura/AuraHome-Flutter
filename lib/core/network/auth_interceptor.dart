@@ -43,24 +43,22 @@ class AuthInterceptor extends Interceptor {
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
-    if (!_isRefreshRequest(options)) {
-      try {
-        final token = await _getTokens.accessToken();
-        // Check if any Authorization header key already exists (case-insensitive)
-        final hasAuthHeader = options.headers.entries.any((e) {
-          final key = e.key.toString().toLowerCase();
-          final value = e.value;
-          return key == 'authorization' &&
-              value != null &&
-              value.toString().isNotEmpty;
-        });
+    try {
+      final token = await _getTokens.accessToken();
+      // Check if any Authorization header key already exists (case-insensitive)
+      final hasAuthHeader = options.headers.entries.any((e) {
+        final key = e.key.toString().toLowerCase();
+        final value = e.value;
+        return key == 'authorization' &&
+            value != null &&
+            value.toString().isNotEmpty;
+      });
 
-        if (token != null && token.isNotEmpty && !hasAuthHeader) {
-          options.headers['Authorization'] = 'Bearer $token';
-        }
-      } catch (_) {
-        // ignore — proceed without token
+      if (token != null && token.isNotEmpty && !hasAuthHeader) {
+        options.headers['Authorization'] = 'Bearer $token';
       }
+    } catch (_) {
+      // ignore — proceed without token
     }
     handler.next(options);
   }

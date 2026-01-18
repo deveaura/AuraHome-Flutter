@@ -70,7 +70,7 @@ class _PasswordResetOtpViewState extends State<_PasswordResetOtpView> {
         color: Theme.of(context).colorScheme.onSurface,
         letterSpacing: -0.64,
       ),
-    ).tr();
+    );
   }
 
   Widget _buildSubtitle(BuildContext context) {
@@ -80,7 +80,7 @@ class _PasswordResetOtpViewState extends State<_PasswordResetOtpView> {
         color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
         height: 1.5,
       ),
-    ).tr();
+    );
   }
 
   Widget _buildOtpInput(BuildContext context) {
@@ -131,7 +131,7 @@ class _PasswordResetOtpViewState extends State<_PasswordResetOtpView> {
         );
         return AuthElevatedButton(
           onPressed: () => _onVerifyPressed(context),
-          text: AppStrings.verifyAndContinue.tr(),
+          text: AppStrings.verifyAndContinue,
           textStyle: AppStyles.f14w500.copyWith(
             color: Theme.of(context).colorScheme.onPrimary,
           ),

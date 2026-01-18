@@ -133,11 +133,13 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   @override
   Future<AuthTokensModel> refreshToken(String refreshToken) async {
     final url = ApiUrls.refreshToken;
+    final headers = {'Authorization': 'Bearer $refreshToken'};
+
     final response = await ApiService.post(
       url: url,
-      options: Options(headers: {'Authorization': refreshToken}),
+      options: Options(headers: headers),
     );
-    return AuthTokensModel.fromJson(response.data);
+    return AuthTokensModel.fromJson(response.data['data']);
   }
 
   @override

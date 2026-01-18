@@ -13,8 +13,8 @@ abstract class AuthTokensModel with _$AuthTokensModel {
   const factory AuthTokensModel({
     required String accessToken,
     required DateTime expiresAt,
-    required String refreshToken,
-    required DateTime refreshExpiresAt,
+    required String? refreshToken,
+    required DateTime? refreshExpiresAt,
   }) = _AuthTokensModel;
 
   const AuthTokensModel._();

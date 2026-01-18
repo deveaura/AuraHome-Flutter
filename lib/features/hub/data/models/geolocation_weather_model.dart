@@ -1,8 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import '../../../domain/entities/geolocation_weather.dart';
-import '../../../domain/entities/weather_summary/weather_summary.dart';
+import '../../domain/entities/weather_summary.dart';
 
 part 'geolocation_weather_model.freezed.dart';
 part 'geolocation_weather_model.g.dart';
@@ -32,25 +31,6 @@ abstract class GeolocationWeatherModel with _$GeolocationWeatherModel {
   factory GeolocationWeatherModel.fromJson(Map<String, dynamic> json) =>
       _$GeolocationWeatherModelFromJson(json);
 
-  GeolocationWeather toEntity() {
-    return GeolocationWeather(
-      coord: coord.toEntity(),
-      weather: weather.map((w) => w.toEntity()).toList(),
-      base: base,
-      main: main.toEntity(),
-      visibility: visibility,
-      wind: wind.toEntity(),
-      rain: rain?.toEntity() ?? Rain(the1H: 0.0),
-      clouds: clouds.toEntity(),
-      dt: dt,
-      sys: sys.toEntity(),
-      timezone: timezone,
-      id: id,
-      name: name,
-      cod: cod,
-    );
-  }
-
   /// Convert to lightweight WeatherSummary for UI consumption
   WeatherSummary toSummary() {
     return WeatherSummary(
@@ -78,8 +58,6 @@ abstract class CloudsModel with _$CloudsModel {
 
   factory CloudsModel.fromJson(Map<String, dynamic> json) =>
       _$CloudsModelFromJson(json);
-
-  Clouds toEntity() => Clouds(all: all);
 }
 
 @freezed
@@ -91,8 +69,6 @@ abstract class CoordModel with _$CoordModel {
 
   factory CoordModel.fromJson(Map<String, dynamic> json) =>
       _$CoordModelFromJson(json);
-
-  Coord toEntity() => Coord(lon: lon, lat: lat);
 }
 
 @freezed
@@ -112,19 +88,6 @@ abstract class MainModel with _$MainModel {
 
   factory MainModel.fromJson(Map<String, dynamic> json) =>
       _$MainModelFromJson(json);
-
-  Main toEntity() {
-    return Main(
-      temp: temp,
-      feelsLike: feelsLike,
-      tempMin: tempMin,
-      tempMax: tempMax,
-      pressure: pressure,
-      humidity: humidity,
-      seaLevel: seaLevel,
-      grndLevel: grndLevel,
-    );
-  }
 }
 
 @freezed
@@ -136,8 +99,6 @@ abstract class RainModel with _$RainModel {
 
   factory RainModel.fromJson(Map<String, dynamic> json) =>
       _$RainModelFromJson(json);
-
-  Rain toEntity() => Rain(the1H: oneHour);
 }
 
 @freezed
@@ -154,16 +115,6 @@ abstract class SysModel with _$SysModel {
 
   factory SysModel.fromJson(Map<String, dynamic> json) =>
       _$SysModelFromJson(json);
-
-  Sys toEntity() {
-    return Sys(
-      type: type,
-      id: id,
-      country: country,
-      sunrise: sunrise,
-      sunset: sunset,
-    );
-  }
 }
 
 @freezed
@@ -179,10 +130,6 @@ abstract class WeatherModel with _$WeatherModel {
 
   factory WeatherModel.fromJson(Map<String, dynamic> json) =>
       _$WeatherModelFromJson(json);
-
-  Weather toEntity() {
-    return Weather(id: id, main: main, description: description, icon: icon);
-  }
 }
 
 @freezed
@@ -197,6 +144,4 @@ abstract class WindModel with _$WindModel {
 
   factory WindModel.fromJson(Map<String, dynamic> json) =>
       _$WindModelFromJson(json);
-
-  Wind toEntity() => Wind(speed: speed, deg: deg, gust: gust);
 }

@@ -10,8 +10,10 @@ _AuthTokensModel _$AuthTokensModelFromJson(Map<String, dynamic> json) =>
     _AuthTokensModel(
       accessToken: json['access_token'] as String,
       expiresAt: DateTime.parse(json['expires_at'] as String),
-      refreshToken: json['refresh_token'] as String,
-      refreshExpiresAt: DateTime.parse(json['refresh_expires_at'] as String),
+      refreshToken: json['refresh_token'] as String?,
+      refreshExpiresAt: json['refresh_expires_at'] == null
+          ? null
+          : DateTime.parse(json['refresh_expires_at'] as String),
     );
 
 Map<String, dynamic> _$AuthTokensModelToJson(_AuthTokensModel instance) =>
@@ -19,5 +21,5 @@ Map<String, dynamic> _$AuthTokensModelToJson(_AuthTokensModel instance) =>
       'access_token': instance.accessToken,
       'expires_at': instance.expiresAt.toIso8601String(),
       'refresh_token': instance.refreshToken,
-      'refresh_expires_at': instance.refreshExpiresAt.toIso8601String(),
+      'refresh_expires_at': instance.refreshExpiresAt?.toIso8601String(),
     };

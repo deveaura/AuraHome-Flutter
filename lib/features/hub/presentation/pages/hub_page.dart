@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -26,9 +27,18 @@ class _HubPageState extends State<HubPage> {
   bool _isProgrammatic = false;
   int? _programmaticTargetIndex;
 
+  // Prevent calling inherited widgets from initState —
+  // didChangeDependencies is the correct place to read `context.locale`.
+  bool _didFetchWeather = false;
+  String? _lastWeatherLocale;
+
   @override
   void initState() {
     super.initState();
+
+    // Fetching weather depends on an inherited widget (EasyLocalization).
+    // That call is moved to `didChangeDependencies` to avoid calling
+    // `dependOnInheritedWidgetOfExactType` during `initState`.
 
     // Check if user has active subscription
     final hasActiveSubscription = context.read<SessionCubit>().state.maybeWhen(
@@ -48,6 +58,21 @@ class _HubPageState extends State<HubPage> {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         context.read<HubCubit>().setIndex(2);
       });
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    // Safe to read inherited widgets here (e.g. EasyLocalization).
+    final currentLocale = context.locale.toLanguageTag();
+
+    // Run once on first attach, and re-run if locale actually changes.
+    if (!_didFetchWeather || _lastWeatherLocale != currentLocale) {
+      _didFetchWeather = true;
+      _lastWeatherLocale = currentLocale;
+      context.read<HubCubit>().fetchWeather(language: currentLocale);
     }
   }
 

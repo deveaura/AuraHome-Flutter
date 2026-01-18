@@ -68,7 +68,7 @@ class _ForgotPasswordView extends StatelessWidget {
         color: Theme.of(context).colorScheme.onSurface,
         letterSpacing: -0.64,
       ),
-    ).tr();
+    );
   }
 
   Widget _buildSubtitle(BuildContext context) {
@@ -78,7 +78,7 @@ class _ForgotPasswordView extends StatelessWidget {
         color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
         height: 1.5,
       ),
-    ).tr();
+    );
   }
 
   Widget _buildAlertBox(BuildContext context) {
@@ -115,7 +115,7 @@ class _ForgotPasswordView extends StatelessWidget {
                 ).colorScheme.onSurface.withValues(alpha: 0.5),
                 height: 1.43,
               ),
-            ).tr(),
+            ),
           ),
         ],
       ),
@@ -127,14 +127,12 @@ class _ForgotPasswordView extends StatelessWidget {
       key: _formKey,
       child: AuthTextFormField(
         name: AppStrings.email,
-        label: AppStrings.emailAddress.tr(),
-        hint: AppStrings.emailPlaceholder.tr(),
+        label: AppStrings.emailAddress,
+        hint: AppStrings.emailPlaceholder,
         keyboardType: TextInputType.emailAddress,
         validator: FormBuilderValidators.compose([
           FormBuilderValidators.required(),
-          FormBuilderValidators.email(
-            errorText: AppStrings.invalidEmailError.tr(),
-          ),
+          FormBuilderValidators.email(errorText: AppStrings.invalidEmailError),
         ]),
       ),
     );
@@ -149,7 +147,7 @@ class _ForgotPasswordView extends StatelessWidget {
         );
         return AuthElevatedButton(
           onPressed: () => _onSendButtonPressed(context),
-          text: AppStrings.sendResetInstructions.tr(),
+          text: AppStrings.sendResetInstructions,
           textStyle: AppStyles.f14w500.copyWith(
             color: Theme.of(context).colorScheme.onPrimary,
           ),
@@ -184,7 +182,7 @@ class _ForgotPasswordView extends StatelessWidget {
               context,
             ).colorScheme.onSurface.withValues(alpha: 0.5),
           ),
-        ).tr(),
+        ),
       ),
     );
   }
@@ -209,7 +207,7 @@ class _ForgotPasswordView extends StatelessWidget {
             ).colorScheme.onSurface.withValues(alpha: 0.5),
           ),
           textAlign: TextAlign.center,
-        ).tr(),
+        ),
       ),
     );
   }

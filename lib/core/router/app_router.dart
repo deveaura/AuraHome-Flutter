@@ -44,9 +44,7 @@ class AppRouter {
             builder: (context, state, child) => QuitOnDoubleBack(
               child: MultiBlocProvider(
                 providers: [
-                  BlocProvider(
-                    create: (context) => getIt<HubCubit>()..fetchWeather(),
-                  ),
+                  BlocProvider(create: (context) => getIt<HubCubit>()),
                   BlocProvider(
                     create: (context) =>
                         HomeCubit(getDevices: getIt())..initialize(),

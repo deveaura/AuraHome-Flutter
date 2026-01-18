@@ -1,7 +1,7 @@
 import 'package:fpdart/fpdart.dart';
 
 import '../../../../core/error/failure.dart';
-import '../entities/weather_summary/weather_summary.dart';
+import '../entities/weather_summary.dart';
 import '../repositories/hub_repository.dart';
 
 /// Use case for fetching weather data for a specific location
@@ -21,10 +21,12 @@ class GetWeather {
   TaskEither<Failure, WeatherSummary> call({
     required double latitude,
     required double longitude,
+    required String language,
   }) {
     return _repository.getWeatherSummary(
       latitude: latitude,
       longitude: longitude,
+      language: language,
     );
   }
 }
