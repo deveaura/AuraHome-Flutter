@@ -1573,7 +1573,7 @@ as double,
 /// @nodoc
 mixin _$SysModel implements DiagnosticableTreeMixin {
 
- int get type; int get id; String get country; int get sunrise; int get sunset;
+ String get country; int get sunrise; int get sunset;
 /// Create a copy of SysModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1587,21 +1587,21 @@ $SysModelCopyWith<SysModel> get copyWith => _$SysModelCopyWithImpl<SysModel>(thi
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
   properties
     ..add(DiagnosticsProperty('type', 'SysModel'))
-    ..add(DiagnosticsProperty('type', type))..add(DiagnosticsProperty('id', id))..add(DiagnosticsProperty('country', country))..add(DiagnosticsProperty('sunrise', sunrise))..add(DiagnosticsProperty('sunset', sunset));
+    ..add(DiagnosticsProperty('country', country))..add(DiagnosticsProperty('sunrise', sunrise))..add(DiagnosticsProperty('sunset', sunset));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SysModel&&(identical(other.type, type) || other.type == type)&&(identical(other.id, id) || other.id == id)&&(identical(other.country, country) || other.country == country)&&(identical(other.sunrise, sunrise) || other.sunrise == sunrise)&&(identical(other.sunset, sunset) || other.sunset == sunset));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SysModel&&(identical(other.country, country) || other.country == country)&&(identical(other.sunrise, sunrise) || other.sunrise == sunrise)&&(identical(other.sunset, sunset) || other.sunset == sunset));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,type,id,country,sunrise,sunset);
+int get hashCode => Object.hash(runtimeType,country,sunrise,sunset);
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'SysModel(type: $type, id: $id, country: $country, sunrise: $sunrise, sunset: $sunset)';
+  return 'SysModel(country: $country, sunrise: $sunrise, sunset: $sunset)';
 }
 
 
@@ -1612,7 +1612,7 @@ abstract mixin class $SysModelCopyWith<$Res>  {
   factory $SysModelCopyWith(SysModel value, $Res Function(SysModel) _then) = _$SysModelCopyWithImpl;
 @useResult
 $Res call({
- int type, int id, String country, int sunrise, int sunset
+ String country, int sunrise, int sunset
 });
 
 
@@ -1629,11 +1629,9 @@ class _$SysModelCopyWithImpl<$Res>
 
 /// Create a copy of SysModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? type = null,Object? id = null,Object? country = null,Object? sunrise = null,Object? sunset = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? country = null,Object? sunrise = null,Object? sunset = null,}) {
   return _then(_self.copyWith(
-type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
-as int,id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as int,country: null == country ? _self.country : country // ignore: cast_nullable_to_non_nullable
+country: null == country ? _self.country : country // ignore: cast_nullable_to_non_nullable
 as String,sunrise: null == sunrise ? _self.sunrise : sunrise // ignore: cast_nullable_to_non_nullable
 as int,sunset: null == sunset ? _self.sunset : sunset // ignore: cast_nullable_to_non_nullable
 as int,
@@ -1721,10 +1719,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int type,  int id,  String country,  int sunrise,  int sunset)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String country,  int sunrise,  int sunset)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SysModel() when $default != null:
-return $default(_that.type,_that.id,_that.country,_that.sunrise,_that.sunset);case _:
+return $default(_that.country,_that.sunrise,_that.sunset);case _:
   return orElse();
 
 }
@@ -1742,10 +1740,10 @@ return $default(_that.type,_that.id,_that.country,_that.sunrise,_that.sunset);ca
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int type,  int id,  String country,  int sunrise,  int sunset)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String country,  int sunrise,  int sunset)  $default,) {final _that = this;
 switch (_that) {
 case _SysModel():
-return $default(_that.type,_that.id,_that.country,_that.sunrise,_that.sunset);case _:
+return $default(_that.country,_that.sunrise,_that.sunset);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1762,10 +1760,10 @@ return $default(_that.type,_that.id,_that.country,_that.sunrise,_that.sunset);ca
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int type,  int id,  String country,  int sunrise,  int sunset)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String country,  int sunrise,  int sunset)?  $default,) {final _that = this;
 switch (_that) {
 case _SysModel() when $default != null:
-return $default(_that.type,_that.id,_that.country,_that.sunrise,_that.sunset);case _:
+return $default(_that.country,_that.sunrise,_that.sunset);case _:
   return null;
 
 }
@@ -1777,11 +1775,9 @@ return $default(_that.type,_that.id,_that.country,_that.sunrise,_that.sunset);ca
 @JsonSerializable()
 
 class _SysModel extends SysModel with DiagnosticableTreeMixin {
-  const _SysModel({required this.type, required this.id, required this.country, required this.sunrise, required this.sunset}): super._();
+  const _SysModel({required this.country, required this.sunrise, required this.sunset}): super._();
   factory _SysModel.fromJson(Map<String, dynamic> json) => _$SysModelFromJson(json);
 
-@override final  int type;
-@override final  int id;
 @override final  String country;
 @override final  int sunrise;
 @override final  int sunset;
@@ -1800,21 +1796,21 @@ Map<String, dynamic> toJson() {
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
   properties
     ..add(DiagnosticsProperty('type', 'SysModel'))
-    ..add(DiagnosticsProperty('type', type))..add(DiagnosticsProperty('id', id))..add(DiagnosticsProperty('country', country))..add(DiagnosticsProperty('sunrise', sunrise))..add(DiagnosticsProperty('sunset', sunset));
+    ..add(DiagnosticsProperty('country', country))..add(DiagnosticsProperty('sunrise', sunrise))..add(DiagnosticsProperty('sunset', sunset));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SysModel&&(identical(other.type, type) || other.type == type)&&(identical(other.id, id) || other.id == id)&&(identical(other.country, country) || other.country == country)&&(identical(other.sunrise, sunrise) || other.sunrise == sunrise)&&(identical(other.sunset, sunset) || other.sunset == sunset));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SysModel&&(identical(other.country, country) || other.country == country)&&(identical(other.sunrise, sunrise) || other.sunrise == sunrise)&&(identical(other.sunset, sunset) || other.sunset == sunset));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,type,id,country,sunrise,sunset);
+int get hashCode => Object.hash(runtimeType,country,sunrise,sunset);
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'SysModel(type: $type, id: $id, country: $country, sunrise: $sunrise, sunset: $sunset)';
+  return 'SysModel(country: $country, sunrise: $sunrise, sunset: $sunset)';
 }
 
 
@@ -1825,7 +1821,7 @@ abstract mixin class _$SysModelCopyWith<$Res> implements $SysModelCopyWith<$Res>
   factory _$SysModelCopyWith(_SysModel value, $Res Function(_SysModel) _then) = __$SysModelCopyWithImpl;
 @override @useResult
 $Res call({
- int type, int id, String country, int sunrise, int sunset
+ String country, int sunrise, int sunset
 });
 
 
@@ -1842,11 +1838,9 @@ class __$SysModelCopyWithImpl<$Res>
 
 /// Create a copy of SysModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? type = null,Object? id = null,Object? country = null,Object? sunrise = null,Object? sunset = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? country = null,Object? sunrise = null,Object? sunset = null,}) {
   return _then(_SysModel(
-type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
-as int,id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as int,country: null == country ? _self.country : country // ignore: cast_nullable_to_non_nullable
+country: null == country ? _self.country : country // ignore: cast_nullable_to_non_nullable
 as String,sunrise: null == sunrise ? _self.sunrise : sunrise // ignore: cast_nullable_to_non_nullable
 as int,sunset: null == sunset ? _self.sunset : sunset // ignore: cast_nullable_to_non_nullable
 as int,

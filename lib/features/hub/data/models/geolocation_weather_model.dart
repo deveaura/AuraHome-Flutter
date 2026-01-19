@@ -104,8 +104,6 @@ abstract class RainModel with _$RainModel {
 @freezed
 abstract class SysModel with _$SysModel {
   const factory SysModel({
-    required int type,
-    required int id,
     required String country,
     required int sunrise,
     required int sunset,
